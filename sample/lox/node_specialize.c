@@ -1,0 +1,727 @@
+// This file is auto-generated from node.def.
+// specializers
+
+static void
+SPECIALIZE_node_if(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_if.cond);
+    SPECIALIZE(fp, n->u.node_if.then_node);
+    SPECIALIZE(fp, n->u.node_if.else_node);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_if.cond) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_if.cond->head.dispatcher_name); }
+    if (n->u.node_if.then_node) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_if.then_node->head.dispatcher_name); }
+    if (n->u.node_if.else_node) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_if.else_node->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_if(c, n, \n");
+    fprintf(fp, "        n->u.node_if.cond,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_if.cond));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_if.then_node,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_if.then_node));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_if.else_node,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_if.else_node));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_while(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_while.cond);
+    SPECIALIZE(fp, n->u.node_while.body);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_while.cond) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_while.cond->head.dispatcher_name); }
+    if (n->u.node_while.body) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_while.body->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_while(c, n, \n");
+    fprintf(fp, "        n->u.node_while.cond,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_while.cond));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_while.body,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_while.body));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_print(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_print.arg);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_print.arg) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_print.arg->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_print(c, n, \n");
+    fprintf(fp, "        n->u.node_print.arg,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_print.arg));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_expr_stmt(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_expr_stmt.expr);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_expr_stmt.expr) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_expr_stmt.expr->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_expr_stmt(c, n, \n");
+    fprintf(fp, "        n->u.node_expr_stmt.expr,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_expr_stmt.expr));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_num(FILE *fp, NODE *n)
+{
+
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_num(c, n, \n");
+    fprintf(fp, "        %f", n->u.node_num.num);
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_bool(FILE *fp, NODE *n)
+{
+
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_bool(c, n, \n");
+    fprintf(fp, "        %s", n->u.node_bool.b ? "true" : "false");
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_string(FILE *fp, NODE *n)
+{
+
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_string(c, n, \n");
+    fprintf(fp, "        \"%s\"", n->u.node_string.str);
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_nil(FILE *fp, NODE *n)
+{
+
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_nil(c, n, \n");
+    fprintf(fp, "        %u", n->u.node_nil._);
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_add(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_add.lhs);
+    SPECIALIZE(fp, n->u.node_add.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_add.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_add.lhs->head.dispatcher_name); }
+    if (n->u.node_add.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_add.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_add(c, n, \n");
+    fprintf(fp, "        n->u.node_add.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_add.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_add.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_add.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_sub(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_sub.lhs);
+    SPECIALIZE(fp, n->u.node_sub.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_sub.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_sub.lhs->head.dispatcher_name); }
+    if (n->u.node_sub.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_sub.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_sub(c, n, \n");
+    fprintf(fp, "        n->u.node_sub.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_sub.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_sub.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_sub.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_mul(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_mul.lhs);
+    SPECIALIZE(fp, n->u.node_mul.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_mul.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_mul.lhs->head.dispatcher_name); }
+    if (n->u.node_mul.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_mul.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_mul(c, n, \n");
+    fprintf(fp, "        n->u.node_mul.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_mul.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_mul.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_mul.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_div(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_div.lhs);
+    SPECIALIZE(fp, n->u.node_div.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_div.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_div.lhs->head.dispatcher_name); }
+    if (n->u.node_div.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_div.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_div(c, n, \n");
+    fprintf(fp, "        n->u.node_div.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_div.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_div.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_div.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_mod(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_mod.lhs);
+    SPECIALIZE(fp, n->u.node_mod.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_mod.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_mod.lhs->head.dispatcher_name); }
+    if (n->u.node_mod.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_mod.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_mod(c, n, \n");
+    fprintf(fp, "        n->u.node_mod.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_mod.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_mod.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_mod.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_unary_add(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_unary_add.arg);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_unary_add.arg) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_unary_add.arg->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_unary_add(c, n, \n");
+    fprintf(fp, "        n->u.node_unary_add.arg,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_unary_add.arg));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_unary_sub(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_unary_sub.arg);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_unary_sub.arg) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_unary_sub.arg->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_unary_sub(c, n, \n");
+    fprintf(fp, "        n->u.node_unary_sub.arg,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_unary_sub.arg));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_lt(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_lt.lhs);
+    SPECIALIZE(fp, n->u.node_lt.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_lt.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_lt.lhs->head.dispatcher_name); }
+    if (n->u.node_lt.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_lt.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_lt(c, n, \n");
+    fprintf(fp, "        n->u.node_lt.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_lt.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_lt.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_lt.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_le(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_le.lhs);
+    SPECIALIZE(fp, n->u.node_le.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_le.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_le.lhs->head.dispatcher_name); }
+    if (n->u.node_le.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_le.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_le(c, n, \n");
+    fprintf(fp, "        n->u.node_le.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_le.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_le.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_le.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_gt(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_gt.lhs);
+    SPECIALIZE(fp, n->u.node_gt.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_gt.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_gt.lhs->head.dispatcher_name); }
+    if (n->u.node_gt.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_gt.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_gt(c, n, \n");
+    fprintf(fp, "        n->u.node_gt.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_gt.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_gt.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_gt.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_ge(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_ge.lhs);
+    SPECIALIZE(fp, n->u.node_ge.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_ge.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_ge.lhs->head.dispatcher_name); }
+    if (n->u.node_ge.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_ge.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_ge(c, n, \n");
+    fprintf(fp, "        n->u.node_ge.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_ge.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_ge.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_ge.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_eq(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_eq.lhs);
+    SPECIALIZE(fp, n->u.node_eq.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_eq.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_eq.lhs->head.dispatcher_name); }
+    if (n->u.node_eq.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_eq.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_eq(c, n, \n");
+    fprintf(fp, "        n->u.node_eq.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_eq.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_eq.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_eq.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_neq(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_neq.lhs);
+    SPECIALIZE(fp, n->u.node_neq.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_neq.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_neq.lhs->head.dispatcher_name); }
+    if (n->u.node_neq.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_neq.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_neq(c, n, \n");
+    fprintf(fp, "        n->u.node_neq.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_neq.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_neq.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_neq.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_and(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_and.lhs);
+    SPECIALIZE(fp, n->u.node_and.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_and.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_and.lhs->head.dispatcher_name); }
+    if (n->u.node_and.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_and.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_and(c, n, \n");
+    fprintf(fp, "        n->u.node_and.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_and.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_and.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_and.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_or(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_or.lhs);
+    SPECIALIZE(fp, n->u.node_or.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_or.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_or.lhs->head.dispatcher_name); }
+    if (n->u.node_or.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_or.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_or(c, n, \n");
+    fprintf(fp, "        n->u.node_or.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_or.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_or.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_or.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_not(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_not.arg);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_not.arg) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_not.arg->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_not(c, n, \n");
+    fprintf(fp, "        n->u.node_not.arg,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_not.arg));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+

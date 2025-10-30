@@ -45,6 +45,10 @@ module ASTroGen
             "hash_uint32(#{val})"
           when 'int32_t'
             "hash_uint32((uint32_t)#{val})"
+          when 'double'
+            "hash_double(#{val})"
+          when 'bool'
+            "hash_bool(#{val})"
           when 'NODE *'
             "hash_node(#{val})"
           when 'const char *'
@@ -70,6 +74,10 @@ module ASTroGen
             "        fprintf(fp, \"%u\", n->u.#{name}.#{self.name});"
           when 'int32_t'
             "        fprintf(fp, \"%d\", n->u.#{name}.#{self.name});"
+          when 'double'
+            "        fprintf(fp, \"%f\", n->u.#{name}.#{self.name});"
+          when 'bool'
+            "        fprintf(fp, \"%s\", n->u.#{name}.#{self.name} ? \"true\" : \"false\");"
           when 'const char *'
             "        fprintf(fp, \"\\\"%s\\\"\", n->u.#{name}.#{self.name});"
           when 'struct builtin_func *'
@@ -95,6 +103,10 @@ module ASTroGen
             "    fprintf(fp, \"        %u\", n->u.#{name}.#{self.name});"
           when 'int32_t'
             "    fprintf(fp, \"        %d\", n->u.#{name}.#{self.name});"
+          when 'double'
+            "    fprintf(fp, \"        %f\", n->u.#{name}.#{self.name});"
+          when 'bool'
+            "    fprintf(fp, \"        %s\", n->u.#{name}.#{self.name} ? \"true\" : \"false\");"
           when 'const char *'
             "    fprintf(fp, \"        \\\"%s\\\"\", n->u.#{name}.#{self.name});"
           when 'struct builtin_func *'
@@ -501,5 +513,6 @@ module ASTroGen
 end
 
 if __FILE__ == $0
-  system("make -C ../sample/naruby") || raise
+  # system("make -C ../sample/naruby") || raise
+  ASTroGen.start(ARGV)
 end

@@ -1,0 +1,243 @@
+// This file is auto-generated from node.def.
+// dispatchers
+
+static VALUE
+DISPATCH_node_if(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_if(c, n, n->u.node_if.cond, n->u.node_if.cond->head.dispatcher, n->u.node_if.then_node, n->u.node_if.then_node->head.dispatcher, n->u.node_if.else_node, n->u.node_if.else_node->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_while(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_while(c, n, n->u.node_while.cond, n->u.node_while.cond->head.dispatcher, n->u.node_while.body, n->u.node_while.body->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_print(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_print(c, n, n->u.node_print.arg, n->u.node_print.arg->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_expr_stmt(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_expr_stmt(c, n, n->u.node_expr_stmt.expr, n->u.node_expr_stmt.expr->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_num(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_num(c, n, n->u.node_num.num);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_bool(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_bool(c, n, n->u.node_bool.b);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_string(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_string(c, n, n->u.node_string.str);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_nil(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_nil(c, n, n->u.node_nil._);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_add(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_add(c, n, n->u.node_add.lhs, n->u.node_add.lhs->head.dispatcher, n->u.node_add.rhs, n->u.node_add.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_sub(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_sub(c, n, n->u.node_sub.lhs, n->u.node_sub.lhs->head.dispatcher, n->u.node_sub.rhs, n->u.node_sub.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_mul(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_mul(c, n, n->u.node_mul.lhs, n->u.node_mul.lhs->head.dispatcher, n->u.node_mul.rhs, n->u.node_mul.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_div(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_div(c, n, n->u.node_div.lhs, n->u.node_div.lhs->head.dispatcher, n->u.node_div.rhs, n->u.node_div.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_mod(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_mod(c, n, n->u.node_mod.lhs, n->u.node_mod.lhs->head.dispatcher, n->u.node_mod.rhs, n->u.node_mod.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_unary_add(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_unary_add(c, n, n->u.node_unary_add.arg, n->u.node_unary_add.arg->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_unary_sub(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_unary_sub(c, n, n->u.node_unary_sub.arg, n->u.node_unary_sub.arg->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_lt(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_lt(c, n, n->u.node_lt.lhs, n->u.node_lt.lhs->head.dispatcher, n->u.node_lt.rhs, n->u.node_lt.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_le(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_le(c, n, n->u.node_le.lhs, n->u.node_le.lhs->head.dispatcher, n->u.node_le.rhs, n->u.node_le.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_gt(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_gt(c, n, n->u.node_gt.lhs, n->u.node_gt.lhs->head.dispatcher, n->u.node_gt.rhs, n->u.node_gt.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_ge(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_ge(c, n, n->u.node_ge.lhs, n->u.node_ge.lhs->head.dispatcher, n->u.node_ge.rhs, n->u.node_ge.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_eq(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_eq(c, n, n->u.node_eq.lhs, n->u.node_eq.lhs->head.dispatcher, n->u.node_eq.rhs, n->u.node_eq.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_neq(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_neq(c, n, n->u.node_neq.lhs, n->u.node_neq.lhs->head.dispatcher, n->u.node_neq.rhs, n->u.node_neq.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_and(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_and(c, n, n->u.node_and.lhs, n->u.node_and.lhs->head.dispatcher, n->u.node_and.rhs, n->u.node_and.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_or(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_or(c, n, n->u.node_or.lhs, n->u.node_or.lhs->head.dispatcher, n->u.node_or.rhs, n->u.node_or.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_not(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_not(c, n, n->u.node_not.arg, n->u.node_not.arg->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+

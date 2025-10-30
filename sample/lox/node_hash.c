@@ -1,0 +1,211 @@
+// This file is auto-generated from node.def.
+// hash functions
+
+static node_hash_t
+HASH_node_if(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_if");
+    h = hash_merge(h, hash_node(n->u.node_if.cond));
+    h = hash_merge(h, hash_node(n->u.node_if.then_node));
+    h = hash_merge(h, hash_node(n->u.node_if.else_node));
+    return h;
+}
+
+static node_hash_t
+HASH_node_while(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_while");
+    h = hash_merge(h, hash_node(n->u.node_while.cond));
+    h = hash_merge(h, hash_node(n->u.node_while.body));
+    return h;
+}
+
+static node_hash_t
+HASH_node_print(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_print");
+    h = hash_merge(h, hash_node(n->u.node_print.arg));
+    return h;
+}
+
+static node_hash_t
+HASH_node_expr_stmt(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_expr_stmt");
+    h = hash_merge(h, hash_node(n->u.node_expr_stmt.expr));
+    return h;
+}
+
+static node_hash_t
+HASH_node_num(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_num");
+    h = hash_merge(h, hash_double(n->u.node_num.num));
+    return h;
+}
+
+static node_hash_t
+HASH_node_bool(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_bool");
+    h = hash_merge(h, hash_bool(n->u.node_bool.b));
+    return h;
+}
+
+static node_hash_t
+HASH_node_string(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_string");
+    h = hash_merge(h, hash_cstr(n->u.node_string.str));
+    return h;
+}
+
+static node_hash_t
+HASH_node_nil(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_nil");
+    h = hash_merge(h, hash_uint32(n->u.node_nil._));
+    return h;
+}
+
+static node_hash_t
+HASH_node_add(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_add");
+    h = hash_merge(h, hash_node(n->u.node_add.lhs));
+    h = hash_merge(h, hash_node(n->u.node_add.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_sub(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_sub");
+    h = hash_merge(h, hash_node(n->u.node_sub.lhs));
+    h = hash_merge(h, hash_node(n->u.node_sub.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_mul(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_mul");
+    h = hash_merge(h, hash_node(n->u.node_mul.lhs));
+    h = hash_merge(h, hash_node(n->u.node_mul.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_div(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_div");
+    h = hash_merge(h, hash_node(n->u.node_div.lhs));
+    h = hash_merge(h, hash_node(n->u.node_div.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_mod(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_mod");
+    h = hash_merge(h, hash_node(n->u.node_mod.lhs));
+    h = hash_merge(h, hash_node(n->u.node_mod.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_unary_add(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_unary_add");
+    h = hash_merge(h, hash_node(n->u.node_unary_add.arg));
+    return h;
+}
+
+static node_hash_t
+HASH_node_unary_sub(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_unary_sub");
+    h = hash_merge(h, hash_node(n->u.node_unary_sub.arg));
+    return h;
+}
+
+static node_hash_t
+HASH_node_lt(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_lt");
+    h = hash_merge(h, hash_node(n->u.node_lt.lhs));
+    h = hash_merge(h, hash_node(n->u.node_lt.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_le(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_le");
+    h = hash_merge(h, hash_node(n->u.node_le.lhs));
+    h = hash_merge(h, hash_node(n->u.node_le.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_gt(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_gt");
+    h = hash_merge(h, hash_node(n->u.node_gt.lhs));
+    h = hash_merge(h, hash_node(n->u.node_gt.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_ge(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_ge");
+    h = hash_merge(h, hash_node(n->u.node_ge.lhs));
+    h = hash_merge(h, hash_node(n->u.node_ge.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_eq(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_eq");
+    h = hash_merge(h, hash_node(n->u.node_eq.lhs));
+    h = hash_merge(h, hash_node(n->u.node_eq.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_neq(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_neq");
+    h = hash_merge(h, hash_node(n->u.node_neq.lhs));
+    h = hash_merge(h, hash_node(n->u.node_neq.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_and(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_and");
+    h = hash_merge(h, hash_node(n->u.node_and.lhs));
+    h = hash_merge(h, hash_node(n->u.node_and.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_or(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_or");
+    h = hash_merge(h, hash_node(n->u.node_or.lhs));
+    h = hash_merge(h, hash_node(n->u.node_or.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_not(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_not");
+    h = hash_merge(h, hash_node(n->u.node_not.arg));
+    return h;
+}
+
