@@ -7,5 +7,17 @@
     bundler.enable = true;
   };
 
+  languages.javascript = {
+    enable = true;
+    npm.enable = true;
+  };
+
+  languages.python = {
+    enable = true;
+    uv.enable = true;
+  };
+  
+  languages.rust.enable = true;
+
   packages = [ pkgs.libyaml ];
 }

@@ -1,0 +1,49 @@
+==================
+Some statements
+==================
+
+fun calc(a, b) {
+  var c = (a == b) + (a + b) / 100;
+  return c;
+}
+
+fun main() {
+  var a = 0;
+  var b = 100;
+  print calc(a, b);
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (identifier)
+    (identifier)
+    (block
+      (var_declaration
+        (identifier)
+        (term
+          (equality 
+            (identifier)
+            (identifier))
+          (factor
+            (term
+              (identifier)
+              (identifier))
+            (number))))
+      (return_statement (identifier))))
+  (function_declaration
+    (identifier)
+    (block
+      (var_declaration
+        (identifier)
+        (number))
+      (var_declaration
+        (identifier)
+        (number))
+      (print_statement 
+        (call 
+          (identifier)
+          (identifier)
+          (identifier))))))

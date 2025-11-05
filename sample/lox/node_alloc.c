@@ -1,5 +1,13 @@
 // This file is auto-generated from node.def.
 // kinds
+static const struct NodeKind kind_node_seq = {
+    .default_dispatcher_name = "DISPATCH_node_seq",
+    .default_dispatcher = DISPATCH_node_seq,
+    .hash_func = HASH_node_seq,
+    .specializer = SPECIALIZE_node_seq,
+    .dumper = DUMP_node_seq,
+};
+
 static const struct NodeKind kind_node_if = {
     .default_dispatcher_name = "DISPATCH_node_if",
     .default_dispatcher = DISPATCH_node_if,
@@ -48,12 +56,12 @@ static const struct NodeKind kind_node_bool = {
     .dumper = DUMP_node_bool,
 };
 
-static const struct NodeKind kind_node_string = {
-    .default_dispatcher_name = "DISPATCH_node_string",
-    .default_dispatcher = DISPATCH_node_string,
-    .hash_func = HASH_node_string,
-    .specializer = SPECIALIZE_node_string,
-    .dumper = DUMP_node_string,
+static const struct NodeKind kind_node_obj_string = {
+    .default_dispatcher_name = "DISPATCH_node_obj_string",
+    .default_dispatcher = DISPATCH_node_obj_string,
+    .hash_func = HASH_node_obj_string,
+    .specializer = SPECIALIZE_node_obj_string,
+    .dumper = DUMP_node_obj_string,
 };
 
 static const struct NodeKind kind_node_nil = {
@@ -196,6 +204,27 @@ static const struct NodeKind kind_node_not = {
 // allocators
 
 NODE *
+ALLOC_node_seq(NODE * head, NODE * next) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_seq_struct));
+    _n->head.dispatcher = DISPATCH_node_seq;
+    _n->head.dispatcher_name = "DISPATCH_node_seq";
+    _n->head.kind = &kind_node_seq;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_seq.head = head;
+    _n->u.node_seq.next = next;
+    if (_n->u.node_seq.head) {_n->u.node_seq.head->head.parent = _n;}
+    if (_n->u.node_seq.next) {_n->u.node_seq.next->head.parent = _n;}
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
 ALLOC_node_if(NODE * cond, NODE * then_node, NODE * else_node) {
     NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_if_struct));
     _n->head.dispatcher = DISPATCH_node_if;
@@ -316,18 +345,18 @@ ALLOC_node_bool(bool b) {
 }
 
 NODE *
-ALLOC_node_string(const char * str) {
-    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_string_struct));
-    _n->head.dispatcher = DISPATCH_node_string;
-    _n->head.dispatcher_name = "DISPATCH_node_string";
-    _n->head.kind = &kind_node_string;
+ALLOC_node_obj_string(const char * str) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_obj_string_struct));
+    _n->head.dispatcher = DISPATCH_node_obj_string;
+    _n->head.dispatcher_name = "DISPATCH_node_obj_string";
+    _n->head.kind = &kind_node_obj_string;
     _n->head.parent = NULL;
     _n->head.flags.has_hash_value = false;
     _n->head.flags.is_specialized = false;
     _n->head.flags.is_specializing = false;
     _n->head.flags.is_dumping = false;
     _n->head.flags.no_inline = false;
-    _n->u.node_string.str = str;
+    _n->u.node_obj_string.str = str;
 
     OPTIMIZE(_n);
     if (OPTION.record_all) code_repo_add(NULL, _n, false);

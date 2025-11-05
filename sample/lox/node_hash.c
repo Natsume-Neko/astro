@@ -2,6 +2,15 @@
 // hash functions
 
 static node_hash_t
+HASH_node_seq(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_seq");
+    h = hash_merge(h, hash_node(n->u.node_seq.head));
+    h = hash_merge(h, hash_node(n->u.node_seq.next));
+    return h;
+}
+
+static node_hash_t
 HASH_node_if(NODE *n)
 {
     node_hash_t h = hash_cstr("node_if");
@@ -53,10 +62,10 @@ HASH_node_bool(NODE *n)
 }
 
 static node_hash_t
-HASH_node_string(NODE *n)
+HASH_node_obj_string(NODE *n)
 {
-    node_hash_t h = hash_cstr("node_string");
-    h = hash_merge(h, hash_cstr(n->u.node_string.str));
+    node_hash_t h = hash_cstr("node_obj_string");
+    h = hash_merge(h, hash_cstr(n->u.node_obj_string.str));
     return h;
 }
 

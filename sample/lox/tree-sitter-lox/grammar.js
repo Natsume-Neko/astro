@@ -1,0 +1,234 @@
+/**
+ * @file Parser for lox programming language, which is defined in "crafting interpreter" book.
+ * @author Natsume-Neko <natsumeneko831@outlook.com>
+ * @license MIT
+ */
+
+/// <reference types="tree-sitter-cli/dsl" />
+// @ts-check
+
+module.exports = grammar({
+  name: "lox",
+
+
+  rules: {
+    // TODO: add the actual grammar rules
+    source_file: $ => repeat($._declaration),
+
+    _declaration: $ => choice(
+      // $.class_declaration,
+      $.function_declaration,
+      $.var_declaration,
+      $._statement
+      // todo: other declarations
+    ),
+
+    function_declaration: $ => seq(
+      "fun",
+      $.identifier,
+      "(",
+      optional(
+        seq(
+          $.identifier,
+          repeat(seq(
+            ",",
+            $.identifier
+          ))
+        )
+      ),
+      ")",
+      $.block
+    ),
+
+    var_declaration: $ => seq(
+      "var",
+      $.identifier,
+      optional(seq(
+        "=",
+        $._expression
+      )),
+      ";"
+    ),
+
+
+
+    _statement: $ => choice(
+      $.block,
+      $.print_statement,
+      $.return_statement,
+      $.if_statement,
+      $.while_statement,
+      $.expression_statement,
+      // todo: other statements
+    ),
+
+    block: $ => seq(
+      "{",
+      repeat($._declaration),
+      "}"
+    ),
+
+    print_statement: $ => seq(
+      "print",
+      $._expression,
+      ";"
+    ),
+
+    return_statement: $ => seq(
+      "return",
+      optional($._expression),
+      ";"
+    ),
+
+    if_statement: $ => prec.right(1, seq(
+      "if",
+      "(",
+      $._expression,
+      ")",
+      $._statement,
+      optional(seq(
+        "else",
+        $._statement
+      ))
+    )),
+
+    while_statement: $ => seq(
+      "while",
+      "(",
+      $._expression,
+      ")",
+      $._statement
+    ),
+
+
+    expression_statement: $ => seq(
+      $._expression,
+      ";"
+    ),
+
+    _expression: $ => choice(
+      $.assignment,
+      $.logical_or,
+      $.logical_and,
+      $.equality,
+      $.comparison,
+      $.term,
+      $.factor,
+      $.unary,
+      $.call,
+      $._primary
+      // TODO: other expressions
+    ),
+
+    assignment: $ => prec(1, seq(
+      $.identifier,
+      "=",
+      $._expression
+    )),
+
+    logical_or: $ => prec.left(2, seq(
+      $._expression,
+      "||",
+      $._expression
+    )),
+
+    logical_and: $ => prec.left(3, seq(
+      $._expression,
+      "&&",
+      $._expression
+    )),
+
+    equality: $ => prec.left(4, seq(
+      $._expression,
+      choice(
+        "==",
+        "!="
+      ),
+      $._expression
+    )),
+
+    comparison: $ => prec.left(5, seq(
+      $._expression,
+      choice(
+        "<",
+        "<=",
+        ">",
+        ">="
+      ),
+      $._expression
+    )),
+
+    term: $ => prec.left(6, seq(
+      $._expression,
+      choice(
+        "+",
+        "-"
+      ),
+      $._expression
+    )),
+
+    factor: $ => prec.left(7,seq(
+      $._expression,
+      choice(
+        "*",
+        "/"
+      ),
+      $._expression
+    )),
+
+    unary: $ => prec(8, seq(
+      choice(
+        "!",
+        "-",
+        "+",
+      ),
+      $._expression
+    )),
+
+    call: $ => seq(
+      $.identifier,
+      "(",
+      optional(
+        seq(
+          $._expression,
+          repeat(seq(
+            ",",
+            $._expression
+          ))
+        )
+      ),
+      ")"
+    ),
+
+    _primary: $ => choice(
+      "true",
+      "false",
+      "nil",
+      $.number,
+      $.string_holder,
+      $.identifier,
+      $.group
+    ),
+
+    group: $ => seq(
+      "(",
+      $._expression,
+      ")"
+    ),
+
+   
+
+    string_holder: $ => seq(
+      "\"",
+      $.string,
+      "\""
+    ),
+
+    string: $ => /[a-zA-Z0-9_]*/,
+
+    identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
+
+    number: $ => /[\d]+/,
+    // These need to be refined
+  }
+});

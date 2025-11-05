@@ -1,6 +1,14 @@
 // This file is auto-generated from node.def.
 #define EVAL_ARG(c, n) (*n##_dispatcher)(c, n)
 
+static VALUE
+EVAL_node_seq(CTX * restrict c,  NODE * restrict n, NODE * head, node_dispatcher_func_t head_dispatcher, NODE * next, node_dispatcher_func_t next_dispatcher)
+{
+    EVAL_ARG(c, head);
+    EVAL_ARG(c, next);
+    return NIL_VAL;
+}
+
 
 static VALUE
 EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_func_t cond_dispatcher, NODE * then_node, node_dispatcher_func_t then_node_dispatcher, NODE * else_node, node_dispatcher_func_t else_node_dispatcher)
@@ -11,7 +19,9 @@ EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_
             EVAL_ARG(c, then_node);
             return NIL_VAL;
         } else {
-            EVAL_ARG(c, else_node);
+            if (else_node) {
+                EVAL_ARG(c, else_node);
+            }
             return NIL_VAL;
         }
     } else {
@@ -42,8 +52,13 @@ EVAL_node_print(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatche
     VALUE arg_val = EVAL_ARG(c, arg);
     if (arg_val.type == NUM) {
         printf("%f\n", arg_val.value.num);
-    } else if (arg_val.type == STRING) {
-        printf("%s\n", arg_val.value.string);
+    } else if (arg_val.type == OBJ) {
+        if (arg_val.value.obj->type == OBJ_STRING) {
+            ObjString *str = (ObjString*)arg_val.value.obj;
+            printf("%s\n", str->chars);
+        } else {
+            exit(1); // TODO: Other Obj printing
+        }
     } else if (arg_val.type == BOOLEAN) {
         printf("%s\n", arg_val.value.boolean ? "true" : "false");
     } else if (arg_val.type == NIL) {
@@ -64,10 +79,10 @@ EVAL_node_expr_stmt(CTX * restrict c,  NODE * restrict n, NODE * expr, node_disp
 static VALUE
 EVAL_node_num(CTX * restrict c,  NODE * restrict n, double num)
 {
-    VALUE * v = malloc(sizeof (VALUE));
-    v->value.num = num;
-    v->type = NUM;
-    return *v;
+    return (VALUE) {
+        .type = NUM,
+        .value.num = num
+    };
 }
 
 static VALUE
@@ -80,13 +95,13 @@ EVAL_node_bool(CTX * restrict c,  NODE * restrict n, bool b)
 }
 
 static VALUE
-EVAL_node_string(CTX * restrict c,  NODE * restrict n, const char * str)
+EVAL_node_obj_string(CTX * restrict c,  NODE * restrict n, const char * str)
 {
-    VALUE * v = malloc(sizeof (VALUE));
-    v->value.string = strdup(str);
-    v->type = STRING;
-
-    return *v;
+    Obj *string = (Obj*)allocate_string(c, strdup(str), strlen(str));
+    return (VALUE) {
+        .type = OBJ,
+        .value.obj = string
+    };
 }
 
 static VALUE
@@ -101,18 +116,23 @@ EVAL_node_add(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        VALUE * v = malloc(sizeof (VALUE));
-        v->value.num = l_val.value.num + r_val.value.num;
-        v->type = NUM;
-        return *v;
+        return (VALUE) {
+            .type = NUM,
+            .value.num = l_val.value.num + r_val.value.num
+        };
     }
-    else if (l_val.type == STRING && r_val.type == STRING) {
-        VALUE * v = malloc(sizeof (VALUE));
-        v->value.string = malloc(strlen(l_val.value.string) + strlen(r_val.value.string) + 1);
-        strcpy(v->value.string, l_val.value.string);
-        strcat(v->value.string, r_val.value.string);
-        v->type = STRING;
-        return *v;
+    else if (l_val.type == OBJ && r_val.type == OBJ && l_val.value.obj->type == OBJ_STRING && r_val.value.obj->type == OBJ_STRING) {
+        ObjString *l_str = (ObjString*)l_val.value.obj;
+        ObjString *r_str = (ObjString*)r_val.value.obj;
+        int length = l_str->length + r_str->length;
+        char *str = malloc(length + 1);
+        strcpy(str, l_str->chars);
+        strcat(str, r_str->chars);
+        Obj *string = (Obj*)allocate_string(c, str, length);
+        return (VALUE) {
+            .type = OBJ,
+            .value.obj = string
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -124,10 +144,10 @@ EVAL_node_sub(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        VALUE * v = malloc(sizeof (VALUE));
-        v->value.num = l_val.value.num - r_val.value.num;
-        v->type = NUM;
-        return *v;
+        return (VALUE) {
+            .type = NUM,
+            .value.num = l_val.value.num - r_val.value.num
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -139,10 +159,10 @@ EVAL_node_mul(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        VALUE * v = malloc(sizeof (VALUE));
-        v->value.num = l_val.value.num * r_val.value.num;
-        v->type = NUM;
-        return *v;
+        return (VALUE) {
+            .type = NUM,
+            .value.num = l_val.value.num * r_val.value.num
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -154,10 +174,10 @@ EVAL_node_div(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        VALUE * v = malloc(sizeof (VALUE));
-        v->value.num = l_val.value.num / r_val.value.num;
-        v->type = NUM;
-        return *v;
+        return (VALUE) {
+            .type = NUM,
+            .value.num = l_val.value.num / r_val.value.num
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -169,13 +189,13 @@ EVAL_node_mod(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        VALUE * v = malloc(sizeof (VALUE));
         if ((int)l_val.value.num != l_val.value.num || (int)r_val.value.num != r_val.value.num) {
             exit(1); // TODO: Error handling
         }
-        v->value.num = (int)l_val.value.num % (int)r_val.value.num;
-        v->type = NUM;
-        return *v;
+        return (VALUE) {
+            .type = NUM,
+            .value.num = (int)l_val.value.num + (int)r_val.value.num
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -186,10 +206,10 @@ EVAL_node_unary_add(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispa
 {
     VALUE arg_val = EVAL_ARG(c, arg);
     if (arg_val.type == NUM) {
-        VALUE * v = malloc(sizeof (VALUE));
-        v->value.num = arg_val.value.num;
-        v->type = NUM;
-        return *v;
+        return (VALUE) {
+            .type = NUM,
+            .value.num = arg_val.value.num
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -200,10 +220,10 @@ EVAL_node_unary_sub(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispa
 {
     VALUE arg_val = EVAL_ARG(c, arg);
     if (arg_val.type == NUM) {
-        VALUE * v = malloc(sizeof (VALUE));
-        v->value.num = -arg_val.value.num;
-        v->type = NUM;
-        return *v;
+        return (VALUE) {
+            .type = NUM,
+            .value.num = -arg_val.value.num
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -284,8 +304,8 @@ EVAL_node_eq(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_f
         } else {
             return FALSE_VAL;
         }
-    } else if (l_val.type == STRING && r_val.type == STRING) {
-        if (strcmp(l_val.value.string, r_val.value.string) == 0) {
+    } else if (l_val.type == OBJ && r_val.type == OBJ && l_val.value.obj->type == OBJ_STRING && r_val.value.obj->type == OBJ_STRING) {
+        if (strcmp(((ObjString*)l_val.value.obj)->chars, ((ObjString*)r_val.value.obj)->chars) == 0) {
             return TRUE_VAL;
         } else {
             return FALSE_VAL;
@@ -312,8 +332,8 @@ EVAL_node_neq(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
         } else {
             return FALSE_VAL;
         }
-    } else if (l_val.type == STRING && r_val.type == STRING) {
-        if (strcmp(l_val.value.string, r_val.value.string) != 0) {
+    } else if (l_val.type == OBJ && r_val.type == OBJ && l_val.value.obj->type == OBJ_STRING && r_val.value.obj->type == OBJ_STRING) {
+        if (strcmp(((ObjString*)l_val.value.obj)->chars, ((ObjString*)r_val.value.obj)->chars) != 0) {
             return TRUE_VAL;
         } else {
             return FALSE_VAL;

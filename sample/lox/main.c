@@ -2,9 +2,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "tree-sitter/lib/include/tree_sitter/api.h"
 #include "node.h"
 
 struct naruby_option OPTION;
+const TSLanguage *tree_sitter_lox();
 
 // code repository
 
@@ -125,32 +127,254 @@ generate_specialized_code(NODE *n)
     fclose(fp);
 }
 
+/**
+ * Reads the entire contents of a file into a dynamically allocated string.
+ * The caller is responsible for freeing the returned pointer.
+ *
+ * @param filename The name of the file to read.
+ * @return A pointer to the file's contents, or NULL on error.
+ */
+char* read_file_contents(const char* filename) {
+    FILE* file = NULL;
+    char* buffer = NULL;
+    long file_size = -1;
+
+    // 1. Open the file in binary read mode ("rb")
+    //    "rb" is important to get the correct file size on all systems.
+    file = fopen(filename, "rb");
+    if (file == NULL) {
+        perror("Error opening file");
+        return NULL;
+    }
+
+    // 2. Seek to the end of the file to find its size
+    if (fseek(file, 0, SEEK_END) != 0) {
+        perror("Error seeking in file");
+        fclose(file);
+        return NULL;
+    }
+
+    // 3. Get the current file position (which is the size)
+    file_size = ftell(file);
+    if (file_size == -1) {
+        perror("Error getting file size");
+        fclose(file);
+        return NULL;
+    }
+
+    // 4. Rewind to the beginning of the file
+    rewind(file);
+
+    // 5. Allocate memory for the buffer
+    //    We add +1 for the null terminator ('\0')
+    buffer = (char*)malloc(file_size + 1);
+    if (buffer == NULL) {
+        fprintf(stderr, "Error allocating memory\n");
+        fclose(file);
+        return NULL;
+    }
+
+    // 6. Read the entire file into the buffer
+    //    fread returns the number of *items* read, not bytes
+    size_t items_read = fread(buffer, 1, file_size, file);
+    if (items_read != (size_t)file_size) {
+        fprintf(stderr, "Error reading file\n");
+        fclose(file);
+        free(buffer);
+        return NULL;
+    }
+
+    // 7. Null-terminate the buffer to make it a valid C-string
+    buffer[file_size] = '\0';
+
+    // 8. Clean up and return
+    fclose(file);
+    return buffer;
+}
+
+char * get_text(char * source_code, TSNode node) {
+    uint32_t start_byte = ts_node_start_byte(node);
+        uint32_t end_byte = ts_node_end_byte(node);
+        size_t length = end_byte - start_byte;
+
+        char *node_text = (char *)malloc(length + 1);
+        if (node_text == NULL) {
+            perror("Failed to allocate memory for node text");
+            exit(1);
+        }
+        strncpy(node_text, source_code + start_byte, length);
+        node_text[length] = '\0';
+        return node_text;
+}
+
+NODE* parse(char * source_code, CTX *c, TSNode cur_node) {
+    if (strcmp(ts_node_type(cur_node), "source_file") == 0) {
+        int child_count = ts_node_child_count(cur_node);
+        NODE ** nodes = malloc(sizeof(NODE*) * child_count);
+        for (int i = 0; i < child_count; i++) {
+            TSNode child = ts_node_child(cur_node, i);
+            nodes[i] = parse(source_code, c, child);
+        }
+        NODE * seq = NULL;
+        for (int i = child_count - 1; i >= 0; i--) {
+            if (seq) {
+                seq = ALLOC_node_seq(nodes[i], seq);
+            } else {
+                seq = nodes[i];
+            }
+        }
+        return seq;
+    } else if (strcmp(ts_node_type(cur_node), "print_statement") == 0) {
+        TSNode child = ts_node_child(cur_node, 1);
+        return ALLOC_node_print(parse(source_code, c, child));
+    } else if (strcmp(ts_node_type(cur_node), "expression_statement") == 0) {
+        TSNode child = ts_node_child(cur_node, 0);
+        return ALLOC_node_expr_stmt(parse(source_code, c, child));
+    } else if (strcmp(ts_node_type(cur_node), "if_statement") == 0) {
+        TSNode cond_child = ts_node_child(cur_node, 2);
+        NODE * cond = parse(source_code, c, cond_child);
+        TSNode then_child = ts_node_child(cur_node, 4);
+        NODE * then = parse(source_code, c, then_child);
+        NODE * else_ = NULL;
+        if (ts_node_child_count(cur_node) > 6) {
+            TSNode else_child = ts_node_child(cur_node, 6);
+            else_ = parse(source_code, c, else_child);
+        }
+        return ALLOC_node_if(cond, then, else_);
+    } else if (strcmp(ts_node_type(cur_node), "while_statement") == 0) {
+        TSNode cond_child = ts_node_child(cur_node, 2);
+        NODE * cond = parse(source_code, c, cond_child);
+        TSNode body_child = ts_node_child(cur_node, 4);
+        NODE * body = parse(source_code, c, body_child);
+        return ALLOC_node_while(cond, body);
+    } else if (strcmp(ts_node_type(cur_node), "logical_or") == 0) {
+        NODE * lhs = parse(source_code, c, ts_node_child(cur_node, 0));
+        NODE * rhs = parse(source_code, c, ts_node_child(cur_node, 2));
+        return ALLOC_node_or(lhs, rhs);
+    } else if (strcmp(ts_node_type(cur_node), "logical_and") == 0) {
+        NODE * lhs = parse(source_code, c, ts_node_child(cur_node, 0));
+        NODE * rhs = parse(source_code, c, ts_node_child(cur_node, 2));
+        return ALLOC_node_and(lhs, rhs);
+    } else if (strcmp(ts_node_type(cur_node), "equality") == 0) {
+        NODE * lhs = parse(source_code, c, ts_node_child(cur_node, 0));
+        const char * op = ts_node_type(ts_node_child(cur_node, 1));
+        NODE * rhs = parse(source_code, c, ts_node_child(cur_node, 2));
+        if (strcmp(op, "!=") == 0) {
+            return ALLOC_node_neq(lhs, rhs);
+        } else if (strcmp(op, "==") == 0) {
+            return ALLOC_node_eq(lhs, rhs);
+        } else {
+            printf("NOT MATCHED");
+            exit(1); // TODO: Error handling
+        }
+    } else if (strcmp(ts_node_type(cur_node), "comparison") == 0) {
+        NODE * lhs = parse(source_code, c, ts_node_child(cur_node, 0));
+        const char * op = ts_node_type(ts_node_child(cur_node, 1));
+        NODE * rhs = parse(source_code, c, ts_node_child(cur_node, 2));
+        if (strcmp(op, ">=") == 0) {
+            return ALLOC_node_ge(lhs, rhs);
+        } else if (strcmp(op, ">") == 0) {
+            return ALLOC_node_gt(lhs, rhs);
+        } else if (strcmp(op, "<=") == 0) {
+            return ALLOC_node_le(lhs, rhs);
+        } else if (strcmp(op, "<") == 0) {
+            return ALLOC_node_lt(lhs, rhs);
+        } else {
+            printf("NOT MATCHED");
+            exit(1); // TODO: Error handling
+        }
+    } else if (strcmp(ts_node_type(cur_node), "term") == 0) {
+        NODE * lhs = parse(source_code, c, ts_node_child(cur_node, 0));
+        const char * op = ts_node_type(ts_node_child(cur_node, 1));
+        NODE * rhs = parse(source_code, c, ts_node_child(cur_node, 2));
+        if (strcmp(op, "-") == 0) {
+            return ALLOC_node_sub(lhs, rhs);
+        } else if (strcmp(op, "+") == 0) {
+            return ALLOC_node_add(lhs, rhs);
+        } else {
+            printf("NOT MATCHED");
+            exit(1); // TODO: Error handling
+        }
+    } else if (strcmp(ts_node_type(cur_node), "factor") == 0) {
+        NODE * lhs = parse(source_code, c, ts_node_child(cur_node, 0));
+        const char * op = ts_node_type(ts_node_child(cur_node, 1));
+        NODE * rhs = parse(source_code, c, ts_node_child(cur_node, 2));
+        if (strcmp(op, "/") == 0) {
+            return ALLOC_node_div(lhs, rhs);
+        } else if (strcmp(op, "*") == 0) {
+            return ALLOC_node_mul(lhs, rhs);
+        } else {
+            printf("NOT MATCHED");
+            exit(1); // TODO: Error handling, add mod
+        }
+    } else if (strcmp(ts_node_type(cur_node), "unary") == 0) {
+        const char * op = ts_node_type(ts_node_child(cur_node, 0));
+        NODE * arg = parse(source_code, c, ts_node_child(cur_node, 1));
+        if (strcmp(op, "-") == 0) {
+            return ALLOC_node_unary_sub(arg);
+        } else if (strcmp(op, "+") == 0) {
+            return ALLOC_node_unary_add(arg);
+        } else if (strcmp(op, "!") == 0) {
+            return ALLOC_node_not(arg);
+        } else {
+            printf("NOT MATCHED");
+            exit(1); // TODO: Error handling
+        }
+    } else if (strcmp(ts_node_type(cur_node), "number") == 0) {
+        const char * str = get_text(source_code, cur_node);
+        return ALLOC_node_num(atof(str));
+    } else if (strcmp(ts_node_type(cur_node), "string_holder") == 0) {
+        const char * str = get_text(source_code, ts_node_child(cur_node, 1));
+        return ALLOC_node_obj_string(str);
+    } else if (strcmp(ts_node_type(cur_node), "nil") == 0) {
+        return ALLOC_node_nil(0);
+    } else if (strcmp(ts_node_type(cur_node), "true") == 0) {
+        return ALLOC_node_bool(true);
+    } else if (strcmp(ts_node_type(cur_node), "false") == 0) {
+        return ALLOC_node_bool(false);
+    } else if (strcmp(ts_node_type(cur_node), "group") == 0) {
+        return parse(source_code, c, ts_node_child(cur_node, 1));
+    }
+    printf("Error Token: %s\n", ts_node_type(cur_node));
+    exit(1); // TODO: Error handling
+}
+
 int
 main(int argc, char *argv[])
 {
     INIT();
     CTX *c = malloc(sizeof(CTX));
 
-    
-    // // 1 + 2 * 3
-    // NODE *ast = ALLOC_node_add(ALLOC_node_num(1),
-    //                            ALLOC_node_mul(
-    //                                ALLOC_node_num(2),
-    //                                ALLOC_node_num(3)));
-    // NODE *ast = ALLOC_node_add(ALLOC_node_string("hello"), ALLOC_node_string(" world!"));
-    NODE *ast = ALLOC_node_if(ALLOC_node_not(ALLOC_node_eq(
-        ALLOC_node_string("hello!!!"), ALLOC_node_string("hello!!!"))),
-     ALLOC_node_nil(0), ALLOC_node_print(
-        ALLOC_node_add(ALLOC_node_num(1),
-                            ALLOC_node_mul(
-                                ALLOC_node_num(2),
-                                ALLOC_node_num(3)))
-    ));
+    if (argc < 2) {
+        fprintf(stderr, "Usage: %s <filename>\n", argv[0]);
+        return 1;
+    }
+    char* filename = argv[1];
+    char* contents = read_file_contents(filename);
+    if (contents == NULL) {
+        return 1;
+    }
+
+    TSParser *parser = ts_parser_new();
+    ts_parser_set_language(parser, tree_sitter_lox());
+    TSTree *tree = ts_parser_parse_string(
+        parser, 
+        NULL, 
+        contents, 
+        strlen(contents));
+    TSNode root_node = ts_tree_root_node(tree);
+
+    NODE *ast = parse(contents, c, root_node);
     DUMP(stdout, ast, true);
     printf("\n");
     OPTIMIZE(ast);
 
-    printf("result: %s\n", EVAL(c, ast).value.string);
+    // printf("result: %s\n", ((ObjString *)EVAL(c, ast).value.obj)->chars);
+    EVAL(c, ast);
+    
     generate_specialized_code(ast);
+    ts_tree_delete(tree);
+    ts_parser_delete(parser);
+    free(contents);
     return 0;
 }

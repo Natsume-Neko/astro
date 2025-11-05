@@ -2,6 +2,16 @@
 // dispatchers
 
 static VALUE
+DISPATCH_node_seq(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_seq(c, n, n->u.node_seq.head, n->u.node_seq.head->head.dispatcher, n->u.node_seq.next, n->u.node_seq.next->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_if(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
@@ -62,10 +72,10 @@ DISPATCH_node_bool(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
-DISPATCH_node_string(CTX * restrict c,  NODE * restrict n)
+DISPATCH_node_obj_string(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
-    VALUE v = EVAL_node_string(c, n, n->u.node_string.str);
+    VALUE v = EVAL_node_obj_string(c, n, n->u.node_obj_string.str);
     dispatch_info(c, n, 1);
 
     return v;

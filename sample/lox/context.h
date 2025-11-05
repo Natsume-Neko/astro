@@ -3,9 +3,25 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+
+typedef enum {
+    OBJ_STRING,
+} ObjType;
+
+typedef struct Obj {
+    ObjType type;
+    struct Obj *next;
+} Obj;
+
+typedef struct {
+    Obj obj;
+    int length;
+    char *chars;
+} ObjString;
+
 typedef enum ValueType {
     NUM,
-    STRING,
+    OBJ,
     BOOLEAN,
     NIL
 } ValueType;
@@ -13,12 +29,13 @@ typedef enum ValueType {
 typedef struct Value {
     union {
         double num;
-        char * string;
+        Obj* obj;
         bool boolean;
         uint32_t nil;
     } value;
     ValueType type;
 } VALUE;
+
 
 
 struct naruby_option {
@@ -68,7 +85,11 @@ typedef struct builtin_func {
 typedef struct CTX_struct {
     VALUE *env;
     VALUE *fp;
+    Obj *objects;
     unsigned int func_set_cnt;
     struct function_entry *func_set;
     state_serial_t serial;
 } CTX;
+
+Obj* allocate_object(CTX *c, size_t size, ObjType type);
+ObjString* allocate_string(CTX *c, char* chars, int length);

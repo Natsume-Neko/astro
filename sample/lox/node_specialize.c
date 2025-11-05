@@ -2,6 +2,38 @@
 // specializers
 
 static void
+SPECIALIZE_node_seq(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_seq.head);
+    SPECIALIZE(fp, n->u.node_seq.next);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_seq.head) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_seq.head->head.dispatcher_name); }
+    if (n->u.node_seq.next) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_seq.next->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_seq(c, n, \n");
+    fprintf(fp, "        n->u.node_seq.head,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_seq.head));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_seq.next,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_seq.next));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
 SPECIALIZE_node_if(FILE *fp, NODE *n)
 {
     SPECIALIZE(fp, n->u.node_if.cond);
@@ -177,7 +209,7 @@ SPECIALIZE_node_bool(FILE *fp, NODE *n)
 }
 
 static void
-SPECIALIZE_node_string(FILE *fp, NODE *n)
+SPECIALIZE_node_obj_string(FILE *fp, NODE *n)
 {
 
     const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
@@ -194,8 +226,8 @@ SPECIALIZE_node_string(FILE *fp, NODE *n)
     fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
     fprintf(fp, "{\n");
     fprintf(fp, "    dispatch_info(c, n, false);\n");
-    fprintf(fp, "    VALUE v = EVAL_node_string(c, n, \n");
-    fprintf(fp, "        \"%s\"", n->u.node_string.str);
+    fprintf(fp, "    VALUE v = EVAL_node_obj_string(c, n, \n");
+    fprintf(fp, "        \"%s\"", n->u.node_obj_string.str);
     fprintf(fp, "\n    );\n");
     fprintf(fp, "    dispatch_info(c, n, true);\n");
     fprintf(fp, "    return v;\n");

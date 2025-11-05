@@ -2,6 +2,21 @@
 // dumpers
 
 static void
+DUMP_node_seq(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_seq ");
+          DUMP(fp, n->u.node_seq.head, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_seq.next, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_if(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -86,11 +101,11 @@ DUMP_node_bool(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
-DUMP_node_string(FILE *fp, NODE *n, bool oneline)
+DUMP_node_obj_string(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
-        fprintf(fp, "(node_string ");
-          fprintf(fp, "\"%s\"", n->u.node_string.str);
+        fprintf(fp, "(node_obj_string ");
+          fprintf(fp, "\"%s\"", n->u.node_obj_string.str);
         fprintf(fp, ")");
   }
   else {

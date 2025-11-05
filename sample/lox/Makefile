@@ -10,9 +10,10 @@ NODE_GENFILES=node_eval.c \
 
 optflags=-O3
 
-lox: *.c Makefile $(NODE_GENFILES) node.c
+lox: *.c Makefile $(NODE_GENFILES) node.c tree-sitter-lox/src/parser.c
 	gcc -I. $(optflags) -ggdb3 -Wall \
-            -o lox main.c node.c
+            -o lox \
+             main.c node.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
 
 node_eval.c: ../../lib/* node.def
 	ruby -I ../../lib -r astrogen -e 'ASTroGen.start []'

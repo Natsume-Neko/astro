@@ -1,0 +1,2 @@
+if ("hello" == "world") 100; else print true;
+print "hello_world";
