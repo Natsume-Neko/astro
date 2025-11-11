@@ -5,6 +5,16 @@ struct node_seq_struct {
     NODE * next;
 };
 
+struct node_var_declaration_global_struct {
+    char * ident;
+    NODE * init;
+};
+
+struct node_var_declaration_local_struct {
+    uint32_t index;
+    NODE * init;
+};
+
 struct node_if_struct {
     NODE * cond;
     NODE * then_node;
@@ -24,6 +34,14 @@ struct node_expr_stmt_struct {
     NODE * expr;
 };
 
+struct node_ident_global_struct {
+    char * ident;
+};
+
+struct node_ident_local_struct {
+    uint32_t index;
+};
+
 struct node_num_struct {
     double num;
 };
@@ -33,11 +51,21 @@ struct node_bool_struct {
 };
 
 struct node_obj_string_struct {
-    const char * str;
+    char * str;
 };
 
 struct node_nil_struct {
     uint32_t _;
+};
+
+struct node_assignment_global_struct {
+    char * ident;
+    NODE * value;
+};
+
+struct node_assignment_local_struct {
+    uint32_t index;
+    NODE * value;
 };
 
 struct node_add_struct {
@@ -122,14 +150,20 @@ struct Node {
 
     union {
         struct node_seq_struct node_seq;
+        struct node_var_declaration_global_struct node_var_declaration_global;
+        struct node_var_declaration_local_struct node_var_declaration_local;
         struct node_if_struct node_if;
         struct node_while_struct node_while;
         struct node_print_struct node_print;
         struct node_expr_stmt_struct node_expr_stmt;
+        struct node_ident_global_struct node_ident_global;
+        struct node_ident_local_struct node_ident_local;
         struct node_num_struct node_num;
         struct node_bool_struct node_bool;
         struct node_obj_string_struct node_obj_string;
         struct node_nil_struct node_nil;
+        struct node_assignment_global_struct node_assignment_global;
+        struct node_assignment_local_struct node_assignment_local;
         struct node_add_struct node_add;
         struct node_sub_struct node_sub;
         struct node_mul_struct node_mul;
@@ -151,14 +185,20 @@ struct Node {
 
 // allocators
 NODE *ALLOC_node_seq(NODE * head, NODE * next);;
+NODE *ALLOC_node_var_declaration_global(char * ident, NODE * init);;
+NODE *ALLOC_node_var_declaration_local(uint32_t index, NODE * init);;
 NODE *ALLOC_node_if(NODE * cond, NODE * then_node, NODE * else_node);;
 NODE *ALLOC_node_while(NODE * cond, NODE * body);;
 NODE *ALLOC_node_print(NODE * arg);;
 NODE *ALLOC_node_expr_stmt(NODE * expr);;
+NODE *ALLOC_node_ident_global(char * ident);;
+NODE *ALLOC_node_ident_local(uint32_t index);;
 NODE *ALLOC_node_num(double num);;
 NODE *ALLOC_node_bool(bool b);;
-NODE *ALLOC_node_obj_string(const char * str);;
+NODE *ALLOC_node_obj_string(char * str);;
 NODE *ALLOC_node_nil(uint32_t _);;
+NODE *ALLOC_node_assignment_global(char * ident, NODE * value);;
+NODE *ALLOC_node_assignment_local(uint32_t index, NODE * value);;
 NODE *ALLOC_node_add(NODE * lhs, NODE * rhs);;
 NODE *ALLOC_node_sub(NODE * lhs, NODE * rhs);;
 NODE *ALLOC_node_mul(NODE * lhs, NODE * rhs);;

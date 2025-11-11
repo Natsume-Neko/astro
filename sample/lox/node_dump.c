@@ -17,6 +17,36 @@ DUMP_node_seq(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_var_declaration_global(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_var_declaration_global ");
+          fprintf(fp, "\"%s\"", n->u.node_var_declaration_global.ident);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_var_declaration_global.init, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_var_declaration_local(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_var_declaration_local ");
+          fprintf(fp, "%u", n->u.node_var_declaration_local.index);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_var_declaration_local.init, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_if(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -75,6 +105,32 @@ DUMP_node_expr_stmt(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_ident_global(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_ident_global ");
+          fprintf(fp, "\"%s\"", n->u.node_ident_global.ident);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_ident_local(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_ident_local ");
+          fprintf(fp, "%u", n->u.node_ident_local.index);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_num(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -119,6 +175,36 @@ DUMP_node_nil(FILE *fp, NODE *n, bool oneline)
     if (oneline) {
         fprintf(fp, "(node_nil ");
           fprintf(fp, "%u", n->u.node_nil._);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_assignment_global(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_assignment_global ");
+          fprintf(fp, "\"%s\"", n->u.node_assignment_global.ident);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_assignment_global.value, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_assignment_local(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_assignment_local ");
+          fprintf(fp, "%u", n->u.node_assignment_local.index);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_assignment_local.value, oneline);
         fprintf(fp, ")");
   }
   else {

@@ -3,7 +3,6 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-
 typedef enum {
     OBJ_STRING,
 } ObjType;
@@ -17,6 +16,7 @@ typedef struct {
     Obj obj;
     int length;
     char *chars;
+    uint32_t hash;
 } ObjString;
 
 typedef enum ValueType {
@@ -36,9 +36,29 @@ typedef struct Value {
     ValueType type;
 } VALUE;
 
+typedef struct {
+    char* name;
+    uint32_t depth;
+} LocalState;
+
+typedef struct {
+    ObjString* key;
+    VALUE value;
+} Entry;
+
+typedef struct {
+    int count;
+    int capacity;
+    Entry* entries;
+} Table;
+
+void init_table(Table* table);
+bool table_set(Table* table, ObjString* key, VALUE value);
+bool table_get(Table* table, ObjString* key, VALUE* value);
+bool table_delete(Table* table, ObjString* key);
 
 
-struct naruby_option {
+struct lox_option {
     // language
     bool static_lang;
 
@@ -53,7 +73,7 @@ struct naruby_option {
     bool quiet;
 };
 
-extern struct naruby_option OPTION;
+extern struct lox_option OPTION;
 typedef uint64_t state_serial_t;
 
 struct function_entry {
@@ -83,13 +103,14 @@ typedef struct builtin_func {
 
 
 typedef struct CTX_struct {
-    VALUE *env;
-    VALUE *fp;
+    Table *globals;
     Obj *objects;
-    unsigned int func_set_cnt;
-    struct function_entry *func_set;
-    state_serial_t serial;
+    VALUE locals[256];
 } CTX;
 
+void init_ctx(CTX *c);
+
 Obj* allocate_object(CTX *c, size_t size, ObjType type);
-ObjString* allocate_string(CTX *c, char* chars, int length);
+ObjString* allocate_string(CTX *c, char* chars, int length, uint32_t hash);
+ObjString* copy_string(CTX * c, const char* chars, int length);
+ObjString* take_string(CTX * c, char* chars, int length);

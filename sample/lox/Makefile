@@ -10,13 +10,19 @@ NODE_GENFILES=node_eval.c \
 
 optflags=-O3
 
-lox: *.c Makefile $(NODE_GENFILES) node.c tree-sitter-lox/src/parser.c
+lox: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
 	gcc -I. $(optflags) -ggdb3 -Wall \
             -o lox \
-             main.c node.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
+             main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
 
 node_eval.c: ../../lib/* node.def
 	ruby -I ../../lib -r astrogen -e 'ASTroGen.start []'
+
+tree-sitter-lox/src/parser.c: tree-sitter-lox/grammar.js
+	cd tree-sitter-lox && \
+	/home/natsumeneko/workspace/astro/.devenv/state/cargo-install/bin/tree-sitter generate && \
+	cd ..
+
 
 node_specialized.c:
 	touch node_specialized.c

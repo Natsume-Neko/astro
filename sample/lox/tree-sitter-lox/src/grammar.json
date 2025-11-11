@@ -686,7 +686,7 @@
     },
     "string": {
       "type": "PATTERN",
-      "value": "[a-zA-Z0-9_]*"
+      "value": "(?:[^\"\\\\])*"
     },
     "identifier": {
       "type": "PATTERN",
@@ -694,7 +694,7 @@
     },
     "number": {
       "type": "PATTERN",
-      "value": "[\\d]+"
+      "value": "\\d+(\\.\\d*)?|\\.\\d+"
     }
   },
   "extras": [

@@ -1,2 +1,7 @@
-if ("hello" == "world") 100; else print true;
-print "hello_world";
+{
+    var x = 100000000;
+    while (x >= 0) {
+        x = x - 1;
+    }
+    print x;
+}

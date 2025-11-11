@@ -4,38 +4,10 @@
 #include <stdint.h>
 
 #include "node.h"
-// #include "context.h"
 
-
-const VALUE NIL_VAL = {
-    .value.nil = 0,
-    .type = NIL
-};
-
-const VALUE TRUE_VAL = {
-    .value.boolean = true,
-    .type = BOOLEAN
-};
-
-const VALUE FALSE_VAL = {
-    .value.boolean = false,
-    .type = BOOLEAN
-};
-
-Obj* allocate_object(CTX *c, size_t size, ObjType type) {
-  Obj* object = (Obj*)malloc(size);
-  object->type = type;
-  object->next = c->objects;
-  c->objects = object;
-  return object;
-}
-
-ObjString* allocate_string(CTX *c, char* chars, int length) {
-    ObjString* string = (ObjString*)allocate_object(c, sizeof(ObjString), OBJ_STRING);
-    string->length = length;
-    string->chars = chars;
-    return string;
-}
+extern const VALUE NIL_VAL;
+extern const VALUE TRUE_VAL;
+extern const VALUE FALSE_VAL;
 
 typedef uint64_t node_hash_t;
 

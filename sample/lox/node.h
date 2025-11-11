@@ -1,7 +1,9 @@
 #ifndef NODE_H
 #define NODE_H 1
-
+#ifndef CONTEXT_H
+#define CONTEXT_H 1
 #include "context.h"
+#endif // CONTEXT_H
 
 void sc_repo_clear(void);
 

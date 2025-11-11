@@ -11,6 +11,24 @@ HASH_node_seq(NODE *n)
 }
 
 static node_hash_t
+HASH_node_var_declaration_global(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_var_declaration_global");
+    h = hash_merge(h, hash_cstr(n->u.node_var_declaration_global.ident));
+    h = hash_merge(h, hash_node(n->u.node_var_declaration_global.init));
+    return h;
+}
+
+static node_hash_t
+HASH_node_var_declaration_local(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_var_declaration_local");
+    h = hash_merge(h, hash_uint32(n->u.node_var_declaration_local.index));
+    h = hash_merge(h, hash_node(n->u.node_var_declaration_local.init));
+    return h;
+}
+
+static node_hash_t
 HASH_node_if(NODE *n)
 {
     node_hash_t h = hash_cstr("node_if");
@@ -46,6 +64,22 @@ HASH_node_expr_stmt(NODE *n)
 }
 
 static node_hash_t
+HASH_node_ident_global(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_ident_global");
+    h = hash_merge(h, hash_cstr(n->u.node_ident_global.ident));
+    return h;
+}
+
+static node_hash_t
+HASH_node_ident_local(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_ident_local");
+    h = hash_merge(h, hash_uint32(n->u.node_ident_local.index));
+    return h;
+}
+
+static node_hash_t
 HASH_node_num(NODE *n)
 {
     node_hash_t h = hash_cstr("node_num");
@@ -74,6 +108,24 @@ HASH_node_nil(NODE *n)
 {
     node_hash_t h = hash_cstr("node_nil");
     h = hash_merge(h, hash_uint32(n->u.node_nil._));
+    return h;
+}
+
+static node_hash_t
+HASH_node_assignment_global(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_assignment_global");
+    h = hash_merge(h, hash_cstr(n->u.node_assignment_global.ident));
+    h = hash_merge(h, hash_node(n->u.node_assignment_global.value));
+    return h;
+}
+
+static node_hash_t
+HASH_node_assignment_local(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_assignment_local");
+    h = hash_merge(h, hash_uint32(n->u.node_assignment_local.index));
+    h = hash_merge(h, hash_node(n->u.node_assignment_local.value));
     return h;
 }
 

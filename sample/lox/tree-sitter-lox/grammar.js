@@ -224,11 +224,10 @@ module.exports = grammar({
       "\""
     ),
 
-    string: $ => /[a-zA-Z0-9_]*/,
+    string: $ => /(?:[^"\\])*/,
 
     identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
 
-    number: $ => /[\d]+/,
-    // These need to be refined
+    number: $ => /\d+(\.\d*)?|\.\d+/,
   }
 });

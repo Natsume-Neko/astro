@@ -12,6 +12,26 @@ DISPATCH_node_seq(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_var_declaration_global(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_var_declaration_global(c, n, n->u.node_var_declaration_global.ident, n->u.node_var_declaration_global.init, n->u.node_var_declaration_global.init->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_var_declaration_local(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_var_declaration_local(c, n, n->u.node_var_declaration_local.index, n->u.node_var_declaration_local.init, n->u.node_var_declaration_local.init->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_if(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
@@ -52,6 +72,26 @@ DISPATCH_node_expr_stmt(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_ident_global(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_ident_global(c, n, n->u.node_ident_global.ident);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_ident_local(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_ident_local(c, n, n->u.node_ident_local.index);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_num(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
@@ -86,6 +126,26 @@ DISPATCH_node_nil(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
     VALUE v = EVAL_node_nil(c, n, n->u.node_nil._);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_assignment_global(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_assignment_global(c, n, n->u.node_assignment_global.ident, n->u.node_assignment_global.value, n->u.node_assignment_global.value->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_assignment_local(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_assignment_local(c, n, n->u.node_assignment_local.index, n->u.node_assignment_local.value, n->u.node_assignment_local.value->head.dispatcher);
     dispatch_info(c, n, 1);
 
     return v;

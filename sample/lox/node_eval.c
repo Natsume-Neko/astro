@@ -9,6 +9,29 @@ EVAL_node_seq(CTX * restrict c,  NODE * restrict n, NODE * head, node_dispatcher
     return NIL_VAL;
 }
 
+static VALUE
+EVAL_node_var_declaration_global(CTX * restrict c,  NODE * restrict n, char * ident, NODE * init, node_dispatcher_func_t init_dispatcher)
+{
+    ObjString* str = take_string(c, ident, strlen(ident));
+    VALUE init_val = NIL_VAL;
+    if (init) {
+        init_val = EVAL_ARG(c, init);
+    }
+    table_set(c->globals, str, init_val);
+    return NIL_VAL;
+}
+
+static VALUE
+EVAL_node_var_declaration_local(CTX * restrict c,  NODE * restrict n, uint32_t index, NODE * init, node_dispatcher_func_t init_dispatcher)
+{
+    VALUE init_val = NIL_VAL;
+    if (init) {
+        init_val = EVAL_ARG(c, init);
+    }
+    c->locals[index] = init_val;
+    return NIL_VAL;
+}
+
 
 static VALUE
 EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_func_t cond_dispatcher, NODE * then_node, node_dispatcher_func_t then_node_dispatcher, NODE * else_node, node_dispatcher_func_t else_node_dispatcher)
@@ -25,6 +48,7 @@ EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_
             return NIL_VAL;
         }
     } else {
+        printf("The condition must be a boolean");
         exit(1); // TODO: Error handling
     }
 }
@@ -34,12 +58,14 @@ EVAL_node_while(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatch
 {
     VALUE cond_val = EVAL_ARG(c, cond);
     if (cond_val.type != BOOLEAN) {
+        printf("The condition must be a boolean");
         exit(1); // TODO: Error handling
     }
     while (cond_val.value.boolean) {
         EVAL_ARG(c, body);
         cond_val = EVAL_ARG(c, cond);
         if (cond_val.type != BOOLEAN) {
+            printf("The condition must be a boolean");
             exit(1); // TODO: Error handling
         }
     }
@@ -77,6 +103,27 @@ EVAL_node_expr_stmt(CTX * restrict c,  NODE * restrict n, NODE * expr, node_disp
 }
 
 static VALUE
+EVAL_node_ident_global(CTX * restrict c,  NODE * restrict n, char * ident)
+{
+    ObjString* str = take_string(c, ident, strlen(ident));
+    VALUE val;
+    if (table_get(c->globals, str, &val)) {
+        return val;
+    } else {
+        printf("Cannot find the variable, in NODE_IDENT_GLOBAL");
+        exit(1); // TODO: Error handling
+    }
+}
+
+static VALUE
+EVAL_node_ident_local(CTX * restrict c,  NODE * restrict n, uint32_t index)
+{
+    VALUE val = c->locals[index];
+    return val;
+}
+
+
+static VALUE
 EVAL_node_num(CTX * restrict c,  NODE * restrict n, double num)
 {
     return (VALUE) {
@@ -95,9 +142,9 @@ EVAL_node_bool(CTX * restrict c,  NODE * restrict n, bool b)
 }
 
 static VALUE
-EVAL_node_obj_string(CTX * restrict c,  NODE * restrict n, const char * str)
+EVAL_node_obj_string(CTX * restrict c,  NODE * restrict n, char * str)
 {
-    Obj *string = (Obj*)allocate_string(c, strdup(str), strlen(str));
+    Obj *string = (Obj*)take_string(c, str, strlen(str));
     return (VALUE) {
         .type = OBJ,
         .value.obj = string
@@ -108,6 +155,28 @@ static VALUE
 EVAL_node_nil(CTX * restrict c,  NODE * restrict n, uint32_t _)
 {
     return NIL_VAL;
+}
+
+static VALUE
+EVAL_node_assignment_global(CTX * restrict c,  NODE * restrict n, char * ident, NODE * value, node_dispatcher_func_t value_dispatcher)
+{
+    ObjString* str = take_string(c, ident, strlen(ident));
+    VALUE value_val = EVAL_ARG(c, value);
+    VALUE dummy;
+    if (table_get(c->globals, str, &dummy)) {
+        table_set(c->globals, str, value_val);
+        return value_val;
+    } else {
+        exit(1); // TODO: Error handling
+    }
+}
+
+static VALUE
+EVAL_node_assignment_local(CTX * restrict c,  NODE * restrict n, uint32_t index, NODE * value, node_dispatcher_func_t value_dispatcher)
+{
+    VALUE value_val = EVAL_ARG(c, value);
+    c->locals[index] = value_val;
+    return value_val;
 }
 
 static VALUE
@@ -128,7 +197,7 @@ EVAL_node_add(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
         char *str = malloc(length + 1);
         strcpy(str, l_str->chars);
         strcat(str, r_str->chars);
-        Obj *string = (Obj*)allocate_string(c, str, length);
+        Obj *string = (Obj*)take_string(c, str, length);
         return (VALUE) {
             .type = OBJ,
             .value.obj = string

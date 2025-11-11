@@ -53,6 +53,8 @@ module ASTroGen
             "hash_node(#{val})"
           when 'const char *'
             "hash_cstr(#{val})"
+          when 'char *'
+            "hash_cstr(#{val})"
           when 'struct builtin_func *'
             "hash_builtin_func(#{val})"
           when 'builtin_func_ptr'
@@ -79,6 +81,8 @@ module ASTroGen
           when 'bool'
             "        fprintf(fp, \"%s\", n->u.#{name}.#{self.name} ? \"true\" : \"false\");"
           when 'const char *'
+            "        fprintf(fp, \"\\\"%s\\\"\", n->u.#{name}.#{self.name});"
+          when 'char *'
             "        fprintf(fp, \"\\\"%s\\\"\", n->u.#{name}.#{self.name});"
           when 'struct builtin_func *'
             "        fprintf(fp, \"bf:%s\", n->u.#{name}.#{self.name}->name);"
@@ -108,6 +112,8 @@ module ASTroGen
           when 'bool'
             "    fprintf(fp, \"        %s\", n->u.#{name}.#{self.name} ? \"true\" : \"false\");"
           when 'const char *'
+            "    fprintf(fp, \"        \\\"%s\\\"\", n->u.#{name}.#{self.name});"
+          when 'char *'
             "    fprintf(fp, \"        \\\"%s\\\"\", n->u.#{name}.#{self.name});"
           when 'struct builtin_func *'
             "    fprintf(fp, \"        %s\", \"n->u.#{name}.#{self.name}\");"

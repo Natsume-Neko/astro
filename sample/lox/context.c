@@ -1,0 +1,158 @@
+#include <stdlib.h>
+#include <string.h>
+#include "context.h"
+
+const VALUE NIL_VAL = {
+    .value.nil = 0,
+    .type = NIL
+};
+
+const VALUE TRUE_VAL = {
+    .value.boolean = true,
+    .type = BOOLEAN
+};
+
+const VALUE FALSE_VAL = {
+    .value.boolean = false,
+    .type = BOOLEAN
+};
+
+Obj* allocate_object(CTX *c, size_t size, ObjType type) {
+  Obj* object = (Obj*)malloc(size);
+  object->type = type;
+  object->next = c->objects;
+  c->objects = object;
+  return object;
+}
+
+ObjString* allocate_string(CTX *c, char* chars, int length, uint32_t hash) {
+    ObjString* string = (ObjString*)allocate_object(c, sizeof(ObjString), OBJ_STRING);
+    string->length = length;
+    string->chars = chars;
+    string->hash = hash;
+    return string;
+}
+
+static uint32_t hash_string(const char* key, int length) {
+    uint32_t hash = 2166136261u;
+    for (int i = 0; i < length; i++) {
+        hash ^= (uint8_t)key[i];
+        hash *= 16777619;
+    }
+    return hash;
+}
+
+ObjString* copy_string(CTX * c, const char* chars, int length) {
+    char *heap_chars = strdup(chars);
+    uint32_t hash = hash_string(heap_chars, length);
+    return allocate_string(c, heap_chars, length, hash);
+}
+
+ObjString* take_string(CTX * c, char* chars, int length) {
+    uint32_t hash = hash_string(chars, length);
+    return allocate_string(c, chars, length, hash);
+}
+
+#define TABLE_MAX_LOAD 0.75
+
+void init_table(Table *table) {
+    table->count = 0;
+    table->capacity = 0;
+    table->entries = NULL;
+}
+
+void free_table(Table *table) {
+    free(table->entries);
+    init_table(table);
+}
+
+
+static Entry* find_entry(Entry* entries, int capacity, ObjString* key) {
+    uint32_t index = key->hash % capacity;
+    Entry* tombstone = NULL;
+    for (;;) {
+        Entry* entry = &entries[index];
+        if (entry->key == NULL) {
+            if (entry->value.type == NIL) {
+                return tombstone != NULL ? tombstone : entry;
+            } else {
+                if (tombstone == NULL) tombstone = entry;
+            }
+        } else if (entry->key->hash == key->hash && strcmp(key->chars, entry->key->chars) == 0) {
+            return entry;
+        }
+        index = (index + 1) % capacity;
+    }
+}
+
+static void adjust_capacity(Table *table, int capacity) {
+    Entry *entries = malloc(capacity * sizeof(Entry));
+    for (int i = 0; i < capacity; i++) {
+        entries[i].key = NULL;
+        entries[i].value = NIL_VAL;
+    }
+
+    table->count = 0;
+    for (int i = 0; i < table->capacity; i++) {
+        Entry* entry = &table->entries[i];
+        if (entry->key == NULL) continue;
+
+        Entry* dest = find_entry(entries, capacity, entry->key);
+        dest->key = entry->key;
+        dest->value = entry->value;
+        table->count++;
+    }
+
+    free(table->entries);
+
+    table->entries = entries;
+    table->capacity = capacity;
+}
+
+
+bool table_set(Table *table, ObjString *key, VALUE value) {
+    if (table->count + 1 > table->capacity * TABLE_MAX_LOAD) {
+        uint32_t capacity;
+        if (table->capacity < 8) {
+            capacity = 8;
+        } else {
+            capacity = table->capacity * 2;
+        }
+        adjust_capacity(table, capacity);
+    }
+
+    Entry* entry = find_entry(table->entries, table->capacity, key);
+    bool is_new_key = entry->key == NULL;
+    if (is_new_key && entry->value.type == NIL) table->count++;
+
+    entry->key = key;
+    entry->value = value;
+    return is_new_key;
+}
+
+bool table_get(Table *table, ObjString *key, VALUE *value) {
+    if (table->entries == NULL) return false;
+
+    Entry* entry = find_entry(table->entries, table->capacity, key);
+    if (entry->key == NULL) return false;
+
+    *value = entry->value;
+    return true;
+}
+
+bool table_delete(Table *table, ObjString *key) {
+    if (table->count == 0) return false;
+
+    Entry* entry = find_entry(table->entries, table->capacity, key);
+    if (entry->key == NULL) return false;
+
+    entry->key = NULL;
+    entry->value = TRUE_VAL;
+    return true;
+}
+
+void init_ctx(CTX *c) {
+    c->objects = NULL;
+    c->globals = malloc(sizeof(Table));
+    init_table(c->globals);
+}

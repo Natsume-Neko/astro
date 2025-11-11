@@ -12,7 +12,7 @@ NODE_GENFILES=node_eval.c \
               node_hash.c \
               node_head.h
 optflags=-O3
-BITEM=fib
+BITEM=loop
 ITEM=test.na.rb
 CC=gcc
 
