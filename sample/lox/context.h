@@ -28,7 +28,7 @@ typedef enum ValueType {
 
 typedef struct Value {
     union {
-        double num;
+        int32_t num;
         Obj* obj;
         bool boolean;
         uint32_t nil;

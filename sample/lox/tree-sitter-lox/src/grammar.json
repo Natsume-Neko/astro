@@ -694,7 +694,7 @@
     },
     "number": {
       "type": "PATTERN",
-      "value": "\\d+(\\.\\d*)?|\\.\\d+"
+      "value": "\\d+"
     }
   },
   "extras": [

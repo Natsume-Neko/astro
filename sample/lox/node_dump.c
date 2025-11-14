@@ -135,7 +135,7 @@ DUMP_node_num(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
         fprintf(fp, "(node_num ");
-          fprintf(fp, "%f", n->u.node_num.num);
+          fprintf(fp, "%d", n->u.node_num.num);
         fprintf(fp, ")");
   }
   else {

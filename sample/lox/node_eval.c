@@ -56,6 +56,7 @@ EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_
 static VALUE
 EVAL_node_while(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_func_t cond_dispatcher, NODE * body, node_dispatcher_func_t body_dispatcher)
 {
+    // asm ("; while_node_here");
     VALUE cond_val = EVAL_ARG(c, cond);
     if (cond_val.type != BOOLEAN) {
         printf("The condition must be a boolean");
@@ -69,6 +70,7 @@ EVAL_node_while(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatch
             exit(1); // TODO: Error handling
         }
     }
+    // asm("; while_node_end");
     return NIL_VAL;
 }
 
@@ -77,7 +79,7 @@ EVAL_node_print(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatche
 {
     VALUE arg_val = EVAL_ARG(c, arg);
     if (arg_val.type == NUM) {
-        printf("%f\n", arg_val.value.num);
+        printf("%d\n", arg_val.value.num);
     } else if (arg_val.type == OBJ) {
         if (arg_val.value.obj->type == OBJ_STRING) {
             ObjString *str = (ObjString*)arg_val.value.obj;
@@ -124,7 +126,7 @@ EVAL_node_ident_local(CTX * restrict c,  NODE * restrict n, uint32_t index)
 
 
 static VALUE
-EVAL_node_num(CTX * restrict c,  NODE * restrict n, double num)
+EVAL_node_num(CTX * restrict c,  NODE * restrict n, int32_t num)
 {
     return (VALUE) {
         .type = NUM,

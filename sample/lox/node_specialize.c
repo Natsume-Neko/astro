@@ -285,7 +285,7 @@ SPECIALIZE_node_num(FILE *fp, NODE *n)
     fprintf(fp, "{\n");
     fprintf(fp, "    dispatch_info(c, n, false);\n");
     fprintf(fp, "    VALUE v = EVAL_node_num(c, n, \n");
-    fprintf(fp, "        %f", n->u.node_num.num);
+    fprintf(fp, "        %d", n->u.node_num.num);
     fprintf(fp, "\n    );\n");
     fprintf(fp, "    dispatch_info(c, n, true);\n");
     fprintf(fp, "    return v;\n");
