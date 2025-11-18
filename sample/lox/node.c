@@ -4,11 +4,6 @@
 #include <stdint.h>
 
 #include "node.h"
-
-extern const VALUE NIL_VAL;
-extern const VALUE TRUE_VAL;
-extern const VALUE FALSE_VAL;
-
 typedef uint64_t node_hash_t;
 
 static node_hash_t

@@ -6,30 +6,45 @@ EVAL_node_seq(CTX * restrict c,  NODE * restrict n, NODE * head, node_dispatcher
 {
     EVAL_ARG(c, head);
     EVAL_ARG(c, next);
-    return NIL_VAL;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
 }
 
 static VALUE
 EVAL_node_var_declaration_global(CTX * restrict c,  NODE * restrict n, char * ident, NODE * init, node_dispatcher_func_t init_dispatcher)
 {
     ObjString* str = take_string(c, ident, strlen(ident));
-    VALUE init_val = NIL_VAL;
+    VALUE init_val = (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
     if (init) {
         init_val = EVAL_ARG(c, init);
     }
     table_set(c->globals, str, init_val);
-    return NIL_VAL;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
 }
 
 static VALUE
 EVAL_node_var_declaration_local(CTX * restrict c,  NODE * restrict n, uint32_t index, NODE * init, node_dispatcher_func_t init_dispatcher)
 {
-    VALUE init_val = NIL_VAL;
+    VALUE init_val = (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
     if (init) {
         init_val = EVAL_ARG(c, init);
     }
     c->locals[index] = init_val;
-    return NIL_VAL;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
 }
 
 
@@ -40,12 +55,18 @@ EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_
     if (cond_val.type == BOOLEAN) {
         if (cond_val.value.boolean) {
             EVAL_ARG(c, then_node);
-            return NIL_VAL;
+            return (VALUE) {
+                .type = NIL,
+                .value.nil = 0,
+            };
         } else {
             if (else_node) {
                 EVAL_ARG(c, else_node);
             }
-            return NIL_VAL;
+            return (VALUE) {
+                .type = NIL,
+                .value.nil = 0,
+            };
         }
     } else {
         printf("The condition must be a boolean");
@@ -56,7 +77,6 @@ EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_
 static VALUE
 EVAL_node_while(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_func_t cond_dispatcher, NODE * body, node_dispatcher_func_t body_dispatcher)
 {
-    // asm ("; while_node_here");
     VALUE cond_val = EVAL_ARG(c, cond);
     if (cond_val.type != BOOLEAN) {
         printf("The condition must be a boolean");
@@ -70,8 +90,10 @@ EVAL_node_while(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatch
             exit(1); // TODO: Error handling
         }
     }
-    // asm("; while_node_end");
-    return NIL_VAL;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
 }
 
 static VALUE
@@ -94,14 +116,20 @@ EVAL_node_print(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatche
     } else {
         exit(1); // TODO: Error handling
     }
-    return NIL_VAL;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
 }
 
 static VALUE
 EVAL_node_expr_stmt(CTX * restrict c,  NODE * restrict n, NODE * expr, node_dispatcher_func_t expr_dispatcher)
 {
     EVAL_ARG(c, expr);
-    return NIL_VAL;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
 }
 
 static VALUE
@@ -137,10 +165,10 @@ EVAL_node_num(CTX * restrict c,  NODE * restrict n, int32_t num)
 static VALUE
 EVAL_node_bool(CTX * restrict c,  NODE * restrict n, bool b)
 {
-    if (b) {
-        return TRUE_VAL;
-    }
-    return FALSE_VAL;
+    return (VALUE) {
+        .type = BOOLEAN,
+        .value.boolean = b
+    };
 }
 
 static VALUE
@@ -156,7 +184,10 @@ EVAL_node_obj_string(CTX * restrict c,  NODE * restrict n, char * str)
 static VALUE
 EVAL_node_nil(CTX * restrict c,  NODE * restrict n, uint32_t _)
 {
-    return NIL_VAL;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
 }
 
 static VALUE
@@ -306,11 +337,10 @@ EVAL_node_lt(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_f
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        if (l_val.value.num < r_val.value.num) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = l_val.value.num < r_val.value.num,
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -322,11 +352,10 @@ EVAL_node_le(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_f
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        if (l_val.value.num <= r_val.value.num) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = l_val.value.num <= r_val.value.num,
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -338,11 +367,10 @@ EVAL_node_gt(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_f
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        if (l_val.value.num > r_val.value.num) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = l_val.value.num > r_val.value.num,
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -354,11 +382,10 @@ EVAL_node_ge(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_f
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        if (l_val.value.num >= r_val.value.num) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = l_val.value.num >= r_val.value.num,
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -370,25 +397,30 @@ EVAL_node_eq(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_f
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        if (l_val.value.num == r_val.value.num) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = l_val.value.num == r_val.value.num,
+        };
     } else if (l_val.type == OBJ && r_val.type == OBJ && l_val.value.obj->type == OBJ_STRING && r_val.value.obj->type == OBJ_STRING) {
-        if (strcmp(((ObjString*)l_val.value.obj)->chars, ((ObjString*)r_val.value.obj)->chars) == 0) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = strcmp(((ObjString*)l_val.value.obj)->chars, ((ObjString*)r_val.value.obj)->chars) == 0,
+        };
     } else if (l_val.type == BOOLEAN && r_val.type == BOOLEAN) {
-        if (l_val.value.boolean == r_val.value.boolean) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = l_val.value.boolean == r_val.value.boolean,
+        };
+    } else if (l_val.type == NIL && r_val.type == NIL) {
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = false,
+        };
     } else {
-        exit(1); // TODO: Error handling
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = false,
+        };
     }
 }
 
@@ -398,27 +430,30 @@ EVAL_node_neq(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == NUM && r_val.type == NUM) {
-        if (l_val.value.num != r_val.value.num) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = l_val.value.num != r_val.value.num,
+        };
     } else if (l_val.type == OBJ && r_val.type == OBJ && l_val.value.obj->type == OBJ_STRING && r_val.value.obj->type == OBJ_STRING) {
-        if (strcmp(((ObjString*)l_val.value.obj)->chars, ((ObjString*)r_val.value.obj)->chars) != 0) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = strcmp(((ObjString*)l_val.value.obj)->chars, ((ObjString*)r_val.value.obj)->chars) != 0,
+        };
     } else if (l_val.type == BOOLEAN && r_val.type == BOOLEAN) {
-        if (l_val.value.boolean != r_val.value.boolean) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = l_val.value.boolean != r_val.value.boolean,
+        };
     } else if (l_val.type == NIL && r_val.type == NIL) {
-        return TRUE_VAL;
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = true,
+        };
     } else {
-        return FALSE_VAL;
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = true,
+        };
     }
 }
 
@@ -428,11 +463,10 @@ EVAL_node_and(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == BOOLEAN && r_val.type == BOOLEAN) {
-        if (l_val.value.boolean && r_val.value.boolean) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = l_val.value.boolean && r_val.value.boolean,
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -444,11 +478,10 @@ EVAL_node_or(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_f
     VALUE l_val = EVAL_ARG(c, lhs);
     VALUE r_val = EVAL_ARG(c, rhs);
     if (l_val.type == BOOLEAN && r_val.type == BOOLEAN) {
-        if (l_val.value.boolean || r_val.value.boolean) {
-            return TRUE_VAL;
-        } else {
-            return FALSE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = l_val.value.boolean || r_val.value.boolean,
+        };
     } else {
         exit(1); // TODO: Error handling
     }
@@ -459,11 +492,10 @@ EVAL_node_not(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatcher_
 {
     VALUE arg_val = EVAL_ARG(c, arg);
     if (arg_val.type == BOOLEAN) {
-        if (arg_val.value.boolean) {
-            return FALSE_VAL;
-        } else {
-            return TRUE_VAL;
-        }
+        return (VALUE) {
+            .type = BOOLEAN,
+            .value.boolean = !arg_val.value.boolean,
+        };
     } else {
         exit(1); // TODO: Error handling
     }
