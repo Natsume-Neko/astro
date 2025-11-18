@@ -37,9 +37,7 @@ EVAL_node_var_declaration_local(CTX * restrict c,  NODE * restrict n, uint32_t i
         .type = NIL,
         .value.nil = 0,
     };
-    if (init) {
-        init_val = EVAL_ARG(c, init);
-    }
+    init_val = EVAL_ARG(c, init);
     c->locals[index] = init_val;
     return (VALUE) {
         .type = NIL,
