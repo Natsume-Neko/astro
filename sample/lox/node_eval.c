@@ -16,13 +16,7 @@ static VALUE
 EVAL_node_var_declaration_global(CTX * restrict c,  NODE * restrict n, char * ident, NODE * init, node_dispatcher_func_t init_dispatcher)
 {
     ObjString* str = take_string(c, ident, strlen(ident));
-    VALUE init_val = (VALUE) {
-        .type = NIL,
-        .value.nil = 0,
-    };
-    if (init) {
-        init_val = EVAL_ARG(c, init);
-    }
+    VALUE init_val = EVAL_ARG(c, init);
     table_set(c->globals, str, init_val);
     return (VALUE) {
         .type = NIL,
@@ -33,11 +27,7 @@ EVAL_node_var_declaration_global(CTX * restrict c,  NODE * restrict n, char * id
 static VALUE
 EVAL_node_var_declaration_local(CTX * restrict c,  NODE * restrict n, uint32_t index, NODE * init, node_dispatcher_func_t init_dispatcher)
 {
-    VALUE init_val = (VALUE) {
-        .type = NIL,
-        .value.nil = 0,
-    };
-    init_val = EVAL_ARG(c, init);
+    VALUE init_val = EVAL_ARG(c, init);
     c->locals[index] = init_val;
     return (VALUE) {
         .type = NIL,
