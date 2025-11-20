@@ -435,7 +435,7 @@ ALLOC_node_ident_local(uint32_t index) {
 }
 
 NODE *
-ALLOC_node_num(double num) {
+ALLOC_node_num(int32_t num) {
     NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_num_struct));
     _n->head.dispatcher = DISPATCH_node_num;
     _n->head.dispatcher_name = "DISPATCH_node_num";

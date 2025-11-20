@@ -43,7 +43,7 @@ struct node_ident_local_struct {
 };
 
 struct node_num_struct {
-    double num;
+    int32_t num;
 };
 
 struct node_bool_struct {
@@ -193,7 +193,7 @@ NODE *ALLOC_node_print(NODE * arg);;
 NODE *ALLOC_node_expr_stmt(NODE * expr);;
 NODE *ALLOC_node_ident_global(char * ident);;
 NODE *ALLOC_node_ident_local(uint32_t index);;
-NODE *ALLOC_node_num(double num);;
+NODE *ALLOC_node_num(int32_t num);;
 NODE *ALLOC_node_bool(bool b);;
 NODE *ALLOC_node_obj_string(char * str);;
 NODE *ALLOC_node_nil(uint32_t _);;

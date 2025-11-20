@@ -15,6 +15,19 @@ lox: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
             -o lox \
              main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
 
+clang_lox: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
+	clang -I. $(optflags) -ggdb3 -Wall \
+            -o clang_lox \
+             main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
+
+node.s: node.c node_eval.c
+	gcc -I. $(optflags) -ggdb3 -Wall \
+	-S -o node.s node.c
+
+clang_node.s: node.c node_eval.c
+	clang -I. $(optflags) -ggdb3 -Wall \
+	-S -o clang_node.s node.c
+
 node_eval.c: ../../lib/* node.def
 	ruby -I ../../lib -r astrogen -e 'ASTroGen.start []'
 

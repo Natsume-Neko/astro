@@ -2,21 +2,6 @@
 #include <string.h>
 #include "context.h"
 
-const VALUE NIL_VAL = {
-    .value.nil = 0,
-    .type = NIL
-};
-
-const VALUE TRUE_VAL = {
-    .value.boolean = true,
-    .type = BOOLEAN
-};
-
-const VALUE FALSE_VAL = {
-    .value.boolean = false,
-    .type = BOOLEAN
-};
-
 Obj* allocate_object(CTX *c, size_t size, ObjType type) {
   Obj* object = (Obj*)malloc(size);
   object->type = type;
@@ -89,7 +74,10 @@ static void adjust_capacity(Table *table, int capacity) {
     Entry *entries = malloc(capacity * sizeof(Entry));
     for (int i = 0; i < capacity; i++) {
         entries[i].key = NULL;
-        entries[i].value = NIL_VAL;
+        entries[i].value = (VALUE) {
+            .type = NIL,
+            .value.nil = 0,
+        };
     }
 
     table->count = 0;
@@ -147,7 +135,10 @@ bool table_delete(Table *table, ObjString *key) {
     if (entry->key == NULL) return false;
 
     entry->key = NULL;
-    entry->value = TRUE_VAL;
+    entry->value = (VALUE) {
+        .type = BOOLEAN,
+        .value.boolean = true,
+    };
     return true;
 }
 

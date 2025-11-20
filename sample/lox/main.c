@@ -237,12 +237,15 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
                 seq = nodes[i];
             }
         }
+        if (seq == NULL) {
+            return ALLOC_node_nil(0);
+        }
         return seq;
     } else if (strcmp(ts_node_type(cur_node), "var_declaration") == 0) {
         int child_count = ts_node_child_count(cur_node);
         TSNode ident = ts_node_child(cur_node, 1);
         char* ident_name = get_text(source_code, ident);
-        NODE * init = NULL;
+        NODE * init = ALLOC_node_nil(0);
         if (child_count == 5) {
             init = parse(source_code, c, ts_node_child(cur_node, 3));
         }

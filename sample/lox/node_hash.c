@@ -83,7 +83,7 @@ static node_hash_t
 HASH_node_num(NODE *n)
 {
     node_hash_t h = hash_cstr("node_num");
-    h = hash_merge(h, hash_double(n->u.node_num.num));
+    h = hash_merge(h, hash_uint32((uint32_t)n->u.node_num.num));
     return h;
 }
 
