@@ -207,16 +207,16 @@ char * get_text(char * source_code, TSNode node) {
     return node_text;
 }
 
-uint32_t local_depth;
-uint32_t local_count;
-uint32_t base_pointer;
+int32_t local_depth;
+int32_t local_count;
+int32_t base_pointer;
 LocalState locals[256 * 64];
 
 int find_local(char* name) {
-    for (int i = local_count - 1; i >= 0; i--) {
+    for (int i = local_count - 1; i >= base_pointer; i--) {
         LocalState *l = &locals[i];
         if (strcmp(l->name, name) == 0) {
-            return i;
+            return i - base_pointer;
         }
     }
     return -1;

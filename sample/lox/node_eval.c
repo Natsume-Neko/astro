@@ -89,7 +89,7 @@ EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_
             };
         }
     } else {
-        printf("The condition must be a boolean");
+        printf("The condition must be a boolean\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -99,7 +99,7 @@ EVAL_node_while(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatch
 {
     VALUE cond_val = EVAL_ARG(c, cond);
     if (cond_val.type != BOOLEAN) {
-        printf("The condition must be a boolean");
+        printf("The condition must be a boolean\n");
         exit(1); // TODO: Error handling
     }
     while (cond_val.value.boolean) {
@@ -109,7 +109,7 @@ EVAL_node_while(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatch
         }
         cond_val = EVAL_ARG(c, cond);
         if (cond_val.type != BOOLEAN) {
-            printf("The condition must be a boolean");
+            printf("The condition must be a boolean\n");
             exit(1); // TODO: Error handling
         }
     }
@@ -132,7 +132,7 @@ EVAL_node_print(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatche
         } else if (arg_val.value.obj->type == OBJ_FUNCTION) {
             printf("<function>\n");
         } else {
-            printf("No such object print logic!");
+            printf("No such object print logic!\n");
             exit(1); // TODO: Other Obj printing
         }
     } else if (arg_val.type == BOOLEAN) {
@@ -140,7 +140,7 @@ EVAL_node_print(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatche
     } else if (arg_val.type == NIL) {
         printf("nil\n");
     } else {
-        printf("No such value print logic!");
+        printf("No such value print logic!\n");
         exit(1); // TODO: Error handling
     }
     return (VALUE) {
@@ -153,7 +153,7 @@ static VALUE
 EVAL_node_return(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatcher_func_t arg_dispatcher)
 {
     if (c->frame_count == 1) {
-        printf("Cannot return from top scope");
+        printf("Cannot return from top scope\n");
         exit(1); // TODO: Error handling
     }
     VALUE arg_val = EVAL_ARG(c, arg);
@@ -181,7 +181,7 @@ EVAL_node_ident_global(CTX * restrict c,  NODE * restrict n, char * ident)
     if (table_get(c->globals, str, &val)) {
         return val;
     } else {
-        printf("Cannot find the variable, in NODE_IDENT_GLOBAL");
+        printf("Cannot find the variable: %s, in NODE_IDENT_GLOBAL\n", ident);
         exit(1); // TODO: Error handling
     }
 }
