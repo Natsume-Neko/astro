@@ -12,6 +12,16 @@ DISPATCH_node_seq(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_scope(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_scope(c, n, n->u.node_scope.env_size, n->u.node_scope.body, n->u.node_scope.body->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_var_declaration_global(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
@@ -26,6 +36,16 @@ DISPATCH_node_var_declaration_local(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
     VALUE v = EVAL_node_var_declaration_local(c, n, n->u.node_var_declaration_local.index, n->u.node_var_declaration_local.init, n->u.node_var_declaration_local.init->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_args(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_args(c, n, n->u.node_args.index, n->u.node_args.val, n->u.node_args.val->head.dispatcher);
     dispatch_info(c, n, 1);
 
     return v;
@@ -62,6 +82,16 @@ DISPATCH_node_print(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_return(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_return(c, n, n->u.node_return.arg, n->u.node_return.arg->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_expr_stmt(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
@@ -92,6 +122,16 @@ DISPATCH_node_ident_local(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_call(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_call(c, n, n->u.node_call.callee, n->u.node_call.callee->head.dispatcher, n->u.node_call.arg_count, n->u.node_call.args, n->u.node_call.args->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_num(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
@@ -116,6 +156,16 @@ DISPATCH_node_obj_string(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
     VALUE v = EVAL_node_obj_string(c, n, n->u.node_obj_string.str);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_obj_function(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_obj_function(c, n, n->u.node_obj_function.arity, n->u.node_obj_function.body, n->u.node_obj_function.body->head.dispatcher);
     dispatch_info(c, n, 1);
 
     return v;
@@ -186,16 +236,6 @@ DISPATCH_node_div(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
     VALUE v = EVAL_node_div(c, n, n->u.node_div.lhs, n->u.node_div.lhs->head.dispatcher, n->u.node_div.rhs, n->u.node_div.rhs->head.dispatcher);
-    dispatch_info(c, n, 1);
-
-    return v;
-}
-
-static VALUE
-DISPATCH_node_mod(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, 0);
-    VALUE v = EVAL_node_mod(c, n, n->u.node_mod.lhs, n->u.node_mod.lhs->head.dispatcher, n->u.node_mod.rhs, n->u.node_mod.rhs->head.dispatcher);
     dispatch_info(c, n, 1);
 
     return v;

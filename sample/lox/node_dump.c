@@ -17,6 +17,21 @@ DUMP_node_seq(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_scope(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_scope ");
+          fprintf(fp, "%u", n->u.node_scope.env_size);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_scope.body, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_var_declaration_global(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -39,6 +54,21 @@ DUMP_node_var_declaration_local(FILE *fp, NODE *n, bool oneline)
           fprintf(fp, "%u", n->u.node_var_declaration_local.index);;
         fprintf(fp, " ");
         DUMP(fp, n->u.node_var_declaration_local.init, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_args(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_args ");
+          fprintf(fp, "%u", n->u.node_args.index);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_args.val, oneline);
         fprintf(fp, ")");
   }
   else {
@@ -92,6 +122,19 @@ DUMP_node_print(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_return(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_return ");
+          DUMP(fp, n->u.node_return.arg, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_expr_stmt(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -131,6 +174,23 @@ DUMP_node_ident_local(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_call(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_call ");
+          DUMP(fp, n->u.node_call.callee, oneline);;
+        fprintf(fp, " ");
+        fprintf(fp, "%u", n->u.node_call.arg_count);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_call.args, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_num(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -162,6 +222,21 @@ DUMP_node_obj_string(FILE *fp, NODE *n, bool oneline)
     if (oneline) {
         fprintf(fp, "(node_obj_string ");
           fprintf(fp, "\"%s\"", n->u.node_obj_string.str);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_obj_function(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_obj_function ");
+          fprintf(fp, "%u", n->u.node_obj_function.arity);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_obj_function.body, oneline);
         fprintf(fp, ")");
   }
   else {
@@ -265,21 +340,6 @@ DUMP_node_div(FILE *fp, NODE *n, bool oneline)
           DUMP(fp, n->u.node_div.lhs, oneline);;
         fprintf(fp, " ");
         DUMP(fp, n->u.node_div.rhs, oneline);
-        fprintf(fp, ")");
-  }
-  else {
-    // ...
-  }
-}
-
-static void
-DUMP_node_mod(FILE *fp, NODE *n, bool oneline)
-{
-    if (oneline) {
-        fprintf(fp, "(node_mod ");
-          DUMP(fp, n->u.node_mod.lhs, oneline);;
-        fprintf(fp, " ");
-        DUMP(fp, n->u.node_mod.rhs, oneline);
         fprintf(fp, ")");
   }
   else {

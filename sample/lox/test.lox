@@ -1,7 +1,13 @@
-{
-    var x = 100000000;
-    while (x >= 0) {
+fun main(x, y) {
+    while (x > 0) {
+        y = y + y;
+        y = "a";
         x = x - 1;
+        print x;
+        print y;
     }
-    print x;
+    var z = 1000;
+    return z;
 }
+
+print main(3, 100);

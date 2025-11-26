@@ -1,0 +1,26 @@
+fun prime() {
+    var runs = 0;
+    while (runs < 1) {
+        var count = 0;
+        var n = 2;
+        while (n <= 100000) {
+            var isPrime = true;
+            var j = 2;
+            while (j * j <= n) {
+                if (n / j * j == n) {
+                    isPrime = false;
+                    j = n;
+                }
+                j = j + 1;
+            }
+            if (isPrime) {
+                count = count + 1;
+            }
+            n = n + 1;
+        }
+        print count;
+        runs = runs + 1;
+    }
+}
+
+prime();

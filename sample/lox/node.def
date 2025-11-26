@@ -1,12 +1,27 @@
+static bool check_ret(VALUE val) {
+    if (val.type != NIL || val.value.nil != 0) { // Only happens in return statement
+        return true;
+    }
+    return false;
+}
+
 NODE_DEF
 node_seq(CTX * restrict c, NODE * restrict n, NODE * restrict head, NODE * restrict next)
 {
-    EVAL_ARG(c, head);
-    EVAL_ARG(c, next);
-    return (VALUE) {
-        .type = NIL,
-        .value.nil = 0,
-    };
+    VALUE val = EVAL_ARG(c, head);
+    if (check_ret(val)) {
+        return val;
+    }
+    return EVAL_ARG(c, next);
+}
+
+NODE_DEF
+node_scope(CTX * restrict c, NODE * restrict n, uint32_t env_size, NODE * restrict body)
+{
+    c->sp += env_size;
+    VALUE val = EVAL_ARG(c, body);
+    c->sp -= env_size;
+    return val;
 }
 
 NODE_DEF
@@ -25,7 +40,18 @@ NODE_DEF
 node_var_declaration_local(CTX * restrict c, NODE * restrict n, uint32_t index, NODE * restrict init)
 {
     VALUE init_val = EVAL_ARG(c, init);
-    c->locals[index] = init_val;
+    c->frames[c->frame_count - 1].slots[index] = init_val;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
+}
+
+NODE_DEF
+node_args(CTX * restrict c, NODE * restrict n, uint32_t index, NODE * restrict val)
+{
+    VALUE val_val = EVAL_ARG(c, val);
+    c->locals[c->sp + index] = val_val;
     return (VALUE) {
         .type = NIL,
         .value.nil = 0,
@@ -39,14 +65,20 @@ node_if(CTX * restrict c, NODE * restrict n, NODE * restrict cond, NODE * restri
     VALUE cond_val = EVAL_ARG(c, cond);
     if (cond_val.type == BOOLEAN) {
         if (cond_val.value.boolean) {
-            EVAL_ARG(c, then_node);
+            VALUE val = EVAL_ARG(c, then_node);
+            if (check_ret(val)) {
+                return val;
+            }
             return (VALUE) {
                 .type = NIL,
                 .value.nil = 0,
             };
         } else {
             if (else_node) {
-                EVAL_ARG(c, else_node);
+                VALUE val = EVAL_ARG(c, else_node);
+                if (check_ret(val)) {
+                    return val;
+                }
             }
             return (VALUE) {
                 .type = NIL,
@@ -68,7 +100,10 @@ node_while(CTX * restrict c, NODE * restrict n, NODE * restrict cond, NODE * res
         exit(1); // TODO: Error handling
     }
     while (cond_val.value.boolean) {
-        EVAL_ARG(c, body);
+        VALUE val = EVAL_ARG(c, body);
+        if (check_ret(val)) {
+            return val;
+        }
         cond_val = EVAL_ARG(c, cond);
         if (cond_val.type != BOOLEAN) {
             printf("The condition must be a boolean");
@@ -91,7 +126,10 @@ node_print(CTX * restrict c, NODE * restrict n, NODE * restrict arg)
         if (arg_val.value.obj->type == OBJ_STRING) {
             ObjString *str = (ObjString*)arg_val.value.obj;
             printf("%s\n", str->chars);
+        } else if (arg_val.value.obj->type == OBJ_FUNCTION) {
+            printf("<function>\n");
         } else {
+            printf("No such object print logic!");
             exit(1); // TODO: Other Obj printing
         }
     } else if (arg_val.type == BOOLEAN) {
@@ -99,12 +137,27 @@ node_print(CTX * restrict c, NODE * restrict n, NODE * restrict arg)
     } else if (arg_val.type == NIL) {
         printf("nil\n");
     } else {
+        printf("No such value print logic!");
         exit(1); // TODO: Error handling
     }
     return (VALUE) {
         .type = NIL,
         .value.nil = 0,
     };
+}
+
+NODE_DEF
+node_return(CTX * restrict c, NODE * restrict n, NODE * restrict arg)
+{
+    if (c->frame_count == 1) {
+        printf("Cannot return from top scope");
+        exit(1); // TODO: Error handling
+    }
+    VALUE arg_val = EVAL_ARG(c, arg);
+    if (arg_val.type == NIL) {
+        arg_val.value.nil = 1;
+    }
+    return arg_val;
 }
 
 NODE_DEF
@@ -133,10 +186,42 @@ node_ident_global(CTX * restrict c, NODE * restrict n, char * restrict ident)
 NODE_DEF
 node_ident_local(CTX * restrict c, NODE * restrict n, uint32_t index)
 {
-    VALUE val = c->locals[index];
+    VALUE val = c->frames[c->frame_count - 1].slots[index];
+    // printf("DEBUG: val: %d\n", val.value.num);
+    // printf("DEBUG: idx: %d\n", index);
+    // printf("DEBUG: diff: %ld\n", c->frames[c->frame_count - 1].slots - c->locals);
     return val;
 }
 
+NODE_DEF
+node_call(CTX * restrict c, NODE * restrict n, NODE * restrict callee, uint32_t arg_count, NODE * args)
+{
+    VALUE callee_val = EVAL_ARG(c, callee);
+    if (callee_val.type == OBJ && callee_val.value.obj->type == OBJ_FUNCTION) {
+        ObjFunction *function = (ObjFunction*)callee_val.value.obj;
+        if (arg_count != function->arity) {
+            printf("Wrong number of arguments, in function call!\n");
+            exit(1); // TODO: Error handling
+        }
+        if (arg_count != 0) {
+            EVAL_ARG(c, args);
+        }
+        c->frame_count++;
+        if (c->frame_count >= 64) {
+            printf("Call stack too deep!\n");
+            exit(1); // TODO: Error handling
+        }
+        c->frames[c->frame_count - 1].slots = &c->locals[c->sp];
+        c->frames[c->frame_count - 1].function = function;
+        // printf("DEBUG: sp: %d\n", c->sp);
+        VALUE ret_val = EVAL(c, function->body);
+        c->frame_count--;
+        return ret_val;
+    } else {
+        printf("Callee must be a function!");
+        exit(1); // TODO: Error handling
+    }
+}
 
 NODE_DEF
 node_num(CTX * restrict c, NODE * restrict n, int32_t num)
@@ -167,6 +252,16 @@ node_obj_string(CTX * restrict c, NODE * restrict n, char * str)
 }
 
 NODE_DEF
+node_obj_function(CTX * restrict c, NODE * restrict n, uint32_t arity, NODE * body)
+{
+    Obj *function = (Obj*)create_function(c, arity, body);
+    return (VALUE) {
+        .type = OBJ,
+        .value.obj = function
+    };
+}
+
+NODE_DEF
 node_nil(CTX * restrict c, NODE * restrict n, uint32_t _)
 {
     return (VALUE) {
@@ -185,6 +280,7 @@ node_assignment_global(CTX * restrict c, NODE * restrict n, char * restrict iden
         table_set(c->globals, str, value_val);
         return value_val;
     } else {
+        printf("Cannot find the variable, in NODE_ASSIGNMENT_GLOBAL\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -193,7 +289,7 @@ NODE_DEF
 node_assignment_local(CTX * restrict c, NODE * restrict n, uint32_t index, NODE * restrict value)
 {
     VALUE value_val = EVAL_ARG(c, value);
-    c->locals[index] = value_val;
+    c->frames[c->frame_count - 1].slots[index] = value_val;
     return value_val;
 }
 
@@ -221,6 +317,7 @@ node_add(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restri
             .value.obj = string
         };
     } else {
+        printf("Cannot add these two values\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -236,6 +333,7 @@ node_sub(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restri
             .value.num = l_val.value.num - r_val.value.num
         };
     } else {
+        printf("Cannot subtract these two values\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -251,6 +349,7 @@ node_mul(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restri
             .value.num = l_val.value.num * r_val.value.num
         };
     } else {
+        printf("Cannot multiply these two values\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -266,24 +365,7 @@ node_div(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restri
             .value.num = l_val.value.num / r_val.value.num
         };
     } else {
-        exit(1); // TODO: Error handling
-    }
-}
-
-NODE_DEF
-node_mod(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restrict rhs)
-{
-    VALUE l_val = EVAL_ARG(c, lhs);
-    VALUE r_val = EVAL_ARG(c, rhs);
-    if (l_val.type == NUM && r_val.type == NUM) {
-        if ((int)l_val.value.num != l_val.value.num || (int)r_val.value.num != r_val.value.num) {
-            exit(1); // TODO: Error handling
-        }
-        return (VALUE) {
-            .type = NUM,
-            .value.num = (int)l_val.value.num + (int)r_val.value.num
-        };
-    } else {
+        printf("Cannot divide these two values\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -298,6 +380,7 @@ node_unary_add(CTX * restrict c, NODE * restrict n, NODE * restrict arg)
             .value.num = arg_val.value.num
         };
     } else {
+        printf("Cannot apply plus to the value\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -312,6 +395,7 @@ node_unary_sub(CTX * restrict c, NODE * restrict n, NODE * restrict arg)
             .value.num = -arg_val.value.num
         };
     } else {
+        printf("Cannot apply minus to the value\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -327,6 +411,7 @@ node_lt(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restric
             .value.boolean = l_val.value.num < r_val.value.num,
         };
     } else {
+        printf("Cannot compare these two values\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -342,6 +427,7 @@ node_le(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restric
             .value.boolean = l_val.value.num <= r_val.value.num,
         };
     } else {
+        printf("Cannot compare these two values\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -357,6 +443,7 @@ node_gt(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restric
             .value.boolean = l_val.value.num > r_val.value.num,
         };
     } else {
+        printf("Cannot compare these two values\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -372,6 +459,7 @@ node_ge(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restric
             .value.boolean = l_val.value.num >= r_val.value.num,
         };
     } else {
+        printf("Cannot compare these two values\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -453,6 +541,7 @@ node_and(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restri
             .value.boolean = l_val.value.boolean && r_val.value.boolean,
         };
     } else {
+        printf("Cannot apply and to these two values\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -468,6 +557,7 @@ node_or(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restric
             .value.boolean = l_val.value.boolean || r_val.value.boolean,
         };
     } else {
+        printf("Cannot apply or to these two values\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -482,6 +572,7 @@ node_not(CTX * restrict c, NODE * restrict n, NODE * restrict arg)
             .value.boolean = !arg_val.value.boolean,
         };
     } else {
+        printf("Cannot apply not to the value\n");
         exit(1); // TODO: Error handling
     }
 }

@@ -8,6 +8,14 @@ static const struct NodeKind kind_node_seq = {
     .dumper = DUMP_node_seq,
 };
 
+static const struct NodeKind kind_node_scope = {
+    .default_dispatcher_name = "DISPATCH_node_scope",
+    .default_dispatcher = DISPATCH_node_scope,
+    .hash_func = HASH_node_scope,
+    .specializer = SPECIALIZE_node_scope,
+    .dumper = DUMP_node_scope,
+};
+
 static const struct NodeKind kind_node_var_declaration_global = {
     .default_dispatcher_name = "DISPATCH_node_var_declaration_global",
     .default_dispatcher = DISPATCH_node_var_declaration_global,
@@ -22,6 +30,14 @@ static const struct NodeKind kind_node_var_declaration_local = {
     .hash_func = HASH_node_var_declaration_local,
     .specializer = SPECIALIZE_node_var_declaration_local,
     .dumper = DUMP_node_var_declaration_local,
+};
+
+static const struct NodeKind kind_node_args = {
+    .default_dispatcher_name = "DISPATCH_node_args",
+    .default_dispatcher = DISPATCH_node_args,
+    .hash_func = HASH_node_args,
+    .specializer = SPECIALIZE_node_args,
+    .dumper = DUMP_node_args,
 };
 
 static const struct NodeKind kind_node_if = {
@@ -48,6 +64,14 @@ static const struct NodeKind kind_node_print = {
     .dumper = DUMP_node_print,
 };
 
+static const struct NodeKind kind_node_return = {
+    .default_dispatcher_name = "DISPATCH_node_return",
+    .default_dispatcher = DISPATCH_node_return,
+    .hash_func = HASH_node_return,
+    .specializer = SPECIALIZE_node_return,
+    .dumper = DUMP_node_return,
+};
+
 static const struct NodeKind kind_node_expr_stmt = {
     .default_dispatcher_name = "DISPATCH_node_expr_stmt",
     .default_dispatcher = DISPATCH_node_expr_stmt,
@@ -72,6 +96,14 @@ static const struct NodeKind kind_node_ident_local = {
     .dumper = DUMP_node_ident_local,
 };
 
+static const struct NodeKind kind_node_call = {
+    .default_dispatcher_name = "DISPATCH_node_call",
+    .default_dispatcher = DISPATCH_node_call,
+    .hash_func = HASH_node_call,
+    .specializer = SPECIALIZE_node_call,
+    .dumper = DUMP_node_call,
+};
+
 static const struct NodeKind kind_node_num = {
     .default_dispatcher_name = "DISPATCH_node_num",
     .default_dispatcher = DISPATCH_node_num,
@@ -94,6 +126,14 @@ static const struct NodeKind kind_node_obj_string = {
     .hash_func = HASH_node_obj_string,
     .specializer = SPECIALIZE_node_obj_string,
     .dumper = DUMP_node_obj_string,
+};
+
+static const struct NodeKind kind_node_obj_function = {
+    .default_dispatcher_name = "DISPATCH_node_obj_function",
+    .default_dispatcher = DISPATCH_node_obj_function,
+    .hash_func = HASH_node_obj_function,
+    .specializer = SPECIALIZE_node_obj_function,
+    .dumper = DUMP_node_obj_function,
 };
 
 static const struct NodeKind kind_node_nil = {
@@ -150,14 +190,6 @@ static const struct NodeKind kind_node_div = {
     .hash_func = HASH_node_div,
     .specializer = SPECIALIZE_node_div,
     .dumper = DUMP_node_div,
-};
-
-static const struct NodeKind kind_node_mod = {
-    .default_dispatcher_name = "DISPATCH_node_mod",
-    .default_dispatcher = DISPATCH_node_mod,
-    .hash_func = HASH_node_mod,
-    .specializer = SPECIALIZE_node_mod,
-    .dumper = DUMP_node_mod,
 };
 
 static const struct NodeKind kind_node_unary_add = {
@@ -273,6 +305,27 @@ ALLOC_node_seq(NODE * head, NODE * next) {
 }
 
 NODE *
+ALLOC_node_scope(uint32_t env_size, NODE * body) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_scope_struct));
+    _n->head.dispatcher = DISPATCH_node_scope;
+    _n->head.dispatcher_name = "DISPATCH_node_scope";
+    _n->head.kind = &kind_node_scope;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_scope.env_size = env_size;
+    _n->u.node_scope.body = body;
+
+    if (_n->u.node_scope.body) {_n->u.node_scope.body->head.parent = _n;}
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
 ALLOC_node_var_declaration_global(char * ident, NODE * init) {
     NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_var_declaration_global_struct));
     _n->head.dispatcher = DISPATCH_node_var_declaration_global;
@@ -309,6 +362,27 @@ ALLOC_node_var_declaration_local(uint32_t index, NODE * init) {
     _n->u.node_var_declaration_local.init = init;
 
     if (_n->u.node_var_declaration_local.init) {_n->u.node_var_declaration_local.init->head.parent = _n;}
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
+ALLOC_node_args(uint32_t index, NODE * val) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_args_struct));
+    _n->head.dispatcher = DISPATCH_node_args;
+    _n->head.dispatcher_name = "DISPATCH_node_args";
+    _n->head.kind = &kind_node_args;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_args.index = index;
+    _n->u.node_args.val = val;
+
+    if (_n->u.node_args.val) {_n->u.node_args.val->head.parent = _n;}
     OPTIMIZE(_n);
     if (OPTION.record_all) code_repo_add(NULL, _n, false);
     return _n;
@@ -378,6 +452,25 @@ ALLOC_node_print(NODE * arg) {
 }
 
 NODE *
+ALLOC_node_return(NODE * arg) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_return_struct));
+    _n->head.dispatcher = DISPATCH_node_return;
+    _n->head.dispatcher_name = "DISPATCH_node_return";
+    _n->head.kind = &kind_node_return;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_return.arg = arg;
+    if (_n->u.node_return.arg) {_n->u.node_return.arg->head.parent = _n;}
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
 ALLOC_node_expr_stmt(NODE * expr) {
     NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_expr_stmt_struct));
     _n->head.dispatcher = DISPATCH_node_expr_stmt;
@@ -435,6 +528,29 @@ ALLOC_node_ident_local(uint32_t index) {
 }
 
 NODE *
+ALLOC_node_call(NODE * callee, uint32_t arg_count, NODE * args) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_call_struct));
+    _n->head.dispatcher = DISPATCH_node_call;
+    _n->head.dispatcher_name = "DISPATCH_node_call";
+    _n->head.kind = &kind_node_call;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_call.callee = callee;
+    _n->u.node_call.arg_count = arg_count;
+    _n->u.node_call.args = args;
+    if (_n->u.node_call.callee) {_n->u.node_call.callee->head.parent = _n;}
+
+    if (_n->u.node_call.args) {_n->u.node_call.args->head.parent = _n;}
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
 ALLOC_node_num(int32_t num) {
     NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_num_struct));
     _n->head.dispatcher = DISPATCH_node_num;
@@ -486,6 +602,27 @@ ALLOC_node_obj_string(char * str) {
     _n->head.flags.no_inline = false;
     _n->u.node_obj_string.str = str;
 
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
+ALLOC_node_obj_function(uint32_t arity, NODE * body) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_obj_function_struct));
+    _n->head.dispatcher = DISPATCH_node_obj_function;
+    _n->head.dispatcher_name = "DISPATCH_node_obj_function";
+    _n->head.kind = &kind_node_obj_function;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_obj_function.arity = arity;
+    _n->u.node_obj_function.body = body;
+
+    if (_n->u.node_obj_function.body) {_n->u.node_obj_function.body->head.parent = _n;}
     OPTIMIZE(_n);
     if (OPTION.record_all) code_repo_add(NULL, _n, false);
     return _n;
@@ -631,27 +768,6 @@ ALLOC_node_div(NODE * lhs, NODE * rhs) {
     _n->u.node_div.rhs = rhs;
     if (_n->u.node_div.lhs) {_n->u.node_div.lhs->head.parent = _n;}
     if (_n->u.node_div.rhs) {_n->u.node_div.rhs->head.parent = _n;}
-    OPTIMIZE(_n);
-    if (OPTION.record_all) code_repo_add(NULL, _n, false);
-    return _n;
-}
-
-NODE *
-ALLOC_node_mod(NODE * lhs, NODE * rhs) {
-    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_mod_struct));
-    _n->head.dispatcher = DISPATCH_node_mod;
-    _n->head.dispatcher_name = "DISPATCH_node_mod";
-    _n->head.kind = &kind_node_mod;
-    _n->head.parent = NULL;
-    _n->head.flags.has_hash_value = false;
-    _n->head.flags.is_specialized = false;
-    _n->head.flags.is_specializing = false;
-    _n->head.flags.is_dumping = false;
-    _n->head.flags.no_inline = false;
-    _n->u.node_mod.lhs = lhs;
-    _n->u.node_mod.rhs = rhs;
-    if (_n->u.node_mod.lhs) {_n->u.node_mod.lhs->head.parent = _n;}
-    if (_n->u.node_mod.rhs) {_n->u.node_mod.rhs->head.parent = _n;}
     OPTIMIZE(_n);
     if (OPTION.record_all) code_repo_add(NULL, _n, false);
     return _n;

@@ -237,7 +237,7 @@ HASH(NODE *n)
 VALUE
 EVAL(CTX *c, NODE *n)
 {
-    printf("The called main dispatcher name: %s\n", n->head.dispatcher_name);
+    // printf("INFO: The called function dispatcher name: %s\n", n->head.dispatcher_name);
     return (*n->head.dispatcher)(c, n);
 }
 

@@ -185,8 +185,8 @@ module.exports = grammar({
       $._expression
     )),
 
-    call: $ => seq(
-      $.identifier,
+    call: $ => prec(9, seq(
+      $._expression,
       "(",
       optional(
         seq(
@@ -198,7 +198,7 @@ module.exports = grammar({
         )
       ),
       ")"
-    ),
+    )),
 
     _primary: $ => choice(
       "true",

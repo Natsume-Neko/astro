@@ -11,6 +11,15 @@ HASH_node_seq(NODE *n)
 }
 
 static node_hash_t
+HASH_node_scope(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_scope");
+    h = hash_merge(h, hash_uint32(n->u.node_scope.env_size));
+    h = hash_merge(h, hash_node(n->u.node_scope.body));
+    return h;
+}
+
+static node_hash_t
 HASH_node_var_declaration_global(NODE *n)
 {
     node_hash_t h = hash_cstr("node_var_declaration_global");
@@ -25,6 +34,15 @@ HASH_node_var_declaration_local(NODE *n)
     node_hash_t h = hash_cstr("node_var_declaration_local");
     h = hash_merge(h, hash_uint32(n->u.node_var_declaration_local.index));
     h = hash_merge(h, hash_node(n->u.node_var_declaration_local.init));
+    return h;
+}
+
+static node_hash_t
+HASH_node_args(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_args");
+    h = hash_merge(h, hash_uint32(n->u.node_args.index));
+    h = hash_merge(h, hash_node(n->u.node_args.val));
     return h;
 }
 
@@ -56,6 +74,14 @@ HASH_node_print(NODE *n)
 }
 
 static node_hash_t
+HASH_node_return(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_return");
+    h = hash_merge(h, hash_node(n->u.node_return.arg));
+    return h;
+}
+
+static node_hash_t
 HASH_node_expr_stmt(NODE *n)
 {
     node_hash_t h = hash_cstr("node_expr_stmt");
@@ -80,6 +106,16 @@ HASH_node_ident_local(NODE *n)
 }
 
 static node_hash_t
+HASH_node_call(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_call");
+    h = hash_merge(h, hash_node(n->u.node_call.callee));
+    h = hash_merge(h, hash_uint32(n->u.node_call.arg_count));
+    h = hash_merge(h, hash_node(n->u.node_call.args));
+    return h;
+}
+
+static node_hash_t
 HASH_node_num(NODE *n)
 {
     node_hash_t h = hash_cstr("node_num");
@@ -100,6 +136,15 @@ HASH_node_obj_string(NODE *n)
 {
     node_hash_t h = hash_cstr("node_obj_string");
     h = hash_merge(h, hash_cstr(n->u.node_obj_string.str));
+    return h;
+}
+
+static node_hash_t
+HASH_node_obj_function(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_obj_function");
+    h = hash_merge(h, hash_uint32(n->u.node_obj_function.arity));
+    h = hash_merge(h, hash_node(n->u.node_obj_function.body));
     return h;
 }
 
@@ -162,15 +207,6 @@ HASH_node_div(NODE *n)
     node_hash_t h = hash_cstr("node_div");
     h = hash_merge(h, hash_node(n->u.node_div.lhs));
     h = hash_merge(h, hash_node(n->u.node_div.rhs));
-    return h;
-}
-
-static node_hash_t
-HASH_node_mod(NODE *n)
-{
-    node_hash_t h = hash_cstr("node_mod");
-    h = hash_merge(h, hash_node(n->u.node_mod.lhs));
-    h = hash_merge(h, hash_node(n->u.node_mod.rhs));
     return h;
 }
 

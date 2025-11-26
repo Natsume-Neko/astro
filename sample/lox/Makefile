@@ -24,7 +24,7 @@ node.s: node.c node_eval.c
 	gcc -I. $(optflags) -ggdb3 -Wall \
 	-S -o node.s node.c
 
-clang_node.s: node.c node_eval.c
+clang_node.s: node.c node_eval.c node_specialized.c
 	clang -I. $(optflags) -ggdb3 -Wall \
 	-S -o clang_node.s node.c
 

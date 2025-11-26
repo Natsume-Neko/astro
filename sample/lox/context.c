@@ -142,8 +142,19 @@ bool table_delete(Table *table, ObjString *key) {
     return true;
 }
 
+ObjFunction* create_function(CTX * c, uint32_t arity, struct Node *body) {
+    ObjFunction* function = (ObjFunction*)allocate_object(c, sizeof(ObjFunction), OBJ_FUNCTION);
+    function->arity = arity;
+    function->body = body;
+    return function;
+}
+
 void init_ctx(CTX *c) {
     c->objects = NULL;
     c->globals = malloc(sizeof(Table));
+    c->sp = 0;
+    c->frame_count = 1;
+    c->frames[0].slots = c->locals;
+    c->frames[0].function = NULL;
     init_table(c->globals);
 }

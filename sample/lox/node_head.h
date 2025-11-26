@@ -5,6 +5,11 @@ struct node_seq_struct {
     NODE * next;
 };
 
+struct node_scope_struct {
+    uint32_t env_size;
+    NODE * body;
+};
+
 struct node_var_declaration_global_struct {
     char * ident;
     NODE * init;
@@ -13,6 +18,11 @@ struct node_var_declaration_global_struct {
 struct node_var_declaration_local_struct {
     uint32_t index;
     NODE * init;
+};
+
+struct node_args_struct {
+    uint32_t index;
+    NODE * val;
 };
 
 struct node_if_struct {
@@ -30,6 +40,10 @@ struct node_print_struct {
     NODE * arg;
 };
 
+struct node_return_struct {
+    NODE * arg;
+};
+
 struct node_expr_stmt_struct {
     NODE * expr;
 };
@@ -42,6 +56,12 @@ struct node_ident_local_struct {
     uint32_t index;
 };
 
+struct node_call_struct {
+    NODE * callee;
+    uint32_t arg_count;
+    NODE * args;
+};
+
 struct node_num_struct {
     int32_t num;
 };
@@ -52,6 +72,11 @@ struct node_bool_struct {
 
 struct node_obj_string_struct {
     char * str;
+};
+
+struct node_obj_function_struct {
+    uint32_t arity;
+    NODE * body;
 };
 
 struct node_nil_struct {
@@ -84,11 +109,6 @@ struct node_mul_struct {
 };
 
 struct node_div_struct {
-    NODE * lhs;
-    NODE * rhs;
-};
-
-struct node_mod_struct {
     NODE * lhs;
     NODE * rhs;
 };
@@ -150,17 +170,22 @@ struct Node {
 
     union {
         struct node_seq_struct node_seq;
+        struct node_scope_struct node_scope;
         struct node_var_declaration_global_struct node_var_declaration_global;
         struct node_var_declaration_local_struct node_var_declaration_local;
+        struct node_args_struct node_args;
         struct node_if_struct node_if;
         struct node_while_struct node_while;
         struct node_print_struct node_print;
+        struct node_return_struct node_return;
         struct node_expr_stmt_struct node_expr_stmt;
         struct node_ident_global_struct node_ident_global;
         struct node_ident_local_struct node_ident_local;
+        struct node_call_struct node_call;
         struct node_num_struct node_num;
         struct node_bool_struct node_bool;
         struct node_obj_string_struct node_obj_string;
+        struct node_obj_function_struct node_obj_function;
         struct node_nil_struct node_nil;
         struct node_assignment_global_struct node_assignment_global;
         struct node_assignment_local_struct node_assignment_local;
@@ -168,7 +193,6 @@ struct Node {
         struct node_sub_struct node_sub;
         struct node_mul_struct node_mul;
         struct node_div_struct node_div;
-        struct node_mod_struct node_mod;
         struct node_unary_add_struct node_unary_add;
         struct node_unary_sub_struct node_unary_sub;
         struct node_lt_struct node_lt;
@@ -185,17 +209,22 @@ struct Node {
 
 // allocators
 NODE *ALLOC_node_seq(NODE * head, NODE * next);;
+NODE *ALLOC_node_scope(uint32_t env_size, NODE * body);;
 NODE *ALLOC_node_var_declaration_global(char * ident, NODE * init);;
 NODE *ALLOC_node_var_declaration_local(uint32_t index, NODE * init);;
+NODE *ALLOC_node_args(uint32_t index, NODE * val);;
 NODE *ALLOC_node_if(NODE * cond, NODE * then_node, NODE * else_node);;
 NODE *ALLOC_node_while(NODE * cond, NODE * body);;
 NODE *ALLOC_node_print(NODE * arg);;
+NODE *ALLOC_node_return(NODE * arg);;
 NODE *ALLOC_node_expr_stmt(NODE * expr);;
 NODE *ALLOC_node_ident_global(char * ident);;
 NODE *ALLOC_node_ident_local(uint32_t index);;
+NODE *ALLOC_node_call(NODE * callee, uint32_t arg_count, NODE * args);;
 NODE *ALLOC_node_num(int32_t num);;
 NODE *ALLOC_node_bool(bool b);;
 NODE *ALLOC_node_obj_string(char * str);;
+NODE *ALLOC_node_obj_function(uint32_t arity, NODE * body);;
 NODE *ALLOC_node_nil(uint32_t _);;
 NODE *ALLOC_node_assignment_global(char * ident, NODE * value);;
 NODE *ALLOC_node_assignment_local(uint32_t index, NODE * value);;
@@ -203,7 +232,6 @@ NODE *ALLOC_node_add(NODE * lhs, NODE * rhs);;
 NODE *ALLOC_node_sub(NODE * lhs, NODE * rhs);;
 NODE *ALLOC_node_mul(NODE * lhs, NODE * rhs);;
 NODE *ALLOC_node_div(NODE * lhs, NODE * rhs);;
-NODE *ALLOC_node_mod(NODE * lhs, NODE * rhs);;
 NODE *ALLOC_node_unary_add(NODE * arg);;
 NODE *ALLOC_node_unary_sub(NODE * arg);;
 NODE *ALLOC_node_lt(NODE * lhs, NODE * rhs);;

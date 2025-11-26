@@ -1,0 +1,59 @@
+print "--- Test 1: Basic Call & Return ---";
+fun add(a, b) {
+  return a + b;
+}
+print add(10, 20);
+
+print "--- Test 2: Recursion ---";
+fun factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}
+print factorial(5);
+
+print "--- Test 3: Higher Order Functions ---";
+fun subtract(a, b) {
+  return a - b;
+}
+
+fun apply(func, x, y) {
+  return func(x, y);
+}
+
+print apply(add, 5, 3);
+print apply(subtract, 10, 4);
+
+
+print "--- Test 4: Mutual Recursion ---";
+fun isEven(n) {
+  if (n == 0) return true;
+  return isOdd(n - 1);
+}
+
+fun isOdd(n) {
+  if (n == 0) return false;
+  return isEven(n - 1);
+}
+
+print isEven(4);
+print isOdd(4);
+
+print "--- Test 5: Early Return ---";
+fun findVal(target) {
+  var i = 0;
+  while (i < 10) {
+    if (i == target) return i;
+    i = i + 1;
+  }
+  return "Not Found";
+}
+print findVal(5);
+print findVal(99);
+
+print "--- Test 6: Shadowing ---";
+var a = "global";
+fun printScope(a) {
+  print a;
+}
+printScope("local");
+print a;

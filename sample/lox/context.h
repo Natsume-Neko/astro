@@ -3,8 +3,14 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#define MAX_INT8 256
+#define MAX_FRAME 64
+
+struct Node;
+
 typedef enum {
     OBJ_STRING,
+    OBJ_FUNCTION
 } ObjType;
 
 typedef struct Obj {
@@ -18,6 +24,12 @@ typedef struct {
     char *chars;
     uint32_t hash;
 } ObjString;
+
+typedef struct {
+    Obj obj;
+    struct Node *body;
+    uint32_t arity;
+} ObjFunction;
 
 typedef enum ValueType {
     NUM,
@@ -51,6 +63,11 @@ typedef struct {
     int capacity;
     Entry* entries;
 } Table;
+
+typedef struct {
+    ObjFunction *function;
+    VALUE *slots;
+} CallFrame;
 
 void init_table(Table* table);
 bool table_set(Table* table, ObjString* key, VALUE value);
@@ -105,7 +122,10 @@ typedef struct builtin_func {
 typedef struct CTX_struct {
     Table *globals;
     Obj *objects;
-    VALUE locals[256];
+    uint32_t frame_count;
+    uint32_t sp;
+    CallFrame frames[MAX_FRAME];
+    VALUE locals[MAX_INT8 * MAX_FRAME];
 } CTX;
 
 void init_ctx(CTX *c);
@@ -114,3 +134,4 @@ Obj* allocate_object(CTX *c, size_t size, ObjType type);
 ObjString* allocate_string(CTX *c, char* chars, int length, uint32_t hash);
 ObjString* copy_string(CTX * c, const char* chars, int length);
 ObjString* take_string(CTX * c, char* chars, int length);
+ObjFunction* create_function(CTX * c, uint32_t arity, struct Node *body);
