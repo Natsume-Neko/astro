@@ -1,0 +1,46 @@
+fun f9(n) {
+    return n;
+}
+
+fun f8(n) {
+    return f9(n);
+}
+
+fun f7(n) {
+    return f8(n);
+}
+
+fun f6(n) {
+    return f7(n);
+}
+
+fun f5(n) {
+    return f6(n);
+}
+
+fun f4(n) {
+    return f5(n);
+}
+
+fun f3(n) {
+    return f4(n);
+}
+
+fun f2(n) {
+    return f3(n);
+}
+
+fun f1(n) {
+    return f2(n);
+}
+
+fun f0(n) {
+    return f1(n);
+}
+
+var n = 1000000;
+while (n > 0) {
+    f0(40);
+    n = n - 1;
+}
+print "done";

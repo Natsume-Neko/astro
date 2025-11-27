@@ -1,10 +1,9 @@
-fun fib(n) {
-  if (n <= 1) return n;
-  return fib(n - 2) + fib(n - 1);
-}
-
 fun main() {
-  print fib(40);
+  fun fib(self, n) {
+    if (n <= 1) return n;
+    return self(self, n - 2) + self(self, n - 1);
+  }
+  print fib(fib, 40);
 }
 
 main();

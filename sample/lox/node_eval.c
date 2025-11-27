@@ -221,7 +221,7 @@ EVAL_node_call(CTX * restrict c,  NODE * restrict n, NODE * callee, node_dispatc
         c->frame_count--;
         return ret_val;
     } else {
-        printf("Callee must be a function!");
+        printf("Callee must be a function!\n");
         exit(1); // TODO: Error handling
     }
 }
