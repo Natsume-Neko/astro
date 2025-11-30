@@ -63,7 +63,9 @@ NODE_DEF
 node_if(CTX * restrict c, NODE * restrict n, NODE * restrict cond, NODE * restrict then_node, NODE * restrict else_node)
 {
     VALUE cond_val = EVAL_ARG(c, cond);
+    asm("# before-if");
     if (cond_val.type == BOOLEAN) {
+        asm("# after-if-boolean");
         if (cond_val.value.boolean) {
             VALUE val = EVAL_ARG(c, then_node);
             if (check_ret(val)) {

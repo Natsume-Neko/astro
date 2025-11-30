@@ -1,6 +1,6 @@
 fun prime() {
     var runs = 0;
-    while (runs < 10) {
+    while (runs < 2) {
         var count = 0;
         var n = 2;
         while (n <= 100000) {

@@ -66,7 +66,9 @@ static VALUE
 EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_func_t cond_dispatcher, NODE * then_node, node_dispatcher_func_t then_node_dispatcher, NODE * else_node, node_dispatcher_func_t else_node_dispatcher)
 {
     VALUE cond_val = EVAL_ARG(c, cond);
+    asm("# before-if");
     if (cond_val.type == BOOLEAN) {
+        asm("# after-if-boolean");
         if (cond_val.value.boolean) {
             VALUE val = EVAL_ARG(c, then_node);
             if (check_ret(val)) {
