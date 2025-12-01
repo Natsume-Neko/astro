@@ -92,6 +92,16 @@ DISPATCH_node_return(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_break(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_break(c, n, n->u.node_break._);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_expr_stmt(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
@@ -236,6 +246,16 @@ DISPATCH_node_div(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
     VALUE v = EVAL_node_div(c, n, n->u.node_div.lhs, n->u.node_div.lhs->head.dispatcher, n->u.node_div.rhs, n->u.node_div.rhs->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_mod(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_mod(c, n, n->u.node_mod.lhs, n->u.node_mod.lhs->head.dispatcher, n->u.node_mod.rhs, n->u.node_mod.rhs->head.dispatcher);
     dispatch_info(c, n, 1);
 
     return v;

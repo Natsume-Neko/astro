@@ -37,30 +37,30 @@ SD_ad99457c05bd9b02(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_num 2)
+// (node_num 100)
 static VALUE
-SD_69455740963f43ed(CTX * restrict c,  NODE * restrict n)
+SD_9d45aab4d6e33a70(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_num(c, n, 
-        2
+        100
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_lt (node_ident_local 0) (node_num 2))
+// (node_lt (node_ident_local 0) (node_num 100))
 static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
-static inline VALUE SD_69455740963f43ed(CTX *c, NODE *n);
+static inline VALUE SD_9d45aab4d6e33a70(CTX *c, NODE *n);
 static VALUE
-SD_407a3adf217970eb(CTX * restrict c,  NODE * restrict n)
+SD_1c7a892b609d7f68(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_lt(c, n, 
         n->u.node_lt.lhs,
         SD_ad99457c05bd9b02,
         n->u.node_lt.rhs,
-        SD_69455740963f43ed
+        SD_9d45aab4d6e33a70
     );
     dispatch_info(c, n, true);
     return v;
@@ -76,6 +76,18 @@ SD_de0a6300ee9b66d0(CTX * restrict c,  NODE * restrict n)
         1,
         n->u.node_var_declaration_local.init,
         SD_b3867d200d39cfd2
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_num 2)
+static VALUE
+SD_69455740963f43ed(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_num(c, n, 
+        2
     );
     dispatch_info(c, n, true);
     return v;
@@ -225,52 +237,35 @@ SD_40ca3b717538791f(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_div (node_ident_local 2) (node_ident_local 4))
+// (node_mod (node_ident_local 2) (node_ident_local 4))
 static inline VALUE SD_6ad86f53a2b60719(CTX *c, NODE *n);
 static inline VALUE SD_75e9490b6eadf397(CTX *c, NODE *n);
 static VALUE
-SD_fbe3b8ba697a981(CTX * restrict c,  NODE * restrict n)
+SD_3bfebf3a71187668(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_div(c, n, 
-        n->u.node_div.lhs,
+    VALUE v = EVAL_node_mod(c, n, 
+        n->u.node_mod.lhs,
         SD_6ad86f53a2b60719,
-        n->u.node_div.rhs,
+        n->u.node_mod.rhs,
         SD_75e9490b6eadf397
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4))
-static inline VALUE SD_fbe3b8ba697a981(CTX *c, NODE *n);
-static inline VALUE SD_75e9490b6eadf397(CTX *c, NODE *n);
+// (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0))
+static inline VALUE SD_3bfebf3a71187668(CTX *c, NODE *n);
+static inline VALUE SD_b3867d200d39cfd2(CTX *c, NODE *n);
 static VALUE
-SD_cb9230cbd3769618(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_mul(c, n, 
-        n->u.node_mul.lhs,
-        SD_fbe3b8ba697a981,
-        n->u.node_mul.rhs,
-        SD_75e9490b6eadf397
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2))
-static inline VALUE SD_cb9230cbd3769618(CTX *c, NODE *n);
-static inline VALUE SD_6ad86f53a2b60719(CTX *c, NODE *n);
-static VALUE
-SD_3c381ff36fcee8fd(CTX * restrict c,  NODE * restrict n)
+SD_9f4d499e3a71a067(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_eq(c, n, 
         n->u.node_eq.lhs,
-        SD_cb9230cbd3769618,
+        SD_3bfebf3a71187668,
         n->u.node_eq.rhs,
-        SD_6ad86f53a2b60719
+        SD_b3867d200d39cfd2
     );
     dispatch_info(c, n, true);
     return v;
@@ -317,62 +312,45 @@ SD_990aa5fa49ac0961(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_assignment_local 4 (node_ident_local 2))
-static inline VALUE SD_6ad86f53a2b60719(CTX *c, NODE *n);
+// (node_break 0)
 static VALUE
-SD_fbfc9d9664c0b0a6(CTX * restrict c,  NODE * restrict n)
+SD_446b7a361ed9f5b6(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_assignment_local(c, n, 
-        4,
-        n->u.node_assignment_local.value,
-        SD_6ad86f53a2b60719
+    VALUE v = EVAL_node_break(c, n, 
+        0
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_expr_stmt (node_assignment_local 4 (node_ident_local 2)))
-static inline VALUE SD_fbfc9d9664c0b0a6(CTX *c, NODE *n);
-static VALUE
-SD_4f9cd9d03e860730(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_fbfc9d9664c0b0a6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))
+// (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))
 static inline VALUE SD_990aa5fa49ac0961(CTX *c, NODE *n);
-static inline VALUE SD_4f9cd9d03e860730(CTX *c, NODE *n);
+static inline VALUE SD_446b7a361ed9f5b6(CTX *c, NODE *n);
 static VALUE
-SD_75066f03a9260389(CTX * restrict c,  NODE * restrict n)
+SD_61d7cfed89ca1cf7(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
         SD_990aa5fa49ac0961,
         n->u.node_seq.next,
-        SD_4f9cd9d03e860730
+        SD_446b7a361ed9f5b6
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2)))))
-static inline VALUE SD_75066f03a9260389(CTX *c, NODE *n);
+// (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0)))
+static inline VALUE SD_61d7cfed89ca1cf7(CTX *c, NODE *n);
 static VALUE
-SD_ff32265f5e1c926d(CTX * restrict c,  NODE * restrict n)
+SD_d04d85657df8b983(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_scope(c, n, 
         0,
         n->u.node_scope.body,
-        SD_75066f03a9260389
+        SD_61d7cfed89ca1cf7
     );
     dispatch_info(c, n, true);
     return v;
@@ -390,19 +368,19 @@ SD_41792e3d035d1de8(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0))
-static inline VALUE SD_3c381ff36fcee8fd(CTX *c, NODE *n);
-static inline VALUE SD_ff32265f5e1c926d(CTX *c, NODE *n);
+// (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0))
+static inline VALUE SD_9f4d499e3a71a067(CTX *c, NODE *n);
+static inline VALUE SD_d04d85657df8b983(CTX *c, NODE *n);
 static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
 static VALUE
-SD_6c4273a9b0470976(CTX * restrict c,  NODE * restrict n)
+SD_df8c210ea24b66c6(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_if(c, n, 
         n->u.node_if.cond,
-        SD_3c381ff36fcee8fd,
+        SD_9f4d499e3a71a067,
         n->u.node_if.then_node,
-        SD_ff32265f5e1c926d,
+        SD_d04d85657df8b983,
         n->u.node_if.else_node,
         SD_41792e3d035d1de8
     );
@@ -468,16 +446,16 @@ SD_f67d0befc8637ec1(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1)))))
-static inline VALUE SD_6c4273a9b0470976(CTX *c, NODE *n);
+// (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1)))))
+static inline VALUE SD_df8c210ea24b66c6(CTX *c, NODE *n);
 static inline VALUE SD_f67d0befc8637ec1(CTX *c, NODE *n);
 static VALUE
-SD_58e63b434a4d6bca(CTX * restrict c,  NODE * restrict n)
+SD_a87fd417cf0b760f(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_6c4273a9b0470976,
+        SD_df8c210ea24b66c6,
         n->u.node_seq.next,
         SD_f67d0befc8637ec1
     );
@@ -485,33 +463,33 @@ SD_58e63b434a4d6bca(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))
-static inline VALUE SD_58e63b434a4d6bca(CTX *c, NODE *n);
+// (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))
+static inline VALUE SD_a87fd417cf0b760f(CTX *c, NODE *n);
 static VALUE
-SD_db521298bd7beaae(CTX * restrict c,  NODE * restrict n)
+SD_2ab589b33839e0eb(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_scope(c, n, 
         0,
         n->u.node_scope.body,
-        SD_58e63b434a4d6bca
+        SD_a87fd417cf0b760f
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1)))))))
+// (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1)))))))
 static inline VALUE SD_40ca3b717538791f(CTX *c, NODE *n);
-static inline VALUE SD_db521298bd7beaae(CTX *c, NODE *n);
+static inline VALUE SD_2ab589b33839e0eb(CTX *c, NODE *n);
 static VALUE
-SD_9061c49f5bc97c5c(CTX * restrict c,  NODE * restrict n)
+SD_408c4df5de977611(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_while(c, n, 
         n->u.node_while.cond,
         SD_40ca3b717538791f,
         n->u.node_while.body,
-        SD_db521298bd7beaae
+        SD_2ab589b33839e0eb
     );
     dispatch_info(c, n, true);
     return v;
@@ -685,16 +663,16 @@ SD_96f72c75ea6c5db3(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1))))))
-static inline VALUE SD_9061c49f5bc97c5c(CTX *c, NODE *n);
+// (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1))))))
+static inline VALUE SD_408c4df5de977611(CTX *c, NODE *n);
 static inline VALUE SD_96f72c75ea6c5db3(CTX *c, NODE *n);
 static VALUE
-SD_156e4318174d4e51(CTX * restrict c,  NODE * restrict n)
+SD_90e799f8f1ec14af(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_9061c49f5bc97c5c,
+        SD_408c4df5de977611,
         n->u.node_seq.next,
         SD_96f72c75ea6c5db3
     );
@@ -702,67 +680,67 @@ SD_156e4318174d4e51(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))
+// (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))
 static inline VALUE SD_a061d0c04db4935b(CTX *c, NODE *n);
-static inline VALUE SD_156e4318174d4e51(CTX *c, NODE *n);
+static inline VALUE SD_90e799f8f1ec14af(CTX *c, NODE *n);
 static VALUE
-SD_a757054594e50602(CTX * restrict c,  NODE * restrict n)
+SD_2bcdac244f024ca4(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
         SD_a061d0c04db4935b,
         n->u.node_seq.next,
-        SD_156e4318174d4e51
+        SD_90e799f8f1ec14af
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1))))))))
+// (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1))))))))
 static inline VALUE SD_dd9c70336e27075e(CTX *c, NODE *n);
-static inline VALUE SD_a757054594e50602(CTX *c, NODE *n);
+static inline VALUE SD_2bcdac244f024ca4(CTX *c, NODE *n);
 static VALUE
-SD_de2c131521f66a96(CTX * restrict c,  NODE * restrict n)
+SD_55baaaf47bd123e8(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
         SD_dd9c70336e27075e,
         n->u.node_seq.next,
-        SD_a757054594e50602
+        SD_2bcdac244f024ca4
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))
-static inline VALUE SD_de2c131521f66a96(CTX *c, NODE *n);
+// (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))
+static inline VALUE SD_55baaaf47bd123e8(CTX *c, NODE *n);
 static VALUE
-SD_6cca095bbedcb79c(CTX * restrict c,  NODE * restrict n)
+SD_d545613414b17eea(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_scope(c, n, 
         2,
         n->u.node_scope.body,
-        SD_de2c131521f66a96
+        SD_55baaaf47bd123e8
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1))))))))))
+// (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1))))))))))
 static inline VALUE SD_749c8f0225089456(CTX *c, NODE *n);
-static inline VALUE SD_6cca095bbedcb79c(CTX *c, NODE *n);
+static inline VALUE SD_d545613414b17eea(CTX *c, NODE *n);
 static VALUE
-SD_c5cee64d871fa63(CTX * restrict c,  NODE * restrict n)
+SD_a5c7b63f25862295(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_while(c, n, 
         n->u.node_while.cond,
         SD_749c8f0225089456,
         n->u.node_while.body,
-        SD_6cca095bbedcb79c
+        SD_d545613414b17eea
     );
     dispatch_info(c, n, true);
     return v;
@@ -845,16 +823,16 @@ SD_1e1159a3ad825319(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))
-static inline VALUE SD_c5cee64d871fa63(CTX *c, NODE *n);
+// (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))
+static inline VALUE SD_a5c7b63f25862295(CTX *c, NODE *n);
 static inline VALUE SD_1e1159a3ad825319(CTX *c, NODE *n);
 static VALUE
-SD_a69c3ccb3713cdc2(CTX * restrict c,  NODE * restrict n)
+SD_5e063e5b2c554399(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_c5cee64d871fa63,
+        SD_a5c7b63f25862295,
         n->u.node_seq.next,
         SD_1e1159a3ad825319
     );
@@ -862,144 +840,144 @@ SD_a69c3ccb3713cdc2(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1)))))))
+// (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1)))))))
 static inline VALUE SD_e24b59d626348e94(CTX *c, NODE *n);
-static inline VALUE SD_a69c3ccb3713cdc2(CTX *c, NODE *n);
+static inline VALUE SD_5e063e5b2c554399(CTX *c, NODE *n);
 static VALUE
-SD_863d92673fe41387(CTX * restrict c,  NODE * restrict n)
+SD_ce9391f0c4a6e85e(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
         SD_e24b59d626348e94,
         n->u.node_seq.next,
-        SD_a69c3ccb3713cdc2
+        SD_5e063e5b2c554399
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))))
+// (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))))
 static inline VALUE SD_de0a6300ee9b66d0(CTX *c, NODE *n);
-static inline VALUE SD_863d92673fe41387(CTX *c, NODE *n);
+static inline VALUE SD_ce9391f0c4a6e85e(CTX *c, NODE *n);
 static VALUE
-SD_dea58b80cf6c4380(CTX * restrict c,  NODE * restrict n)
+SD_a90f8b3933af68ab(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
         SD_de0a6300ee9b66d0,
         n->u.node_seq.next,
-        SD_863d92673fe41387
+        SD_ce9391f0c4a6e85e
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1)))))))))
-static inline VALUE SD_dea58b80cf6c4380(CTX *c, NODE *n);
+// (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1)))))))))
+static inline VALUE SD_a90f8b3933af68ab(CTX *c, NODE *n);
 static VALUE
-SD_6c5381a04b4a9e82(CTX * restrict c,  NODE * restrict n)
+SD_b9e9817fac97b9b7(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_scope(c, n, 
         2,
         n->u.node_scope.body,
-        SD_dea58b80cf6c4380
+        SD_a90f8b3933af68ab
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_while (node_lt (node_ident_local 0) (node_num 2)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))))))
-static inline VALUE SD_407a3adf217970eb(CTX *c, NODE *n);
-static inline VALUE SD_6c5381a04b4a9e82(CTX *c, NODE *n);
+// (node_while (node_lt (node_ident_local 0) (node_num 100)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))))))
+static inline VALUE SD_1c7a892b609d7f68(CTX *c, NODE *n);
+static inline VALUE SD_b9e9817fac97b9b7(CTX *c, NODE *n);
 static VALUE
-SD_2b03fd9b6edd05b(CTX * restrict c,  NODE * restrict n)
+SD_9cb128eaedf9b56b(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_while(c, n, 
         n->u.node_while.cond,
-        SD_407a3adf217970eb,
+        SD_1c7a892b609d7f68,
         n->u.node_while.body,
-        SD_6c5381a04b4a9e82
+        SD_b9e9817fac97b9b7
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 2)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1)))))))))))
+// (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 100)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1)))))))))))
 static inline VALUE SD_4d185b788949416b(CTX *c, NODE *n);
-static inline VALUE SD_2b03fd9b6edd05b(CTX *c, NODE *n);
+static inline VALUE SD_9cb128eaedf9b56b(CTX *c, NODE *n);
 static VALUE
-SD_d7d5636905e72deb(CTX * restrict c,  NODE * restrict n)
+SD_31d58a78cef8d0fb(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
         SD_4d185b788949416b,
         n->u.node_seq.next,
-        SD_2b03fd9b6edd05b
+        SD_9cb128eaedf9b56b
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_scope 1 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 2)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))))))))
-static inline VALUE SD_d7d5636905e72deb(CTX *c, NODE *n);
+// (node_scope 1 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 100)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))))))))
+static inline VALUE SD_31d58a78cef8d0fb(CTX *c, NODE *n);
 static VALUE
-SD_711fee89be5c130c(CTX * restrict c,  NODE * restrict n)
+SD_2b1c09fa474ebe1c(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_scope(c, n, 
         1,
         n->u.node_scope.body,
-        SD_d7d5636905e72deb
+        SD_31d58a78cef8d0fb
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_scope 0 (node_scope 1 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 2)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1)))))))))))))
-static inline VALUE SD_711fee89be5c130c(CTX *c, NODE *n);
+// (node_scope 0 (node_scope 1 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 100)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1)))))))))))))
+static inline VALUE SD_2b1c09fa474ebe1c(CTX *c, NODE *n);
 static VALUE
-SD_e315a7c1496a83e8(CTX * restrict c,  NODE * restrict n)
+SD_a9084351b07458d8(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_scope(c, n, 
         0,
         n->u.node_scope.body,
-        SD_711fee89be5c130c
+        SD_2b1c09fa474ebe1c
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_obj_function 0 (node_scope 0 (node_scope 1 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 2)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))))))))))
-static inline VALUE SD_e315a7c1496a83e8(CTX *c, NODE *n);
+// (node_obj_function 0 (node_scope 0 (node_scope 1 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 100)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))))))))))
+static inline VALUE SD_a9084351b07458d8(CTX *c, NODE *n);
 static VALUE
-SD_4dcd199c95dba43f(CTX * restrict c,  NODE * restrict n)
+SD_3deb22cecd15f2f(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_obj_function(c, n, 
         0,
         n->u.node_obj_function.body,
-        SD_e315a7c1496a83e8
+        SD_a9084351b07458d8
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_var_declaration_global "prime" (node_obj_function 0 (node_scope 0 (node_scope 1 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 2)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1)))))))))))))))
-static inline VALUE SD_4dcd199c95dba43f(CTX *c, NODE *n);
+// (node_var_declaration_global "prime" (node_obj_function 0 (node_scope 0 (node_scope 1 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 100)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1)))))))))))))))
+static inline VALUE SD_3deb22cecd15f2f(CTX *c, NODE *n);
 static VALUE
-SD_8539bff57e8f05c2(CTX * restrict c,  NODE * restrict n)
+SD_cb2a2765c795cab2(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_var_declaration_global(c, n, 
         "prime",
         n->u.node_var_declaration_global.init,
-        SD_4dcd199c95dba43f
+        SD_3deb22cecd15f2f
     );
     dispatch_info(c, n, true);
     return v;
@@ -1049,16 +1027,16 @@ SD_c1d3de60577cdd(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_seq (node_var_declaration_global "prime" (node_obj_function 0 (node_scope 0 (node_scope 1 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 2)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mul (node_div (node_ident_local 2) (node_ident_local 4)) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_expr_stmt (node_assignment_local 4 (node_ident_local 2))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))))))))))) (node_expr_stmt (node_call (node_ident_global "prime") 0 (node_nil 0))))
-static inline VALUE SD_8539bff57e8f05c2(CTX *c, NODE *n);
+// (node_seq (node_var_declaration_global "prime" (node_obj_function 0 (node_scope 0 (node_scope 1 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_while (node_lt (node_ident_local 0) (node_num 100)) (node_scope 2 (node_seq (node_var_declaration_local 1 (node_num 0)) (node_seq (node_var_declaration_local 2 (node_num 2)) (node_seq (node_while (node_le (node_ident_local 2) (node_num 100000)) (node_scope 2 (node_seq (node_var_declaration_local 3 (node_bool true)) (node_seq (node_var_declaration_local 4 (node_num 2)) (node_seq (node_while (node_le (node_mul (node_ident_local 4) (node_ident_local 4)) (node_ident_local 2)) (node_scope 0 (node_seq (node_if (node_eq (node_mod (node_ident_local 2) (node_ident_local 4)) (node_num 0)) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 3 (node_bool false))) (node_break 0))) (node_nil 0)) (node_expr_stmt (node_assignment_local 4 (node_add (node_ident_local 4) (node_num 1))))))) (node_seq (node_if (node_ident_local 3) (node_scope 0 (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)) (node_expr_stmt (node_assignment_local 2 (node_add (node_ident_local 2) (node_num 1)))))))))) (node_seq (node_print (node_ident_local 1)) (node_expr_stmt (node_assignment_local 0 (node_add (node_ident_local 0) (node_num 1))))))))))))))) (node_expr_stmt (node_call (node_ident_global "prime") 0 (node_nil 0))))
+static inline VALUE SD_cb2a2765c795cab2(CTX *c, NODE *n);
 static inline VALUE SD_c1d3de60577cdd(CTX *c, NODE *n);
 static VALUE
-SD_2353d57edaa0b17f(CTX * restrict c,  NODE * restrict n)
+SD_677d48e9d8a3fafe(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_8539bff57e8f05c2,
+        SD_cb2a2765c795cab2,
         n->u.node_seq.next,
         SD_c1d3de60577cdd
     );
@@ -1068,14 +1046,14 @@ SD_2353d57edaa0b17f(CTX * restrict c,  NODE * restrict n)
 
 struct specialized_code sc_entries[] = {
     { // main
-     .hash = 0x2353d57edaa0b17fLL,
-     .dispatcher_name = "SD_2353d57edaa0b17f",
-     .dispatcher      = SD_2353d57edaa0b17f,
+     .hash = 0x677d48e9d8a3fafeLL,
+     .dispatcher_name = "SD_677d48e9d8a3fafe",
+     .dispatcher      = SD_677d48e9d8a3fafe,
     },
     { // prime
-     .hash = 0xe315a7c1496a83e8LL,
-     .dispatcher_name = "SD_e315a7c1496a83e8",
-     .dispatcher      = SD_e315a7c1496a83e8,
+     .hash = 0xa9084351b07458d8LL,
+     .dispatcher_name = "SD_a9084351b07458d8",
+     .dispatcher      = SD_a9084351b07458d8,
     },
 };
 

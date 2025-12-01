@@ -273,6 +273,32 @@ SPECIALIZE_node_return(FILE *fp, NODE *n)
 }
 
 static void
+SPECIALIZE_node_break(FILE *fp, NODE *n)
+{
+
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_break(c, n, \n");
+    fprintf(fp, "        %d", n->u.node_break._);
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
 SPECIALIZE_node_expr_stmt(FILE *fp, NODE *n)
 {
     SPECIALIZE(fp, n->u.node_expr_stmt.expr);
@@ -698,6 +724,38 @@ SPECIALIZE_node_div(FILE *fp, NODE *n)
     fprintf(fp, ",\n");
     fprintf(fp, "        n->u.node_div.rhs,\n");
     fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_div.rhs));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_mod(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_mod.lhs);
+    SPECIALIZE(fp, n->u.node_mod.rhs);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_mod.lhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_mod.lhs->head.dispatcher_name); }
+    if (n->u.node_mod.rhs) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_mod.rhs->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_mod(c, n, \n");
+    fprintf(fp, "        n->u.node_mod.lhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_mod.lhs));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_mod.rhs,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_mod.rhs));
     fprintf(fp, "\n    );\n");
     fprintf(fp, "    dispatch_info(c, n, true);\n");
     fprintf(fp, "    return v;\n");

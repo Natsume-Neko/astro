@@ -2,17 +2,25 @@
 #define EVAL_ARG(c, n) (*n##_dispatcher)(c, n)
 
 static bool check_ret(VALUE val) {
-    if (val.type != NIL || val.value.nil != 0) { // Only happens in return statement
+    if (val.type != NIL || val.value.nil == 1) { // Only happens in return statement
         return true;
     }
     return false;
 }
 
+static bool check_break(VALUE val) {
+    if (val.type != NIL || val.value.nil == 2) { // Only happens in return statement
+        return true;
+    }
+    return false;
+}
+
+
 static VALUE
 EVAL_node_seq(CTX * restrict c,  NODE * restrict n, NODE * head, node_dispatcher_func_t head_dispatcher, NODE * next, node_dispatcher_func_t next_dispatcher)
 {
     VALUE val = EVAL_ARG(c, head);
-    if (check_ret(val)) {
+    if (check_ret(val) || check_break(val)) {
         return val;
     }
     return EVAL_ARG(c, next);
@@ -66,12 +74,12 @@ static VALUE
 EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_func_t cond_dispatcher, NODE * then_node, node_dispatcher_func_t then_node_dispatcher, NODE * else_node, node_dispatcher_func_t else_node_dispatcher)
 {
     VALUE cond_val = EVAL_ARG(c, cond);
-    asm("# before-if");
+    // asm("# before-if");
     if (cond_val.type == BOOLEAN) {
-        asm("# after-if-boolean");
+        // asm("# after-if-boolean");
         if (cond_val.value.boolean) {
             VALUE val = EVAL_ARG(c, then_node);
-            if (check_ret(val)) {
+            if (check_ret(val) || check_break(val)) {
                 return val;
             }
             return (VALUE) {
@@ -81,7 +89,7 @@ EVAL_node_if(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatcher_
         } else {
             if (else_node) {
                 VALUE val = EVAL_ARG(c, else_node);
-                if (check_ret(val)) {
+                if (check_ret(val) || check_break(val)) {
                     return val;
                 }
             }
@@ -108,6 +116,9 @@ EVAL_node_while(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatch
         VALUE val = EVAL_ARG(c, body);
         if (check_ret(val)) {
             return val;
+        }
+        if (check_break(val)) {
+            break;
         }
         cond_val = EVAL_ARG(c, cond);
         if (cond_val.type != BOOLEAN) {
@@ -163,6 +174,15 @@ EVAL_node_return(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatch
         arg_val.value.nil = 1;
     }
     return arg_val;
+}
+
+static VALUE
+EVAL_node_break(CTX * restrict c,  NODE * restrict n, int32_t _)
+{
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 2,
+    };
 }
 
 static VALUE
@@ -371,6 +391,22 @@ EVAL_node_div(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
         };
     } else {
         printf("Cannot divide these two values\n");
+        exit(1); // TODO: Error handling
+    }
+}
+
+static VALUE
+EVAL_node_mod(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_func_t lhs_dispatcher, NODE * rhs, node_dispatcher_func_t rhs_dispatcher)
+{
+    VALUE l_val = EVAL_ARG(c, lhs);
+    VALUE r_val = EVAL_ARG(c, rhs);
+    if (l_val.type == NUM && r_val.type == NUM) {
+        return (VALUE) {
+            .type = NUM,
+            .value.num = l_val.value.num % r_val.value.num
+        };
+    } else {
+        printf("Cannot module these two values\n");
         exit(1); // TODO: Error handling
     }
 }

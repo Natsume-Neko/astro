@@ -56,6 +56,7 @@ module.exports = grammar({
       $.block,
       $.print_statement,
       $.return_statement,
+      $.break_statement,
       $.if_statement,
       $.while_statement,
       $.expression_statement,
@@ -66,6 +67,12 @@ module.exports = grammar({
       "{",
       repeat($._declaration),
       "}"
+    ),
+    
+
+    break_statement: $ => seq(
+      "break",
+      ";"
     ),
 
     print_statement: $ => seq(
@@ -171,7 +178,8 @@ module.exports = grammar({
       $._expression,
       choice(
         "*",
-        "/"
+        "/",
+        "mod",
       ),
       $._expression
     )),

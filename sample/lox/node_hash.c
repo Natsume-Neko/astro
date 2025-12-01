@@ -82,6 +82,14 @@ HASH_node_return(NODE *n)
 }
 
 static node_hash_t
+HASH_node_break(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_break");
+    h = hash_merge(h, hash_uint32((uint32_t)n->u.node_break._));
+    return h;
+}
+
+static node_hash_t
 HASH_node_expr_stmt(NODE *n)
 {
     node_hash_t h = hash_cstr("node_expr_stmt");
@@ -207,6 +215,15 @@ HASH_node_div(NODE *n)
     node_hash_t h = hash_cstr("node_div");
     h = hash_merge(h, hash_node(n->u.node_div.lhs));
     h = hash_merge(h, hash_node(n->u.node_div.rhs));
+    return h;
+}
+
+static node_hash_t
+HASH_node_mod(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_mod");
+    h = hash_merge(h, hash_node(n->u.node_mod.lhs));
+    h = hash_merge(h, hash_node(n->u.node_mod.rhs));
     return h;
 }
 

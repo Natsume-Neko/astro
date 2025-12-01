@@ -1,15 +1,23 @@
 static bool check_ret(VALUE val) {
-    if (val.type != NIL || val.value.nil != 0) { // Only happens in return statement
+    if (val.type != NIL || val.value.nil == 1) { // Only happens in return statement
         return true;
     }
     return false;
 }
 
+static bool check_break(VALUE val) {
+    if (val.type != NIL || val.value.nil == 2) { // Only happens in return statement
+        return true;
+    }
+    return false;
+}
+
+
 NODE_DEF
 node_seq(CTX * restrict c, NODE * restrict n, NODE * restrict head, NODE * restrict next)
 {
     VALUE val = EVAL_ARG(c, head);
-    if (check_ret(val)) {
+    if (check_ret(val) || check_break(val)) {
         return val;
     }
     return EVAL_ARG(c, next);
@@ -63,12 +71,12 @@ NODE_DEF
 node_if(CTX * restrict c, NODE * restrict n, NODE * restrict cond, NODE * restrict then_node, NODE * restrict else_node)
 {
     VALUE cond_val = EVAL_ARG(c, cond);
-    asm("# before-if");
+    // asm("# before-if");
     if (cond_val.type == BOOLEAN) {
-        asm("# after-if-boolean");
+        // asm("# after-if-boolean");
         if (cond_val.value.boolean) {
             VALUE val = EVAL_ARG(c, then_node);
-            if (check_ret(val)) {
+            if (check_ret(val) || check_break(val)) {
                 return val;
             }
             return (VALUE) {
@@ -78,7 +86,7 @@ node_if(CTX * restrict c, NODE * restrict n, NODE * restrict cond, NODE * restri
         } else {
             if (else_node) {
                 VALUE val = EVAL_ARG(c, else_node);
-                if (check_ret(val)) {
+                if (check_ret(val) || check_break(val)) {
                     return val;
                 }
             }
@@ -105,6 +113,9 @@ node_while(CTX * restrict c, NODE * restrict n, NODE * restrict cond, NODE * res
         VALUE val = EVAL_ARG(c, body);
         if (check_ret(val)) {
             return val;
+        }
+        if (check_break(val)) {
+            break;
         }
         cond_val = EVAL_ARG(c, cond);
         if (cond_val.type != BOOLEAN) {
@@ -160,6 +171,15 @@ node_return(CTX * restrict c, NODE * restrict n, NODE * restrict arg)
         arg_val.value.nil = 1;
     }
     return arg_val;
+}
+
+NODE_DEF
+node_break(CTX * restrict c, NODE * restrict n, int32_t _)
+{
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 2,
+    };
 }
 
 NODE_DEF
@@ -368,6 +388,22 @@ node_div(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restri
         };
     } else {
         printf("Cannot divide these two values\n");
+        exit(1); // TODO: Error handling
+    }
+}
+
+NODE_DEF
+node_mod(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restrict rhs)
+{
+    VALUE l_val = EVAL_ARG(c, lhs);
+    VALUE r_val = EVAL_ARG(c, rhs);
+    if (l_val.type == NUM && r_val.type == NUM) {
+        return (VALUE) {
+            .type = NUM,
+            .value.num = l_val.value.num % r_val.value.num
+        };
+    } else {
+        printf("Cannot module these two values\n");
         exit(1); // TODO: Error handling
     }
 }

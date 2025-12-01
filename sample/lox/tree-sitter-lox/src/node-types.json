@@ -75,6 +75,10 @@
           "named": true
         },
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "expression_statement",
           "named": true
         },
@@ -104,6 +108,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "break_statement",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "call",
@@ -519,6 +528,10 @@
           "named": true
         },
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -855,6 +868,10 @@
           "named": true
         },
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "expression_statement",
           "named": true
         },
@@ -1106,6 +1123,10 @@
           "named": true
         },
         {
+          "type": "break_statement",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -1249,6 +1270,10 @@
     "named": false
   },
   {
+    "type": "break",
+    "named": false
+  },
+  {
     "type": "else",
     "named": false
   },
@@ -1266,6 +1291,10 @@
   },
   {
     "type": "if",
+    "named": false
+  },
+  {
+    "type": "mod",
     "named": false
   },
   {

@@ -339,6 +339,18 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         }
         TSNode child = ts_node_child(cur_node, 1);
         return ALLOC_node_return(parse(source_code, c, child));
+    } else if (strcmp(ts_node_type(cur_node), "break_statement") == 0) {
+        TSNode parent = ts_node_parent(cur_node);
+        while (strcmp(ts_node_type(parent), "source_file") != 0 &&
+               strcmp(ts_node_type(parent), "function_declaration") != 0 &&
+               strcmp(ts_node_type(parent), "while_statement") != 0) {
+            parent = ts_node_parent(parent);
+        }
+        if (strcmp(ts_node_type(parent), "while_statement") == 0) {
+            return ALLOC_node_break(0);
+        }
+        printf("Break must stay in a loop\n");
+        exit(1); // TODO: Error handling
     } else if (strcmp(ts_node_type(cur_node), "expression_statement") == 0) {
         TSNode child = ts_node_child(cur_node, 0);
         return ALLOC_node_expr_stmt(parse(source_code, c, child));
@@ -425,6 +437,8 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             return ALLOC_node_div(lhs, rhs);
         } else if (strcmp(op, "*") == 0) {
             return ALLOC_node_mul(lhs, rhs);
+        } else if (strcmp(op, "mod") == 0) {
+            return ALLOC_node_mod(lhs, rhs);
         } else {
             printf("NOT MATCHED");
             exit(1); // TODO: Error handling, add mod

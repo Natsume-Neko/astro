@@ -135,6 +135,19 @@ DUMP_node_return(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_break(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_break ");
+          fprintf(fp, "%d", n->u.node_break._);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_expr_stmt(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -340,6 +353,21 @@ DUMP_node_div(FILE *fp, NODE *n, bool oneline)
           DUMP(fp, n->u.node_div.lhs, oneline);;
         fprintf(fp, " ");
         DUMP(fp, n->u.node_div.rhs, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_mod(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_mod ");
+          DUMP(fp, n->u.node_mod.lhs, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_mod.rhs, oneline);
         fprintf(fp, ")");
   }
   else {

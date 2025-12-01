@@ -1,15 +1,15 @@
 fun prime() {
     var runs = 0;
-    while (runs < 2) {
+    while (runs < 100) {
         var count = 0;
         var n = 2;
         while (n <= 100000) {
             var isPrime = true;
             var j = 2;
             while (j * j <= n) {
-                if (n / j * j == n) {
+                if (n mod j == 0) {
                     isPrime = false;
-                    j = n;
+                    break;
                 }
                 j = j + 1;
             }
