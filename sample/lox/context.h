@@ -10,7 +10,9 @@ struct Node;
 
 typedef enum {
     OBJ_STRING,
-    OBJ_FUNCTION
+    OBJ_FUNCTION,
+    OBJ_CLOSURE,
+    OBJ_UPVALUE,
 } ObjType;
 
 typedef struct Obj {
@@ -29,7 +31,10 @@ typedef struct {
     Obj obj;
     struct Node *body;
     uint32_t arity;
+    uint32_t upvalue_count;
 } ObjFunction;
+
+
 
 typedef enum ValueType {
     NUM,
@@ -49,9 +54,27 @@ typedef struct Value {
 } VALUE;
 
 typedef struct {
+    Obj obj;
+    VALUE* location;
+} ObjUpvalue;
+
+typedef struct {
+  uint8_t index;
+  bool is_local;
+} Upvalue;
+
+typedef struct {
+    Obj obj;
+    ObjFunction* function;
+    ObjUpvalue** upvalues;
+    uint32_t upvalue_count;
+} ObjClosure;
+
+typedef struct {
     char* name;
     uint32_t depth;
 } LocalState;
+
 
 typedef struct {
     ObjString* key;
@@ -65,7 +88,7 @@ typedef struct {
 } Table;
 
 typedef struct {
-    ObjFunction *function;
+    ObjClosure *closure;
     VALUE *slots;
 } CallFrame;
 
@@ -91,32 +114,6 @@ struct lox_option {
 };
 
 extern struct lox_option OPTION;
-typedef uint64_t state_serial_t;
-
-struct function_entry {
-    const char *name;
-    struct Node *body;
-    unsigned int params_cnt;
-    unsigned int locals_cnt;
-};
-
-struct callcache {
-    state_serial_t serial;
-    struct Node *body;
-};
-
-typedef VALUE (*builtin_func_ptr)(void);
-typedef VALUE (*builtin_func1_ptr)(VALUE);
-typedef VALUE (*builtin_func2_ptr)(VALUE, VALUE);
-typedef VALUE (*builtin_func3_ptr)(VALUE, VALUE, VALUE);
-typedef VALUE (*builtin_func4_ptr)(VALUE, VALUE, VALUE, VALUE);
-
-typedef struct builtin_func {
-    builtin_func_ptr func;
-    const char *name;
-    const char *func_name;
-    bool have_src;
-} builtin_func_t;
 
 
 typedef struct CTX_struct {
@@ -126,6 +123,10 @@ typedef struct CTX_struct {
     uint32_t sp;
     CallFrame frames[MAX_FRAME];
     VALUE locals[MAX_INT8 * MAX_FRAME];
+
+    // Tmps
+    Upvalue upvalues_[MAX_INT8];
+    uint32_t upvalue_count;
 } CTX;
 
 void init_ctx(CTX *c);
@@ -134,4 +135,6 @@ Obj* allocate_object(CTX *c, size_t size, ObjType type);
 ObjString* allocate_string(CTX *c, char* chars, int length, uint32_t hash);
 ObjString* copy_string(CTX * c, const char* chars, int length);
 ObjString* take_string(CTX * c, char* chars, int length);
-ObjFunction* create_function(CTX * c, uint32_t arity, struct Node *body);
+ObjFunction* create_function(CTX * c, uint32_t arity, struct Node *body, uint32_t upvalue_count);
+ObjClosure* create_closure(CTX * c, ObjFunction* function);
+ObjUpvalue* create_upvalue(CTX * c, VALUE *slot);

@@ -20,9 +20,19 @@ clang_lox: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/pa
             -o clang_lox \
              main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
 
+clang_lox_sanitize: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
+	clang -I. $(optflags) -ggdb3 -Wall -fsanitize=address -g \
+            -o clang_lox_sanitize \
+             main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
+
 clang_lox_g: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
 	clang -I. $(optflags) -ggdb3 -Wall -g \
             -o clang_lox_g \
+             main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
+
+clang_lox_noop: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
+	clang -I. -ggdb3 -Wall \
+            -o clang_lox_noop \
              main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
 
 node.s: node.c node_eval.c

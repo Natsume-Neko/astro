@@ -12,12 +12,8 @@
     npm.enable = true;
   };
 
-  languages.python = {
-    enable = true;
-    uv.enable = true;
-  };
-  
-  languages.rust.enable = true;
-
-  packages = [ pkgs.libyaml ];
+  packages = [ 
+    pkgs.libyaml
+    pkgs.clang
+  ];
 }

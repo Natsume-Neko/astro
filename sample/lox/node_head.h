@@ -60,6 +60,10 @@ struct node_ident_local_struct {
     uint32_t index;
 };
 
+struct node_ident_upvalue_struct {
+    uint32_t index;
+};
+
 struct node_call_struct {
     NODE * callee;
     uint32_t arg_count;
@@ -81,6 +85,17 @@ struct node_obj_string_struct {
 struct node_obj_function_struct {
     uint32_t arity;
     NODE * body;
+    uint32_t upvalue_count;
+};
+
+struct node_obj_closure_struct {
+    NODE * function;
+    NODE * upvalues;
+};
+
+struct node_upvalue_struct {
+    uint32_t index;
+    bool is_local;
 };
 
 struct node_nil_struct {
@@ -93,6 +108,11 @@ struct node_assignment_global_struct {
 };
 
 struct node_assignment_local_struct {
+    uint32_t index;
+    NODE * value;
+};
+
+struct node_assignment_upvalue_struct {
     uint32_t index;
     NODE * value;
 };
@@ -191,14 +211,18 @@ struct Node {
         struct node_expr_stmt_struct node_expr_stmt;
         struct node_ident_global_struct node_ident_global;
         struct node_ident_local_struct node_ident_local;
+        struct node_ident_upvalue_struct node_ident_upvalue;
         struct node_call_struct node_call;
         struct node_num_struct node_num;
         struct node_bool_struct node_bool;
         struct node_obj_string_struct node_obj_string;
         struct node_obj_function_struct node_obj_function;
+        struct node_obj_closure_struct node_obj_closure;
+        struct node_upvalue_struct node_upvalue;
         struct node_nil_struct node_nil;
         struct node_assignment_global_struct node_assignment_global;
         struct node_assignment_local_struct node_assignment_local;
+        struct node_assignment_upvalue_struct node_assignment_upvalue;
         struct node_add_struct node_add;
         struct node_sub_struct node_sub;
         struct node_mul_struct node_mul;
@@ -232,14 +256,18 @@ NODE *ALLOC_node_break(int32_t _);;
 NODE *ALLOC_node_expr_stmt(NODE * expr);;
 NODE *ALLOC_node_ident_global(char * ident);;
 NODE *ALLOC_node_ident_local(uint32_t index);;
+NODE *ALLOC_node_ident_upvalue(uint32_t index);;
 NODE *ALLOC_node_call(NODE * callee, uint32_t arg_count, NODE * args);;
 NODE *ALLOC_node_num(int32_t num);;
 NODE *ALLOC_node_bool(bool b);;
 NODE *ALLOC_node_obj_string(char * str);;
-NODE *ALLOC_node_obj_function(uint32_t arity, NODE * body);;
+NODE *ALLOC_node_obj_function(uint32_t arity, NODE * body, uint32_t upvalue_count);;
+NODE *ALLOC_node_obj_closure(NODE * function, NODE * upvalues);;
+NODE *ALLOC_node_upvalue(uint32_t index, bool is_local);;
 NODE *ALLOC_node_nil(uint32_t _);;
 NODE *ALLOC_node_assignment_global(char * ident, NODE * value);;
 NODE *ALLOC_node_assignment_local(uint32_t index, NODE * value);;
+NODE *ALLOC_node_assignment_upvalue(uint32_t index, NODE * value);;
 NODE *ALLOC_node_add(NODE * lhs, NODE * rhs);;
 NODE *ALLOC_node_sub(NODE * lhs, NODE * rhs);;
 NODE *ALLOC_node_mul(NODE * lhs, NODE * rhs);;

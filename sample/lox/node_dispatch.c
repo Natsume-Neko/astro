@@ -132,6 +132,16 @@ DISPATCH_node_ident_local(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_ident_upvalue(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_ident_upvalue(c, n, n->u.node_ident_upvalue.index);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_call(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
@@ -175,7 +185,27 @@ static VALUE
 DISPATCH_node_obj_function(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
-    VALUE v = EVAL_node_obj_function(c, n, n->u.node_obj_function.arity, n->u.node_obj_function.body, n->u.node_obj_function.body->head.dispatcher);
+    VALUE v = EVAL_node_obj_function(c, n, n->u.node_obj_function.arity, n->u.node_obj_function.body, n->u.node_obj_function.body->head.dispatcher, n->u.node_obj_function.upvalue_count);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_obj_closure(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_obj_closure(c, n, n->u.node_obj_closure.function, n->u.node_obj_closure.function->head.dispatcher, n->u.node_obj_closure.upvalues, n->u.node_obj_closure.upvalues->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_upvalue(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_upvalue(c, n, n->u.node_upvalue.index, n->u.node_upvalue.is_local);
     dispatch_info(c, n, 1);
 
     return v;
@@ -206,6 +236,16 @@ DISPATCH_node_assignment_local(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
     VALUE v = EVAL_node_assignment_local(c, n, n->u.node_assignment_local.index, n->u.node_assignment_local.value, n->u.node_assignment_local.value->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_assignment_upvalue(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_assignment_upvalue(c, n, n->u.node_assignment_upvalue.index, n->u.node_assignment_upvalue.value, n->u.node_assignment_upvalue.value->head.dispatcher);
     dispatch_info(c, n, 1);
 
     return v;

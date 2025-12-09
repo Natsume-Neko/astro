@@ -207,39 +207,134 @@ char * get_text(char * source_code, TSNode node) {
     return node_text;
 }
 
-int32_t local_depth;
-int32_t local_count;
-int32_t base_pointer;
+struct CompileState {
+    int32_t local_depth;
+    int32_t local_count;
+    int32_t base_pointer;
+    int32_t upvalue_count;
+    Upvalue upvalues[256];
+} compile_states[64];
+uint32_t compile_state_depth = 0;
 LocalState locals[256 * 64];
 
-int find_local(char* name) {
-    for (int i = local_count - 1; i >= base_pointer; i--) {
-        LocalState *l = &locals[i];
+static int32_t get_local_count() {
+    return compile_states[compile_state_depth].local_count;
+}
+
+static int32_t get_base_pointer() {
+    return compile_states[compile_state_depth].base_pointer;
+}
+
+static int32_t get_local_depth() {
+    return compile_states[compile_state_depth].local_depth;
+}
+
+static int32_t get_upvalue_count() {
+    return compile_states[compile_state_depth].upvalue_count;
+}
+
+static void set_local_count(int32_t count) {
+    compile_states[compile_state_depth].local_count = count;
+}
+
+static void set_base_pointer(int32_t pointer) {
+    compile_states[compile_state_depth].base_pointer = pointer;
+}
+
+static void set_local_depth(int32_t depth) {
+    compile_states[compile_state_depth].local_depth = depth;
+}
+
+static void set_upvalue_count(int32_t count) {
+    compile_states[compile_state_depth].upvalue_count = count;
+}
+
+static void push_compile_state() {
+    int32_t base_pointer = get_local_count() + get_base_pointer();
+    compile_state_depth += 1;
+    set_local_count(0);
+    set_base_pointer(base_pointer);
+    set_local_depth(1);
+    set_upvalue_count(0);
+}
+
+static void pop_compile_state() {
+    compile_state_depth -= 1;
+}
+
+static void init_compile_state() {
+    set_local_count(0);
+    set_base_pointer(0);
+    set_local_depth(0);
+    set_upvalue_count(0);
+}
+
+static int find_local(char* name) {
+    for (int i = get_local_count() - 1; i >= 0; i--) {
+        LocalState *l = &locals[i + get_base_pointer()];
         if (strcmp(l->name, name) == 0) {
-            return i - base_pointer;
+            return i;
         }
     }
     return -1;
 }
 
-void add_local(char * ident_name) {
-    for (int i = local_count - 1; i >= base_pointer; i--) {
-        LocalState *l = &locals[i];
-        if (l->depth != local_depth) {
+static void add_local(char* name) {
+    for (int i = get_local_count() - 1; i >= 0; i--) {
+        LocalState *l = &locals[i + get_base_pointer()];
+        if (l->depth != get_local_depth()) {
             break;
         }
-        if (strcmp(l->name, ident_name) == 0) {
-            printf("Repeat definition of variable %s\n", ident_name);
+        if (strcmp(l->name, name) == 0) {
+            printf("Repeat definition of variable %s\n", name);
             exit(1); // TODO: Error handling
         }
     }
-    if (local_count >= 256 * 64) {
+    if (get_local_count() + get_base_pointer() >= 256 * 64) {
         printf("Too many local variables\n");
         exit(1); // TODO: Error handling
     }
-    LocalState *l = &locals[local_count++];
-    l->name = ident_name;
-    l->depth = local_depth;
+    LocalState *l = &locals[get_local_count() + get_base_pointer()];
+    set_local_count(get_local_count() + 1);
+    l->name = name;
+    l->depth = get_local_depth();
+}
+
+static int add_upvalue(uint8_t index, bool is_local) {
+    int upvalue_count = get_upvalue_count();
+    for (int i = upvalue_count - 1; i >= 0; i--) {
+        Upvalue *u = &compile_states[compile_state_depth].upvalues[i];
+        if (u->index == index && u->is_local == is_local) {
+            return i;
+        }
+    }
+
+    compile_states[compile_state_depth].upvalues[upvalue_count].index = index;
+    compile_states[compile_state_depth].upvalues[upvalue_count].is_local = is_local;
+    set_upvalue_count(upvalue_count + 1);
+    return upvalue_count;
+}
+
+static int resolve_upvalue(char* name) {
+    if (compile_state_depth <= 1) {
+        return -1;
+    }
+    compile_state_depth--;
+    int local = find_local(name);
+    // printf("DEBUG: compile_state_depth: %d\n", compile_state_depth);
+    // printf("DEBUG: local_count: %d\n", get_local_count());
+    // printf("DEBUG: base_pointer: %d\n", get_base_pointer());
+    // printf("DEBUG: name: %s\n", name);
+    if (local != -1) {
+        compile_state_depth++;
+        return add_upvalue((uint8_t)local, true);
+    }
+    int upvalue = resolve_upvalue(name);
+    compile_state_depth++;
+    if (upvalue != -1) {
+        return add_upvalue((uint8_t)upvalue, false);
+    }
+    return -1;
 }
 
 NODE * generate_seq(NODE ** nodes, int count) {
@@ -269,10 +364,11 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
     } else if (strcmp(ts_node_type(cur_node), "function_declaration") == 0) {
         TSNode ident_child = ts_node_child(cur_node, 1);
         char* ident_name = get_text(source_code, ident_child);
-        
-        int32_t old_base_pointer = base_pointer;
-        base_pointer = local_count;
-        local_depth += 1;
+        if (get_local_depth() != 0) {
+            add_local(ident_name);
+        }
+
+        push_compile_state();
         int params_count = (ts_node_child_count(cur_node) - 4) / 2;
         for (int i = 0; i < params_count; i++) {
             TSNode child = ts_node_child(cur_node, i * 2 + 3);
@@ -289,16 +385,21 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         NODE * inner_body = parse(source_code, c, body_child);
         NODE * body = ALLOC_node_scope(params_count, inner_body);
         code_repo_add(ident_name, body, true);
-        local_depth -= 1;
-        local_count -= params_count;
-        base_pointer = old_base_pointer;
 
-        NODE* function = ALLOC_node_obj_function(params_count, body);
-        if (local_depth == 0) {
-            return ALLOC_node_var_declaration_global(ident_name, function);
+        int upvalue_count = get_upvalue_count();
+        NODE ** upvalues = malloc(sizeof(NODE*) * upvalue_count);
+        for (int i = 0; i < upvalue_count; i++) {
+            upvalues[i] = ALLOC_node_upvalue(compile_states[compile_state_depth].upvalues[i].index, compile_states[compile_state_depth].upvalues[i].is_local);
+        }
+        NODE * upvalue_seq = generate_seq(upvalues, upvalue_count);
+        NODE* function = ALLOC_node_obj_function(params_count, body, upvalue_count);
+        NODE* closure = ALLOC_node_obj_closure(function, upvalue_seq);
+        pop_compile_state();
+
+        if (get_local_depth() == 0) {
+            return ALLOC_node_var_declaration_global(ident_name, closure);
         } else {
-            add_local(ident_name);
-            return ALLOC_node_var_declaration_local(local_count - base_pointer - 1, function);
+            return ALLOC_node_var_declaration_local(get_local_count() - 1, closure);
         }
     } else if (strcmp(ts_node_type(cur_node), "var_declaration") == 0) {
         int child_count = ts_node_child_count(cur_node);
@@ -308,14 +409,14 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         if (child_count == 5) {
             init = parse(source_code, c, ts_node_child(cur_node, 3));
         }
-        if (local_depth == 0) {
+        if (get_local_depth() == 0) {
             return ALLOC_node_var_declaration_global(ident_name, init);
         } else {
             add_local(ident_name);
-            return ALLOC_node_var_declaration_local(local_count - base_pointer - 1, init);
+            return ALLOC_node_var_declaration_local(get_local_count() - 1, init);
         }
     } else if (strcmp(ts_node_type(cur_node), "block") == 0) {
-        local_depth += 1;
+        set_local_depth(get_local_depth() + 1);
         int child_count = ts_node_child_count(cur_node) - 2;
         NODE ** nodes = malloc(sizeof(NODE*) * child_count);
         for (int i = 0; i < child_count; i++) {
@@ -323,12 +424,12 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             nodes[i] = parse(source_code, c, child);
         }
         NODE * seq = generate_seq(nodes, child_count);
-        local_depth -= 1;
-        uint32_t prev_local_count = local_count;
-        while (local_count > 0 && locals[local_count - 1].depth > local_depth) {
-            local_count -= 1;
+        set_local_depth(get_local_depth() - 1);
+        uint32_t prev_local_count = get_local_count();
+        while (get_local_count() > 0 && locals[get_base_pointer() + get_local_count() - 1].depth > get_local_depth()) {
+            set_local_count(get_local_count() - 1);
         }
-        uint32_t env_size = prev_local_count - local_count;
+        uint32_t env_size = prev_local_count - get_local_count();
         return ALLOC_node_scope(env_size, seq);
     } else if (strcmp(ts_node_type(cur_node), "print_statement") == 0) {
         TSNode child = ts_node_child(cur_node, 1);
@@ -379,6 +480,10 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         int local_index = find_local(ident_name);
         if (local_index >= 0) {
             return ALLOC_node_assignment_local(local_index, value);
+        }
+        int upvalue = resolve_upvalue(ident_name);
+        if (upvalue != -1) {
+            return ALLOC_node_assignment_upvalue(upvalue, value);
         }
         return ALLOC_node_assignment_global(ident_name, value);
     } else if (strcmp(ts_node_type(cur_node), "logical_or") == 0) {
@@ -473,6 +578,10 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         if (local_index >= 0) {
             return ALLOC_node_ident_local(local_index);
         }
+        int upvalue = resolve_upvalue(ident_name);
+        if (upvalue != -1) {
+            return ALLOC_node_ident_upvalue(upvalue);
+        }
         return ALLOC_node_ident_global(ident_name);
     } else if (strcmp(ts_node_type(cur_node), "number") == 0) {
         char * str = get_text(source_code, cur_node);
@@ -499,6 +608,7 @@ main(int argc, char *argv[])
     INIT();
     CTX *c = malloc(sizeof(CTX));
     init_ctx(c);
+    init_compile_state();
 
     if (argc < 2) {
         fprintf(stderr, "Usage: %s <filename>\n", argv[0]);

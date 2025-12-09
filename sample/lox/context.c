@@ -142,11 +142,31 @@ bool table_delete(Table *table, ObjString *key) {
     return true;
 }
 
-ObjFunction* create_function(CTX * c, uint32_t arity, struct Node *body) {
+ObjFunction* create_function(CTX * c, uint32_t arity, struct Node *body, uint32_t upvalue_count) {
     ObjFunction* function = (ObjFunction*)allocate_object(c, sizeof(ObjFunction), OBJ_FUNCTION);
     function->arity = arity;
     function->body = body;
+    function->upvalue_count = upvalue_count;
     return function;
+}
+
+ObjClosure* create_closure(CTX * c, ObjFunction* function) {
+    uint32_t upvalue_count = function->upvalue_count;
+    ObjUpvalue** upvalues = malloc(sizeof(ObjUpvalue*) * upvalue_count);
+    for (int i = 0; i < upvalue_count; i++) {
+        upvalues[i] = NULL;
+    }
+    ObjClosure* closure = (ObjClosure*)allocate_object(c, sizeof(ObjClosure), OBJ_CLOSURE);
+    closure->function = function;
+    closure->upvalues = upvalues;
+    closure->upvalue_count = upvalue_count;
+    return closure;
+}
+
+ObjUpvalue* create_upvalue(CTX * c, VALUE *slot) {
+    ObjUpvalue* upvalue = (ObjUpvalue*)allocate_object(c, sizeof(ObjUpvalue), OBJ_UPVALUE);
+    upvalue->location = slot;
+    return upvalue;
 }
 
 void init_ctx(CTX *c) {
@@ -155,6 +175,7 @@ void init_ctx(CTX *c) {
     c->sp = 0;
     c->frame_count = 1;
     c->frames[0].slots = c->locals;
-    c->frames[0].function = NULL;
+    c->frames[0].closure = NULL;
     init_table(c->globals);
+    c->upvalue_count = 0;
 }

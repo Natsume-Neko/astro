@@ -187,6 +187,19 @@ DUMP_node_ident_local(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_ident_upvalue(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_ident_upvalue ");
+          fprintf(fp, "%u", n->u.node_ident_upvalue.index);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_call(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -249,7 +262,39 @@ DUMP_node_obj_function(FILE *fp, NODE *n, bool oneline)
         fprintf(fp, "(node_obj_function ");
           fprintf(fp, "%u", n->u.node_obj_function.arity);;
         fprintf(fp, " ");
-        DUMP(fp, n->u.node_obj_function.body, oneline);
+        DUMP(fp, n->u.node_obj_function.body, oneline);;
+        fprintf(fp, " ");
+        fprintf(fp, "%u", n->u.node_obj_function.upvalue_count);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_obj_closure(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_obj_closure ");
+          DUMP(fp, n->u.node_obj_closure.function, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_obj_closure.upvalues, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_upvalue(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_upvalue ");
+          fprintf(fp, "%u", n->u.node_upvalue.index);;
+        fprintf(fp, " ");
+        fprintf(fp, "%s", n->u.node_upvalue.is_local ? "true" : "false");
         fprintf(fp, ")");
   }
   else {
@@ -293,6 +338,21 @@ DUMP_node_assignment_local(FILE *fp, NODE *n, bool oneline)
           fprintf(fp, "%u", n->u.node_assignment_local.index);;
         fprintf(fp, " ");
         DUMP(fp, n->u.node_assignment_local.value, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_assignment_upvalue(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_assignment_upvalue ");
+          fprintf(fp, "%u", n->u.node_assignment_upvalue.index);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_assignment_upvalue.value, oneline);
         fprintf(fp, ")");
   }
   else {

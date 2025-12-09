@@ -1,6 +1,8 @@
 // This file is auto-generated from node.def.
 #define EVAL_ARG(c, n) (*n##_dispatcher)(c, n)
 
+/* ---------------------------------Helper functions--------------------------------- */
+
 static bool check_ret(VALUE val) {
     if (val.type != NIL || val.value.nil == 1) { // Only happens in return statement
         return true;
@@ -15,6 +17,32 @@ static bool check_break(VALUE val) {
     return false;
 }
 
+static bool check_string(VALUE val) {
+    if (val.type == OBJ && val.value.obj->type == OBJ_STRING) {
+        return true;
+    }
+    return false;
+}
+
+static bool check_function(VALUE val) {
+    if (val.type == OBJ && val.value.obj->type == OBJ_FUNCTION) {
+        return true;
+    }
+    return false;
+}
+
+static bool check_closure(VALUE val) {
+    if (val.type == OBJ && val.value.obj->type == OBJ_CLOSURE) {
+        return true;
+    }
+    return false;
+}
+
+static ObjUpvalue* capture_upvalue(CTX * restrict c, VALUE* val) {
+    ObjUpvalue* upvalue = create_upvalue(c, val);
+    return upvalue;
+}
+/* ---------------------------------------------------------------------------------- */
 
 static VALUE
 EVAL_node_seq(CTX * restrict c,  NODE * restrict n, NODE * head, node_dispatcher_func_t head_dispatcher, NODE * next, node_dispatcher_func_t next_dispatcher)
@@ -212,18 +240,28 @@ static VALUE
 EVAL_node_ident_local(CTX * restrict c,  NODE * restrict n, uint32_t index)
 {
     VALUE val = c->frames[c->frame_count - 1].slots[index];
-    // printf("DEBUG: val: %d\n", val.value.num);
+    // printf("DEBUG: local val type: %d\n", val.type);
     // printf("DEBUG: idx: %d\n", index);
     // printf("DEBUG: diff: %ld\n", c->frames[c->frame_count - 1].slots - c->locals);
     return val;
 }
 
 static VALUE
+EVAL_node_ident_upvalue(CTX * restrict c,  NODE * restrict n, uint32_t index)
+{
+    VALUE val = *(c->frames[c->frame_count - 1].closure->upvalues[index]->location);
+    // printf("DEBUG: upvalue val type: %d\n", val.type);
+    return val;
+}
+
+
+static VALUE
 EVAL_node_call(CTX * restrict c,  NODE * restrict n, NODE * callee, node_dispatcher_func_t callee_dispatcher, uint32_t arg_count, NODE * args, node_dispatcher_func_t args_dispatcher)
 {
     VALUE callee_val = EVAL_ARG(c, callee);
-    if (callee_val.type == OBJ && callee_val.value.obj->type == OBJ_FUNCTION) {
-        ObjFunction *function = (ObjFunction*)callee_val.value.obj;
+    if (check_closure(callee_val)) {
+        ObjClosure *closure = (ObjClosure*)callee_val.value.obj;
+        ObjFunction *function = closure->function;
         if (arg_count != function->arity) {
             printf("Wrong number of arguments, in function call!\n");
             exit(1); // TODO: Error handling
@@ -237,13 +275,14 @@ EVAL_node_call(CTX * restrict c,  NODE * restrict n, NODE * callee, node_dispatc
             exit(1); // TODO: Error handling
         }
         c->frames[c->frame_count - 1].slots = &c->locals[c->sp];
-        c->frames[c->frame_count - 1].function = function;
+        c->frames[c->frame_count - 1].closure = closure;
         // printf("DEBUG: sp: %d\n", c->sp);
         VALUE ret_val = EVAL(c, function->body);
         c->frame_count--;
         return ret_val;
     } else {
-        printf("Callee must be a function!\n");
+        // printf("DEBUG: callee_val type: %d\n", callee_val.type);
+        printf("Callee must be a function/closure!\n");
         exit(1); // TODO: Error handling
     }
 }
@@ -277,14 +316,53 @@ EVAL_node_obj_string(CTX * restrict c,  NODE * restrict n, char * str)
 }
 
 static VALUE
-EVAL_node_obj_function(CTX * restrict c,  NODE * restrict n, uint32_t arity, NODE * body, node_dispatcher_func_t body_dispatcher)
+EVAL_node_obj_function(CTX * restrict c,  NODE * restrict n, uint32_t arity, NODE * body, node_dispatcher_func_t body_dispatcher, uint32_t upvalue_count)
 {
-    Obj *function = (Obj*)create_function(c, arity, body);
+    Obj *function = (Obj*)create_function(c, arity, body, upvalue_count);
     return (VALUE) {
         .type = OBJ,
         .value.obj = function
     };
 }
+
+static VALUE
+EVAL_node_obj_closure(CTX * restrict c,  NODE * restrict n, NODE * function, node_dispatcher_func_t function_dispatcher, NODE * upvalues, node_dispatcher_func_t upvalues_dispatcher)
+{
+    VALUE function_val = EVAL_ARG(c, function);
+    if (check_function(function_val)) {
+        ObjFunction *function_obj = (ObjFunction*)function_val.value.obj;
+        EVAL_ARG(c, upvalues);
+        ObjClosure *closure = create_closure(c, function_obj);
+        for (int i = 0; i < closure->upvalue_count; i++) {
+            if (c->upvalues_[i].is_local) {
+                closure->upvalues[i] = capture_upvalue(c, c->frames[c->frame_count - 1].slots + c->upvalues_[i].index);
+            } else {
+                closure->upvalues[i] = c->frames[c->frame_count - 1].closure->upvalues[c->upvalues_[i].index];
+            }
+        }
+        c->upvalue_count = 0;
+        Obj *closure_obj = (Obj*)closure;
+        return (VALUE) {
+            .type = OBJ,
+            .value.obj = closure_obj
+        };
+    }
+    printf("Need a function to create a closure!\n");
+    exit(1); // TODO: Error handling
+}
+
+static VALUE
+EVAL_node_upvalue(CTX * restrict c,  NODE * restrict n, uint32_t index, bool is_local)
+{
+    c->upvalues_[c->upvalue_count].is_local = is_local;
+    c->upvalues_[c->upvalue_count].index = index;
+    c->upvalue_count++;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
+}
+
 
 static VALUE
 EVAL_node_nil(CTX * restrict c,  NODE * restrict n, uint32_t _)
@@ -319,6 +397,14 @@ EVAL_node_assignment_local(CTX * restrict c,  NODE * restrict n, uint32_t index,
 }
 
 static VALUE
+EVAL_node_assignment_upvalue(CTX * restrict c,  NODE * restrict n, uint32_t index, NODE * value, node_dispatcher_func_t value_dispatcher)
+{
+    VALUE value_val = EVAL_ARG(c, value);
+    *(c->frames[c->frame_count - 1].closure->upvalues[index]->location) = value_val;
+    return value_val;
+}
+
+static VALUE
 EVAL_node_add(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_func_t lhs_dispatcher, NODE * rhs, node_dispatcher_func_t rhs_dispatcher)
 {
     VALUE l_val = EVAL_ARG(c, lhs);
@@ -329,7 +415,7 @@ EVAL_node_add(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
             .value.num = l_val.value.num + r_val.value.num
         };
     }
-    else if (l_val.type == OBJ && r_val.type == OBJ && l_val.value.obj->type == OBJ_STRING && r_val.value.obj->type == OBJ_STRING) {
+    else if (check_string(l_val) && check_string(r_val)) {
         ObjString *l_str = (ObjString*)l_val.value.obj;
         ObjString *r_str = (ObjString*)r_val.value.obj;
         int length = l_str->length + r_str->length;
@@ -515,7 +601,7 @@ EVAL_node_eq(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_f
             .type = BOOLEAN,
             .value.boolean = l_val.value.num == r_val.value.num,
         };
-    } else if (l_val.type == OBJ && r_val.type == OBJ && l_val.value.obj->type == OBJ_STRING && r_val.value.obj->type == OBJ_STRING) {
+    } else if (check_string(l_val) && check_string(r_val)) {
         return (VALUE) {
             .type = BOOLEAN,
             .value.boolean = strcmp(((ObjString*)l_val.value.obj)->chars, ((ObjString*)r_val.value.obj)->chars) == 0,
@@ -548,7 +634,7 @@ EVAL_node_neq(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
             .type = BOOLEAN,
             .value.boolean = l_val.value.num != r_val.value.num,
         };
-    } else if (l_val.type == OBJ && r_val.type == OBJ && l_val.value.obj->type == OBJ_STRING && r_val.value.obj->type == OBJ_STRING) {
+    } else if (check_string(l_val) && check_string(r_val)) {
         return (VALUE) {
             .type = BOOLEAN,
             .value.boolean = strcmp(((ObjString*)l_val.value.obj)->chars, ((ObjString*)r_val.value.obj)->chars) != 0,
