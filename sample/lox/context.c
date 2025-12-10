@@ -166,6 +166,11 @@ ObjClosure* create_closure(CTX * c, ObjFunction* function) {
 ObjUpvalue* create_upvalue(CTX * c, VALUE *slot) {
     ObjUpvalue* upvalue = (ObjUpvalue*)allocate_object(c, sizeof(ObjUpvalue), OBJ_UPVALUE);
     upvalue->location = slot;
+    upvalue->closed = (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
+    upvalue->next = NULL;
     return upvalue;
 }
 
@@ -178,4 +183,5 @@ void init_ctx(CTX *c) {
     c->frames[0].closure = NULL;
     init_table(c->globals);
     c->upvalue_count = 0;
+    c->open_upvalues = NULL;
 }

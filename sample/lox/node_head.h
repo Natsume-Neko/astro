@@ -8,6 +8,12 @@ struct node_seq_struct {
 struct node_scope_struct {
     uint32_t env_size;
     NODE * body;
+    NODE * capture;
+};
+
+struct node_set_capture_struct {
+    uint32_t index;
+    uint32_t is_captured;
 };
 
 struct node_var_declaration_global_struct {
@@ -200,6 +206,7 @@ struct Node {
     union {
         struct node_seq_struct node_seq;
         struct node_scope_struct node_scope;
+        struct node_set_capture_struct node_set_capture;
         struct node_var_declaration_global_struct node_var_declaration_global;
         struct node_var_declaration_local_struct node_var_declaration_local;
         struct node_args_struct node_args;
@@ -244,7 +251,8 @@ struct Node {
 
 // allocators
 NODE *ALLOC_node_seq(NODE * head, NODE * next);;
-NODE *ALLOC_node_scope(uint32_t env_size, NODE * body);;
+NODE *ALLOC_node_scope(uint32_t env_size, NODE * body, NODE * capture);;
+NODE *ALLOC_node_set_capture(uint32_t index, uint32_t is_captured);;
 NODE *ALLOC_node_var_declaration_global(char * ident, NODE * init);;
 NODE *ALLOC_node_var_declaration_local(uint32_t index, NODE * init);;
 NODE *ALLOC_node_args(uint32_t index, NODE * val);;

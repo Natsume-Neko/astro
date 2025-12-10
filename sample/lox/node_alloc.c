@@ -16,6 +16,14 @@ static const struct NodeKind kind_node_scope = {
     .dumper = DUMP_node_scope,
 };
 
+static const struct NodeKind kind_node_set_capture = {
+    .default_dispatcher_name = "DISPATCH_node_set_capture",
+    .default_dispatcher = DISPATCH_node_set_capture,
+    .hash_func = HASH_node_set_capture,
+    .specializer = SPECIALIZE_node_set_capture,
+    .dumper = DUMP_node_set_capture,
+};
+
 static const struct NodeKind kind_node_var_declaration_global = {
     .default_dispatcher_name = "DISPATCH_node_var_declaration_global",
     .default_dispatcher = DISPATCH_node_var_declaration_global,
@@ -353,7 +361,7 @@ ALLOC_node_seq(NODE * head, NODE * next) {
 }
 
 NODE *
-ALLOC_node_scope(uint32_t env_size, NODE * body) {
+ALLOC_node_scope(uint32_t env_size, NODE * body, NODE * capture) {
     NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_scope_struct));
     _n->head.dispatcher = DISPATCH_node_scope;
     _n->head.dispatcher_name = "DISPATCH_node_scope";
@@ -366,8 +374,31 @@ ALLOC_node_scope(uint32_t env_size, NODE * body) {
     _n->head.flags.no_inline = false;
     _n->u.node_scope.env_size = env_size;
     _n->u.node_scope.body = body;
+    _n->u.node_scope.capture = capture;
 
     if (_n->u.node_scope.body) {_n->u.node_scope.body->head.parent = _n;}
+    if (_n->u.node_scope.capture) {_n->u.node_scope.capture->head.parent = _n;}
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
+ALLOC_node_set_capture(uint32_t index, uint32_t is_captured) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_set_capture_struct));
+    _n->head.dispatcher = DISPATCH_node_set_capture;
+    _n->head.dispatcher_name = "DISPATCH_node_set_capture";
+    _n->head.kind = &kind_node_set_capture;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_set_capture.index = index;
+    _n->u.node_set_capture.is_captured = is_captured;
+
+
     OPTIMIZE(_n);
     if (OPTION.record_all) code_repo_add(NULL, _n, false);
     return _n;

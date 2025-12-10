@@ -298,6 +298,7 @@ static void add_local(char* name) {
     set_local_count(get_local_count() + 1);
     l->name = name;
     l->depth = get_local_depth();
+    l->is_captured = false;
 }
 
 static int add_upvalue(uint8_t index, bool is_local) {
@@ -326,6 +327,7 @@ static int resolve_upvalue(char* name) {
     // printf("DEBUG: base_pointer: %d\n", get_base_pointer());
     // printf("DEBUG: name: %s\n", name);
     if (local != -1) {
+        locals[local + get_base_pointer()].is_captured = true;
         compile_state_depth++;
         return add_upvalue((uint8_t)local, true);
     }
@@ -383,7 +385,12 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
 
         TSNode body_child = ts_node_child(cur_node, body_pos);
         NODE * inner_body = parse(source_code, c, body_child);
-        NODE * body = ALLOC_node_scope(params_count, inner_body);
+        NODE ** captures = malloc(sizeof(NODE*) * params_count);
+        for (int i = 0; i < params_count; i++) {
+            captures[i] = ALLOC_node_set_capture(params_count - i - 1, locals[get_base_pointer() + i].is_captured);
+        }
+        NODE * seq_captures = generate_seq(captures, params_count);
+        NODE * body = ALLOC_node_scope(params_count, inner_body, seq_captures);
         code_repo_add(ident_name, body, true);
 
         int upvalue_count = get_upvalue_count();
@@ -430,7 +437,12 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             set_local_count(get_local_count() - 1);
         }
         uint32_t env_size = prev_local_count - get_local_count();
-        return ALLOC_node_scope(env_size, seq);
+        NODE ** captures = malloc(sizeof(NODE*) * env_size);
+        for (int i = 0; i < env_size; i++) {
+            captures[i] = ALLOC_node_set_capture(env_size - i - 1, locals[get_base_pointer() + get_local_count() + i].is_captured);
+        }
+        NODE * captures_seq = generate_seq(captures, env_size);
+        return ALLOC_node_scope(env_size, seq, captures_seq);
     } else if (strcmp(ts_node_type(cur_node), "print_statement") == 0) {
         TSNode child = ts_node_child(cur_node, 1);
         return ALLOC_node_print(parse(source_code, c, child));

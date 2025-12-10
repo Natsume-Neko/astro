@@ -23,7 +23,24 @@ DUMP_node_scope(FILE *fp, NODE *n, bool oneline)
         fprintf(fp, "(node_scope ");
           fprintf(fp, "%u", n->u.node_scope.env_size);;
         fprintf(fp, " ");
-        DUMP(fp, n->u.node_scope.body, oneline);
+        DUMP(fp, n->u.node_scope.body, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_scope.capture, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_set_capture(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_set_capture ");
+          fprintf(fp, "%u", n->u.node_set_capture.index);;
+        fprintf(fp, " ");
+        fprintf(fp, "%u", n->u.node_set_capture.is_captured);
         fprintf(fp, ")");
   }
   else {

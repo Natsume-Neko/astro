@@ -15,7 +15,17 @@ static VALUE
 DISPATCH_node_scope(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
-    VALUE v = EVAL_node_scope(c, n, n->u.node_scope.env_size, n->u.node_scope.body, n->u.node_scope.body->head.dispatcher);
+    VALUE v = EVAL_node_scope(c, n, n->u.node_scope.env_size, n->u.node_scope.body, n->u.node_scope.body->head.dispatcher, n->u.node_scope.capture, n->u.node_scope.capture->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_set_capture(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_set_capture(c, n, n->u.node_set_capture.index, n->u.node_set_capture.is_captured);
     dispatch_info(c, n, 1);
 
     return v;

@@ -39,9 +39,35 @@ static bool check_closure(VALUE val) {
 }
 
 static ObjUpvalue* capture_upvalue(CTX * restrict c, VALUE* val) {
-    ObjUpvalue* upvalue = create_upvalue(c, val);
-    return upvalue;
+    ObjUpvalue* prev_upvalue = NULL;
+    ObjUpvalue* upvalue = c->open_upvalues;
+    while (upvalue != NULL && upvalue->location > val) {
+        prev_upvalue = upvalue;
+        upvalue = upvalue->next;
+    }
+    if (upvalue != NULL && upvalue->location == val) {
+        return upvalue;
+    }
+
+    ObjUpvalue* created_upvalue = create_upvalue(c, val);
+    created_upvalue->next = upvalue;
+    if (prev_upvalue == NULL) {
+        c->open_upvalues = created_upvalue;
+    } else {
+        prev_upvalue->next = created_upvalue;
+    }
+    return created_upvalue;
 }
+
+static void close_upvalues(CTX * restrict c, VALUE* val) {
+    while (c->open_upvalues != NULL && c->open_upvalues->location >= val) {
+        ObjUpvalue* upvalue = c->open_upvalues;
+        c->open_upvalues = upvalue->next;
+        upvalue->closed = *upvalue->location;
+        upvalue->location = &upvalue->closed;
+    }
+}
+
 /* ---------------------------------------------------------------------------------- */
 
 static VALUE
@@ -55,12 +81,28 @@ EVAL_node_seq(CTX * restrict c,  NODE * restrict n, NODE * head, node_dispatcher
 }
 
 static VALUE
-EVAL_node_scope(CTX * restrict c,  NODE * restrict n, uint32_t env_size, NODE * body, node_dispatcher_func_t body_dispatcher)
+EVAL_node_scope(CTX * restrict c,  NODE * restrict n, uint32_t env_size, NODE * body, node_dispatcher_func_t body_dispatcher, NODE * capture, node_dispatcher_func_t capture_dispatcher)
 {
     c->sp += env_size;
     VALUE val = EVAL_ARG(c, body);
-    c->sp -= env_size;
+    EVAL_ARG(c, capture);
+    for (int i = 0; i < env_size; i++) {
+        c->sp -= 1;
+        if (c->is_captured[c->sp]) {
+            close_upvalues(c, c->locals + c->sp);
+        }
+    }
     return val;
+}
+
+static VALUE
+EVAL_node_set_capture(CTX * restrict c,  NODE * restrict n, uint32_t index, uint32_t is_captured)
+{
+    c->is_captured[c->sp - index - 1] = (bool)is_captured;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
 }
 
 static VALUE

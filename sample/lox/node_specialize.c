@@ -37,6 +37,7 @@ static void
 SPECIALIZE_node_scope(FILE *fp, NODE *n)
 {
     SPECIALIZE(fp, n->u.node_scope.body);
+    SPECIALIZE(fp, n->u.node_scope.capture);
     const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
     n->head.dispatcher_name = dispatcher_name;
 
@@ -46,6 +47,7 @@ SPECIALIZE_node_scope(FILE *fp, NODE *n)
     fprintf(fp, "\n");
 
     if (n->u.node_scope.body) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_scope.body->head.dispatcher_name); }
+    if (n->u.node_scope.capture) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_scope.capture->head.dispatcher_name); }
 
     fprintf(fp, "static VALUE\n");
     fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
@@ -56,6 +58,37 @@ SPECIALIZE_node_scope(FILE *fp, NODE *n)
     fprintf(fp, ",\n");
     fprintf(fp, "        n->u.node_scope.body,\n");
     fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_scope.body));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_scope.capture,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_scope.capture));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_set_capture(FILE *fp, NODE *n)
+{
+
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_set_capture(c, n, \n");
+    fprintf(fp, "        %u", n->u.node_set_capture.index);
+    fprintf(fp, ",\n");
+    fprintf(fp, "        %u", n->u.node_set_capture.is_captured);
     fprintf(fp, "\n    );\n");
     fprintf(fp, "    dispatch_info(c, n, true);\n");
     fprintf(fp, "    return v;\n");

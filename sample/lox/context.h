@@ -8,7 +8,7 @@
 
 struct Node;
 
-typedef enum {
+typedef enum ObjType {
     OBJ_STRING,
     OBJ_FUNCTION,
     OBJ_CLOSURE,
@@ -20,14 +20,14 @@ typedef struct Obj {
     struct Obj *next;
 } Obj;
 
-typedef struct {
+typedef struct ObjString {
     Obj obj;
     int length;
     char *chars;
     uint32_t hash;
 } ObjString;
 
-typedef struct {
+typedef struct ObjFunction {
     Obj obj;
     struct Node *body;
     uint32_t arity;
@@ -53,41 +53,44 @@ typedef struct Value {
     ValueType type;
 } VALUE;
 
-typedef struct {
+typedef struct ObjUpvalue {
     Obj obj;
     VALUE* location;
+    VALUE closed;
+    struct ObjUpvalue* next;
 } ObjUpvalue;
 
-typedef struct {
+typedef struct Upvalue {
   uint8_t index;
   bool is_local;
 } Upvalue;
 
-typedef struct {
+typedef struct ObjClosure {
     Obj obj;
     ObjFunction* function;
     ObjUpvalue** upvalues;
     uint32_t upvalue_count;
 } ObjClosure;
 
-typedef struct {
+typedef struct LocalState{
     char* name;
     uint32_t depth;
+    bool is_captured;
 } LocalState;
 
 
-typedef struct {
+typedef struct Entry {
     ObjString* key;
     VALUE value;
 } Entry;
 
-typedef struct {
+typedef struct Table {
     int count;
     int capacity;
     Entry* entries;
 } Table;
 
-typedef struct {
+typedef struct CallFrame {
     ObjClosure *closure;
     VALUE *slots;
 } CallFrame;
@@ -119,10 +122,12 @@ extern struct lox_option OPTION;
 typedef struct CTX_struct {
     Table *globals;
     Obj *objects;
+    ObjUpvalue* open_upvalues;
     uint32_t frame_count;
     uint32_t sp;
     CallFrame frames[MAX_FRAME];
     VALUE locals[MAX_INT8 * MAX_FRAME];
+    bool is_captured[MAX_INT8 * MAX_FRAME];
 
     // Tmps
     Upvalue upvalues_[MAX_INT8];

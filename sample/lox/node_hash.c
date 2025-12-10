@@ -16,6 +16,16 @@ HASH_node_scope(NODE *n)
     node_hash_t h = hash_cstr("node_scope");
     h = hash_merge(h, hash_uint32(n->u.node_scope.env_size));
     h = hash_merge(h, hash_node(n->u.node_scope.body));
+    h = hash_merge(h, hash_node(n->u.node_scope.capture));
+    return h;
+}
+
+static node_hash_t
+HASH_node_set_capture(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_set_capture");
+    h = hash_merge(h, hash_uint32(n->u.node_set_capture.index));
+    h = hash_merge(h, hash_uint32(n->u.node_set_capture.is_captured));
     return h;
 }
 
