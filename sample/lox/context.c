@@ -174,6 +174,20 @@ ObjUpvalue* create_upvalue(CTX * c, VALUE *slot) {
     return upvalue;
 }
 
+ObjClass* create_class(CTX * c, ObjString *name) {
+    ObjClass* klass = (ObjClass*)allocate_object(c, sizeof(ObjClass), OBJ_CLASS);
+    klass->name = name;
+    init_table(&klass->methods);
+    return klass;
+}
+
+ObjInstance* create_instance(CTX * c, ObjClass *klass) {
+    ObjInstance* instance = (ObjInstance*)allocate_object(c, sizeof(ObjInstance), OBJ_INSTANCE);
+    instance->klass = klass;
+    init_table(&instance->fields);
+    return instance;
+}
+
 void init_ctx(CTX *c) {
     c->objects = NULL;
     c->globals = malloc(sizeof(Table));

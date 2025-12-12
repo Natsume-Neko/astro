@@ -16,11 +16,23 @@ module.exports = grammar({
     source_file: $ => repeat($._declaration),
 
     _declaration: $ => choice(
-      // $.class_declaration,
+      $.class_declaration,
       $.function_declaration,
       $.var_declaration,
       $._statement
       // todo: other declarations
+    ),
+
+    class_declaration: $ => seq(
+      "class",
+      $.identifier,
+      optional(seq(
+        "<",
+        $.identifier
+      )),
+      "{",
+      repeat($.function_declaration),
+      "}"
     ),
 
     function_declaration: $ => seq(
@@ -59,6 +71,7 @@ module.exports = grammar({
       $.break_statement,
       $.if_statement,
       $.while_statement,
+      $.for_statement,
       $.expression_statement,
       // todo: other statements
     ),
@@ -107,6 +120,20 @@ module.exports = grammar({
       $._statement
     ),
 
+    for_statement: $ => seq(
+      "for",
+      "(",
+      choice(
+        $.expression_statement,
+        $.var_declaration,
+        ";"
+      ),
+      optional($._expression),
+      ";",
+      optional($._expression),
+      ")",
+      $._statement
+    ),
 
     expression_statement: $ => seq(
       $._expression,
@@ -123,12 +150,16 @@ module.exports = grammar({
       $.factor,
       $.unary,
       $.call,
+      $.dot,
       $._primary
       // TODO: other expressions
     ),
 
     assignment: $ => prec(1, seq(
-      $.identifier,
+      choice(
+        $.identifier,
+        $.dot
+      ),
       "=",
       $._expression
     )),
@@ -207,6 +238,13 @@ module.exports = grammar({
       ),
       ")"
     )),
+
+    dot: $ => prec.left(9, seq(
+      $._expression,
+      ".",
+      $.identifier
+    )),
+
 
     _primary: $ => choice(
       "true",

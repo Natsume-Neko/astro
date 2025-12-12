@@ -42,6 +42,14 @@ struct node_while_struct {
     NODE * body;
 };
 
+struct node_for_struct {
+    NODE * init;
+    NODE * cond;
+    NODE * inc;
+    NODE * body;
+    NODE * capture;
+};
+
 struct node_print_struct {
     NODE * arg;
 };
@@ -56,6 +64,17 @@ struct node_break_struct {
 
 struct node_expr_stmt_struct {
     NODE * expr;
+};
+
+struct node_get_property_struct {
+    NODE * obj;
+    char * name;
+};
+
+struct node_set_property_struct {
+    NODE * obj;
+    char * name;
+    NODE * value;
 };
 
 struct node_ident_global_struct {
@@ -85,6 +104,10 @@ struct node_bool_struct {
 };
 
 struct node_obj_string_struct {
+    char * str;
+};
+
+struct node_obj_class_struct {
     char * str;
 };
 
@@ -212,10 +235,13 @@ struct Node {
         struct node_args_struct node_args;
         struct node_if_struct node_if;
         struct node_while_struct node_while;
+        struct node_for_struct node_for;
         struct node_print_struct node_print;
         struct node_return_struct node_return;
         struct node_break_struct node_break;
         struct node_expr_stmt_struct node_expr_stmt;
+        struct node_get_property_struct node_get_property;
+        struct node_set_property_struct node_set_property;
         struct node_ident_global_struct node_ident_global;
         struct node_ident_local_struct node_ident_local;
         struct node_ident_upvalue_struct node_ident_upvalue;
@@ -223,6 +249,7 @@ struct Node {
         struct node_num_struct node_num;
         struct node_bool_struct node_bool;
         struct node_obj_string_struct node_obj_string;
+        struct node_obj_class_struct node_obj_class;
         struct node_obj_function_struct node_obj_function;
         struct node_obj_closure_struct node_obj_closure;
         struct node_upvalue_struct node_upvalue;
@@ -258,10 +285,13 @@ NODE *ALLOC_node_var_declaration_local(uint32_t index, NODE * init);;
 NODE *ALLOC_node_args(uint32_t index, NODE * val);;
 NODE *ALLOC_node_if(NODE * cond, NODE * then_node, NODE * else_node);;
 NODE *ALLOC_node_while(NODE * cond, NODE * body);;
+NODE *ALLOC_node_for(NODE * init, NODE * cond, NODE * inc, NODE * body, NODE * capture);;
 NODE *ALLOC_node_print(NODE * arg);;
 NODE *ALLOC_node_return(NODE * arg);;
 NODE *ALLOC_node_break(int32_t _);;
 NODE *ALLOC_node_expr_stmt(NODE * expr);;
+NODE *ALLOC_node_get_property(NODE * obj, char * name);;
+NODE *ALLOC_node_set_property(NODE * obj, char * name, NODE * value);;
 NODE *ALLOC_node_ident_global(char * ident);;
 NODE *ALLOC_node_ident_local(uint32_t index);;
 NODE *ALLOC_node_ident_upvalue(uint32_t index);;
@@ -269,6 +299,7 @@ NODE *ALLOC_node_call(NODE * callee, uint32_t arg_count, NODE * args);;
 NODE *ALLOC_node_num(int32_t num);;
 NODE *ALLOC_node_bool(bool b);;
 NODE *ALLOC_node_obj_string(char * str);;
+NODE *ALLOC_node_obj_class(char * str);;
 NODE *ALLOC_node_obj_function(uint32_t arity, NODE * body, uint32_t upvalue_count);;
 NODE *ALLOC_node_obj_closure(NODE * function, NODE * upvalues);;
 NODE *ALLOC_node_upvalue(uint32_t index, bool is_local);;

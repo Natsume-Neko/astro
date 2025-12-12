@@ -126,6 +126,27 @@ DUMP_node_while(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_for(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_for ");
+          DUMP(fp, n->u.node_for.init, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_for.cond, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_for.inc, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_for.body, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_for.capture, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_print(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -170,6 +191,38 @@ DUMP_node_expr_stmt(FILE *fp, NODE *n, bool oneline)
     if (oneline) {
         fprintf(fp, "(node_expr_stmt ");
           DUMP(fp, n->u.node_expr_stmt.expr, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_get_property(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_get_property ");
+          DUMP(fp, n->u.node_get_property.obj, oneline);;
+        fprintf(fp, " ");
+        fprintf(fp, "\"%s\"", n->u.node_get_property.name);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_set_property(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_set_property ");
+          DUMP(fp, n->u.node_set_property.obj, oneline);;
+        fprintf(fp, " ");
+        fprintf(fp, "\"%s\"", n->u.node_set_property.name);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_set_property.value, oneline);
         fprintf(fp, ")");
   }
   else {
@@ -265,6 +318,19 @@ DUMP_node_obj_string(FILE *fp, NODE *n, bool oneline)
     if (oneline) {
         fprintf(fp, "(node_obj_string ");
           fprintf(fp, "\"%s\"", n->u.node_obj_string.str);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_obj_class(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_obj_class ");
+          fprintf(fp, "\"%s\"", n->u.node_obj_class.str);
         fprintf(fp, ")");
   }
   else {

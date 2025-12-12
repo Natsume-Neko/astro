@@ -82,6 +82,16 @@ DISPATCH_node_while(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_for(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_for(c, n, n->u.node_for.init, n->u.node_for.init->head.dispatcher, n->u.node_for.cond, n->u.node_for.cond->head.dispatcher, n->u.node_for.inc, n->u.node_for.inc->head.dispatcher, n->u.node_for.body, n->u.node_for.body->head.dispatcher, n->u.node_for.capture, n->u.node_for.capture->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_print(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
@@ -116,6 +126,26 @@ DISPATCH_node_expr_stmt(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
     VALUE v = EVAL_node_expr_stmt(c, n, n->u.node_expr_stmt.expr, n->u.node_expr_stmt.expr->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_get_property(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_get_property(c, n, n->u.node_get_property.obj, n->u.node_get_property.obj->head.dispatcher, n->u.node_get_property.name);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_set_property(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_set_property(c, n, n->u.node_set_property.obj, n->u.node_set_property.obj->head.dispatcher, n->u.node_set_property.name, n->u.node_set_property.value, n->u.node_set_property.value->head.dispatcher);
     dispatch_info(c, n, 1);
 
     return v;
@@ -186,6 +216,16 @@ DISPATCH_node_obj_string(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
     VALUE v = EVAL_node_obj_string(c, n, n->u.node_obj_string.str);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
+DISPATCH_node_obj_class(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_obj_class(c, n, n->u.node_obj_class.str);
     dispatch_info(c, n, 1);
 
     return v;

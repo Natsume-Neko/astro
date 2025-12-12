@@ -317,7 +317,7 @@ static int add_upvalue(uint8_t index, bool is_local) {
 }
 
 static int resolve_upvalue(char* name) {
-    if (compile_state_depth <= 1) {
+    if (compile_state_depth <= 0) {
         return -1;
     }
     compile_state_depth--;
@@ -363,6 +363,19 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             nodes[i] = parse(source_code, c, child);
         }
         return generate_seq(nodes, child_count);
+    } else if (strcmp(ts_node_type(cur_node), "class_declaration") == 0) {
+        int child_count = ts_node_child_count(cur_node);
+        TSNode ident_child = ts_node_child(cur_node, 1);
+        char* ident_name = get_text(source_code, ident_child);
+        if (get_local_depth() != 0) {
+            add_local(ident_name);
+        }
+        NODE * klass = ALLOC_node_obj_class(ident_name);
+        if (get_local_depth() == 0) {
+            return ALLOC_node_var_declaration_global(ident_name, klass);
+        } else {
+            return ALLOC_node_var_declaration_local(get_local_count() - 1, klass);
+        }
     } else if (strcmp(ts_node_type(cur_node), "function_declaration") == 0) {
         TSNode ident_child = ts_node_child(cur_node, 1);
         char* ident_name = get_text(source_code, ident_child);
@@ -456,10 +469,12 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         TSNode parent = ts_node_parent(cur_node);
         while (strcmp(ts_node_type(parent), "source_file") != 0 &&
                strcmp(ts_node_type(parent), "function_declaration") != 0 &&
-               strcmp(ts_node_type(parent), "while_statement") != 0) {
+               strcmp(ts_node_type(parent), "while_statement") != 0 &&
+               strcmp(ts_node_type(parent), "for_statement") != 0) {
             parent = ts_node_parent(parent);
         }
-        if (strcmp(ts_node_type(parent), "while_statement") == 0) {
+        if (strcmp(ts_node_type(parent), "while_statement") == 0 || 
+            strcmp(ts_node_type(parent), "for_statement") == 0) {
             return ALLOC_node_break(0);
         }
         printf("Break must stay in a loop\n");
@@ -484,20 +499,60 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         TSNode body_child = ts_node_child(cur_node, 4);
         NODE * body = parse(source_code, c, body_child);
         return ALLOC_node_while(cond, body);
+    } else if (strcmp(ts_node_type(cur_node), "for_statement") == 0) {
+        int child_count = ts_node_child_count(cur_node);
+        NODE * init = ALLOC_node_nil(0);
+        NODE * cond = ALLOC_node_bool(true);
+        NODE * inc = ALLOC_node_nil(0);
+        set_local_depth(get_local_depth() + 1);
+        int is_init = 0;
+        if (strcmp(ts_node_type(ts_node_child(cur_node, 2)), ";") != 0) {
+            init = parse(source_code, c, ts_node_child(cur_node, 2));
+            is_init = 1;
+        }
+        bool is_cond = false;
+        if (strcmp(ts_node_type(ts_node_child(cur_node, 3)), ";") != 0) {
+            cond = parse(source_code, c, ts_node_child(cur_node, 3));
+            is_cond = true;
+        }
+        if (child_count == 8) {
+            inc = parse(source_code, c, ts_node_child(cur_node, 5));
+        } else if (child_count == 7 && !is_cond) {
+            inc = parse(source_code, c, ts_node_child(cur_node, 4));
+        }
+        TSNode body_child = ts_node_child(cur_node, child_count - 1);
+        NODE * body = parse(source_code, c, body_child);
+        NODE * capture = ALLOC_node_nil(0);
+        if (is_init == 1) {
+            capture = ALLOC_node_set_capture(0, locals[get_base_pointer() + get_local_count() - 1].is_captured);
+        }
+        set_local_depth(get_local_depth() - 1);
+        set_local_count(get_local_count() - is_init);
+        return ALLOC_node_for(init, cond, inc, body, capture);
     } else if (strcmp(ts_node_type(cur_node), "assignment") == 0) {
-        TSNode ident_child = ts_node_child(cur_node, 0);
-        char* ident_name = get_text(source_code, ident_child);
-        TSNode value_child = ts_node_child(cur_node, 2);
-        NODE * value = parse(source_code, c, value_child);
-        int local_index = find_local(ident_name);
-        if (local_index >= 0) {
-            return ALLOC_node_assignment_local(local_index, value);
+        TSNode child = ts_node_child(cur_node, 0);
+        if (strcmp(ts_node_type(child), "identifier") == 0) {
+            char* ident_name = get_text(source_code, child);
+            TSNode value_child = ts_node_child(cur_node, 2);
+            NODE * value = parse(source_code, c, value_child);
+            int local_index = find_local(ident_name);
+            if (local_index >= 0) {
+                return ALLOC_node_assignment_local(local_index, value);
+            }
+            int upvalue = resolve_upvalue(ident_name);
+            if (upvalue != -1) {
+                return ALLOC_node_assignment_upvalue(upvalue, value);
+            }
+            return ALLOC_node_assignment_global(ident_name, value);
+        } else if (strcmp(ts_node_type(child), "dot") == 0) {
+            TSNode expr_child = ts_node_child(child, 0);
+            NODE * expr = parse(source_code, c, expr_child);
+            TSNode ident_child = ts_node_child(child, 2);
+            char* ident_name = get_text(source_code, ident_child);
+            TSNode value_child = ts_node_child(cur_node, 2);
+            NODE * value = parse(source_code, c, value_child);
+            return ALLOC_node_set_property(expr, ident_name, value);
         }
-        int upvalue = resolve_upvalue(ident_name);
-        if (upvalue != -1) {
-            return ALLOC_node_assignment_upvalue(upvalue, value);
-        }
-        return ALLOC_node_assignment_global(ident_name, value);
     } else if (strcmp(ts_node_type(cur_node), "logical_or") == 0) {
         NODE * lhs = parse(source_code, c, ts_node_child(cur_node, 0));
         NODE * rhs = parse(source_code, c, ts_node_child(cur_node, 2));
@@ -584,6 +639,12 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         }
         NODE * seq = generate_seq(params, params_count);
         return ALLOC_node_call(func, params_count, seq);
+    } else if (strcmp(ts_node_type(cur_node), "dot") == 0) {
+        TSNode expr_child = ts_node_child(cur_node, 0);
+        NODE * expr = parse(source_code, c, expr_child);
+        TSNode ident_child = ts_node_child(cur_node, 2);
+        char* ident_name = get_text(source_code, ident_child);
+        return ALLOC_node_get_property(expr, ident_name);
     } else if (strcmp(ts_node_type(cur_node), "identifier") == 0) {
         char * ident_name = get_text(source_code, cur_node);
         int local_index = find_local(ident_name);

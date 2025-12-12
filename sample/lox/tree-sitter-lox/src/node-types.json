@@ -20,6 +20,10 @@
           "named": true
         },
         {
+          "type": "dot",
+          "named": true
+        },
+        {
           "type": "equality",
           "named": true
         },
@@ -79,7 +83,15 @@
           "named": true
         },
         {
+          "type": "class_declaration",
+          "named": true
+        },
+        {
           "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "for_statement",
           "named": true
         },
         {
@@ -135,6 +147,10 @@
           "named": true
         },
         {
+          "type": "dot",
+          "named": true
+        },
+        {
           "type": "equality",
           "named": true
         },
@@ -178,6 +194,25 @@
     }
   },
   {
+    "type": "class_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "function_declaration",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "comparison",
     "named": true,
     "fields": {},
@@ -195,6 +230,77 @@
         },
         {
           "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "dot",
+          "named": true
+        },
+        {
+          "type": "equality",
+          "named": true
+        },
+        {
+          "type": "factor",
+          "named": true
+        },
+        {
+          "type": "group",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "logical_and",
+          "named": true
+        },
+        {
+          "type": "logical_or",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "string_holder",
+          "named": true
+        },
+        {
+          "type": "term",
+          "named": true
+        },
+        {
+          "type": "unary",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dot",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "dot",
           "named": true
         },
         {
@@ -261,6 +367,10 @@
           "named": true
         },
         {
+          "type": "dot",
+          "named": true
+        },
+        {
           "type": "equality",
           "named": true
         },
@@ -321,6 +431,10 @@
         },
         {
           "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "dot",
           "named": true
         },
         {
@@ -387,6 +501,10 @@
           "named": true
         },
         {
+          "type": "dot",
+          "named": true
+        },
+        {
           "type": "equality",
           "named": true
         },
@@ -430,6 +548,109 @@
     }
   },
   {
+    "type": "for_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "break_statement",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "dot",
+          "named": true
+        },
+        {
+          "type": "equality",
+          "named": true
+        },
+        {
+          "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "factor",
+          "named": true
+        },
+        {
+          "type": "for_statement",
+          "named": true
+        },
+        {
+          "type": "group",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "logical_and",
+          "named": true
+        },
+        {
+          "type": "logical_or",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "print_statement",
+          "named": true
+        },
+        {
+          "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "string_holder",
+          "named": true
+        },
+        {
+          "type": "term",
+          "named": true
+        },
+        {
+          "type": "unary",
+          "named": true
+        },
+        {
+          "type": "var_declaration",
+          "named": true
+        },
+        {
+          "type": "while_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "function_declaration",
     "named": true,
     "fields": {},
@@ -466,6 +687,10 @@
         },
         {
           "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "dot",
           "named": true
         },
         {
@@ -540,6 +765,10 @@
           "named": true
         },
         {
+          "type": "dot",
+          "named": true
+        },
+        {
           "type": "equality",
           "named": true
         },
@@ -549,6 +778,10 @@
         },
         {
           "type": "factor",
+          "named": true
+        },
+        {
+          "type": "for_statement",
           "named": true
         },
         {
@@ -623,6 +856,10 @@
           "named": true
         },
         {
+          "type": "dot",
+          "named": true
+        },
+        {
           "type": "equality",
           "named": true
         },
@@ -683,6 +920,10 @@
         },
         {
           "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "dot",
           "named": true
         },
         {
@@ -749,6 +990,10 @@
           "named": true
         },
         {
+          "type": "dot",
+          "named": true
+        },
+        {
           "type": "equality",
           "named": true
         },
@@ -812,6 +1057,10 @@
           "named": true
         },
         {
+          "type": "dot",
+          "named": true
+        },
+        {
           "type": "equality",
           "named": true
         },
@@ -872,7 +1121,15 @@
           "named": true
         },
         {
+          "type": "class_declaration",
+          "named": true
+        },
+        {
           "type": "expression_statement",
+          "named": true
+        },
+        {
+          "type": "for_statement",
           "named": true
         },
         {
@@ -935,6 +1192,10 @@
         },
         {
           "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "dot",
           "named": true
         },
         {
@@ -1001,6 +1262,10 @@
           "named": true
         },
         {
+          "type": "dot",
+          "named": true
+        },
+        {
           "type": "equality",
           "named": true
         },
@@ -1061,6 +1326,10 @@
         },
         {
           "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "dot",
           "named": true
         },
         {
@@ -1135,6 +1404,10 @@
           "named": true
         },
         {
+          "type": "dot",
+          "named": true
+        },
+        {
           "type": "equality",
           "named": true
         },
@@ -1144,6 +1417,10 @@
         },
         {
           "type": "factor",
+          "named": true
+        },
+        {
+          "type": "for_statement",
           "named": true
         },
         {
@@ -1238,6 +1515,10 @@
     "named": false
   },
   {
+    "type": ".",
+    "named": false
+  },
+  {
     "type": "/",
     "named": false
   },
@@ -1274,11 +1555,19 @@
     "named": false
   },
   {
+    "type": "class",
+    "named": false
+  },
+  {
     "type": "else",
     "named": false
   },
   {
     "type": "false",
+    "named": false
+  },
+  {
+    "type": "for",
     "named": false
   },
   {

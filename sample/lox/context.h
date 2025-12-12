@@ -13,6 +13,8 @@ typedef enum ObjType {
     OBJ_FUNCTION,
     OBJ_CLOSURE,
     OBJ_UPVALUE,
+    OBJ_CLASS,
+    OBJ_INSTANCE,
 } ObjType;
 
 typedef struct Obj {
@@ -61,8 +63,8 @@ typedef struct ObjUpvalue {
 } ObjUpvalue;
 
 typedef struct Upvalue {
-  uint8_t index;
-  bool is_local;
+    uint8_t index;
+    bool is_local;
 } Upvalue;
 
 typedef struct ObjClosure {
@@ -89,6 +91,18 @@ typedef struct Table {
     int capacity;
     Entry* entries;
 } Table;
+
+typedef struct ObjClass {
+    Obj obj;
+    ObjString *name;
+    Table methods;
+} ObjClass;
+
+typedef struct ObjInstance {
+    Obj obj;
+    ObjClass *klass;
+    Table fields;
+} ObjInstance;
 
 typedef struct CallFrame {
     ObjClosure *closure;
@@ -143,3 +157,5 @@ ObjString* take_string(CTX * c, char* chars, int length);
 ObjFunction* create_function(CTX * c, uint32_t arity, struct Node *body, uint32_t upvalue_count);
 ObjClosure* create_closure(CTX * c, ObjFunction* function);
 ObjUpvalue* create_upvalue(CTX * c, VALUE *slot);
+ObjClass* create_class(CTX * c, ObjString *name);
+ObjInstance* create_instance(CTX * c, ObjClass *klass);

@@ -76,6 +76,18 @@ HASH_node_while(NODE *n)
 }
 
 static node_hash_t
+HASH_node_for(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_for");
+    h = hash_merge(h, hash_node(n->u.node_for.init));
+    h = hash_merge(h, hash_node(n->u.node_for.cond));
+    h = hash_merge(h, hash_node(n->u.node_for.inc));
+    h = hash_merge(h, hash_node(n->u.node_for.body));
+    h = hash_merge(h, hash_node(n->u.node_for.capture));
+    return h;
+}
+
+static node_hash_t
 HASH_node_print(NODE *n)
 {
     node_hash_t h = hash_cstr("node_print");
@@ -104,6 +116,25 @@ HASH_node_expr_stmt(NODE *n)
 {
     node_hash_t h = hash_cstr("node_expr_stmt");
     h = hash_merge(h, hash_node(n->u.node_expr_stmt.expr));
+    return h;
+}
+
+static node_hash_t
+HASH_node_get_property(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_get_property");
+    h = hash_merge(h, hash_node(n->u.node_get_property.obj));
+    h = hash_merge(h, hash_cstr(n->u.node_get_property.name));
+    return h;
+}
+
+static node_hash_t
+HASH_node_set_property(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_set_property");
+    h = hash_merge(h, hash_node(n->u.node_set_property.obj));
+    h = hash_merge(h, hash_cstr(n->u.node_set_property.name));
+    h = hash_merge(h, hash_node(n->u.node_set_property.value));
     return h;
 }
 
@@ -162,6 +193,14 @@ HASH_node_obj_string(NODE *n)
 {
     node_hash_t h = hash_cstr("node_obj_string");
     h = hash_merge(h, hash_cstr(n->u.node_obj_string.str));
+    return h;
+}
+
+static node_hash_t
+HASH_node_obj_class(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_obj_class");
+    h = hash_merge(h, hash_cstr(n->u.node_obj_class.str));
     return h;
 }
 

@@ -38,6 +38,20 @@ static bool check_closure(VALUE val) {
     return false;
 }
 
+static bool check_class(VALUE val) {
+    if (val.type == OBJ && val.value.obj->type == OBJ_CLASS) {
+        return true;
+    }
+    return false;
+}
+
+static bool check_instance(VALUE val) {
+    if (val.type == OBJ && val.value.obj->type == OBJ_INSTANCE) {
+        return true;
+    }
+    return false;
+}
+
 static ObjUpvalue* capture_upvalue(CTX * restrict c, VALUE* val) {
     ObjUpvalue* prev_upvalue = NULL;
     ObjUpvalue* upvalue = c->open_upvalues;
@@ -203,6 +217,41 @@ EVAL_node_while(CTX * restrict c,  NODE * restrict n, NODE * cond, node_dispatch
 }
 
 static VALUE
+EVAL_node_for(CTX * restrict c,  NODE * restrict n, NODE * init, node_dispatcher_func_t init_dispatcher, NODE * cond, node_dispatcher_func_t cond_dispatcher, NODE * inc, node_dispatcher_func_t inc_dispatcher, NODE * body, node_dispatcher_func_t body_dispatcher, NODE * capture, node_dispatcher_func_t capture_dispatcher)
+{
+    EVAL_ARG(c, init);
+    c->sp += 1;
+    VALUE cond_val = EVAL_ARG(c, cond);
+    if (cond_val.type == BOOLEAN) {
+        while (cond_val.value.boolean) {
+            VALUE val = EVAL_ARG(c, body);
+            if (check_ret(val)) {
+                EVAL_ARG(c, capture);
+                return val;
+            }
+            if (check_break(val)) {
+                break;
+            }
+            EVAL_ARG(c, inc);
+            cond_val = EVAL_ARG(c, cond);
+            if (cond_val.type != BOOLEAN) {
+                printf("The condition must be a boolean\n");
+                exit(1); // TODO: Error handling
+            }
+        }
+    } else {
+        printf("The condition must be a boolean\n");
+        exit(1); // TODO: Error handling
+    }
+    EVAL_ARG(c, capture);
+    c->sp -= 1;
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
+}
+
+static VALUE
 EVAL_node_print(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatcher_func_t arg_dispatcher)
 {
     VALUE arg_val = EVAL_ARG(c, arg);
@@ -214,6 +263,12 @@ EVAL_node_print(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatche
             printf("%s\n", str->chars);
         } else if (arg_val.value.obj->type == OBJ_FUNCTION) {
             printf("<function>\n");
+        } else if (arg_val.value.obj->type == OBJ_CLOSURE) {
+            printf("<closure>\n");
+        } else if (arg_val.value.obj->type == OBJ_CLASS) {
+            printf("<class>: %s\n", ((ObjClass*)arg_val.value.obj)->name->chars);
+        } else if (arg_val.value.obj->type == OBJ_INSTANCE) {
+            printf("<instance>: %s\n", ((ObjInstance*)arg_val.value.obj)->klass->name->chars);
         } else {
             printf("No such object print logic!\n");
             exit(1); // TODO: Other Obj printing
@@ -266,6 +321,42 @@ EVAL_node_expr_stmt(CTX * restrict c,  NODE * restrict n, NODE * expr, node_disp
 }
 
 static VALUE
+EVAL_node_get_property(CTX * restrict c,  NODE * restrict n, NODE * obj, node_dispatcher_func_t obj_dispatcher, char * name)
+{
+    VALUE obj_val = EVAL_ARG(c, obj);
+    if (check_instance(obj_val)) {
+        ObjInstance *instance = (ObjInstance*)obj_val.value.obj;
+        ObjString *str = take_string(c, name, strlen(name));
+        VALUE val;
+        if (table_get(&instance->fields, str, &val)) {
+            return val;
+        } else {
+            printf("Cannot find the property: %s, in instance: %s\n", name, instance->klass->name->chars);
+            exit(1); // TODO: Error handling
+        }
+    } else {
+        printf("Must get from an instance!\n");
+        exit(1); // TODO: Error handling
+    }
+}
+
+static VALUE
+EVAL_node_set_property(CTX * restrict c,  NODE * restrict n, NODE * obj, node_dispatcher_func_t obj_dispatcher, char * name, NODE * value, node_dispatcher_func_t value_dispatcher)
+{
+    VALUE obj_val = EVAL_ARG(c, obj);
+    if (check_instance(obj_val)) {
+        ObjInstance *instance = (ObjInstance*)obj_val.value.obj;
+        ObjString *str = take_string(c, name, strlen(name));
+        VALUE value_val = EVAL_ARG(c, value);
+        table_set(&instance->fields, str, value_val);
+        return value_val;
+    } else {
+        printf("Must set to an instance!\n");
+        exit(1); // TODO: Error handling
+    }
+}
+
+static VALUE
 EVAL_node_ident_global(CTX * restrict c,  NODE * restrict n, char * ident)
 {
     ObjString* str = take_string(c, ident, strlen(ident));
@@ -273,7 +364,7 @@ EVAL_node_ident_global(CTX * restrict c,  NODE * restrict n, char * ident)
     if (table_get(c->globals, str, &val)) {
         return val;
     } else {
-        printf("Cannot find the variable: %s, in NODE_IDENT_GLOBAL\n", ident);
+        printf("Cannot find the variable: %s, in GLOBAL\n", ident);
         exit(1); // TODO: Error handling
     }
 }
@@ -322,6 +413,13 @@ EVAL_node_call(CTX * restrict c,  NODE * restrict n, NODE * callee, node_dispatc
         VALUE ret_val = EVAL(c, function->body);
         c->frame_count--;
         return ret_val;
+    } else if (check_class(callee_val)) {
+        ObjClass *klass = (ObjClass*)callee_val.value.obj;
+        Obj* instance = (Obj*)create_instance(c, klass);
+        return (VALUE) {
+            .type = OBJ,
+            .value.obj = instance
+        };
     } else {
         // printf("DEBUG: callee_val type: %d\n", callee_val.type);
         printf("Callee must be a function/closure!\n");
@@ -354,6 +452,17 @@ EVAL_node_obj_string(CTX * restrict c,  NODE * restrict n, char * str)
     return (VALUE) {
         .type = OBJ,
         .value.obj = string
+    };
+}
+
+static VALUE
+EVAL_node_obj_class(CTX * restrict c,  NODE * restrict n, char * str)
+{
+    ObjString *class_name = take_string(c, str, strlen(str));
+    Obj *class = (Obj*)create_class(c, class_name);
+    return (VALUE) {
+        .type = OBJ,
+        .value.obj = class
     };
 }
 
