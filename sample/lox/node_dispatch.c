@@ -152,6 +152,16 @@ DISPATCH_node_set_property(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_method_declaration(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_method_declaration(c, n, n->u.node_method_declaration.name, n->u.node_method_declaration.body, n->u.node_method_declaration.body->head.dispatcher, n->u.node_method_declaration.klass, n->u.node_method_declaration.klass->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_ident_global(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);

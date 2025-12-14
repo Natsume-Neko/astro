@@ -202,7 +202,7 @@
       "required": true,
       "types": [
         {
-          "type": "function_declaration",
+          "type": "function",
           "named": true
         },
         {
@@ -645,6 +645,25 @@
         },
         {
           "type": "while_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "identifier",
           "named": true
         }
       ]

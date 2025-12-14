@@ -52,6 +52,13 @@ static bool check_instance(VALUE val) {
     return false;
 }
 
+static bool check_bound_method(VALUE val) {
+    if (val.type == OBJ && val.value.obj->type == OBJ_BOUND_METHOD) {
+        return true;
+    }
+    return false;
+}
+
 static ObjUpvalue* capture_upvalue(CTX * restrict c, VALUE* val) {
     ObjUpvalue* prev_upvalue = NULL;
     ObjUpvalue* upvalue = c->open_upvalues;
@@ -331,7 +338,11 @@ EVAL_node_get_property(CTX * restrict c,  NODE * restrict n, NODE * obj, node_di
         if (table_get(&instance->fields, str, &val)) {
             return val;
         } else {
-            printf("Cannot find the property: %s, in instance: %s\n", name, instance->klass->name->chars);
+            ObjClass *klass = instance->klass;
+            if (table_get(&klass->methods, str, &val)) {
+                return val;
+            }
+            printf("Cannot find the property: %s, in instance: %s\n", name, klass->name->chars);
             exit(1); // TODO: Error handling
         }
     } else {
@@ -354,6 +365,20 @@ EVAL_node_set_property(CTX * restrict c,  NODE * restrict n, NODE * obj, node_di
         printf("Must set to an instance!\n");
         exit(1); // TODO: Error handling
     }
+}
+
+static VALUE
+EVAL_node_method_declaration(CTX * restrict c,  NODE * restrict n, char * name, NODE * body, node_dispatcher_func_t body_dispatcher, NODE * klass, node_dispatcher_func_t klass_dispatcher)
+{
+    VALUE klass_val = EVAL_ARG(c, klass);
+    ObjClass *klass_obj = (ObjClass*)klass_val.value.obj;
+    VALUE body_val = EVAL_ARG(c, body);
+    ObjString *str = take_string(c, name, strlen(name));
+    table_set(&(klass_obj->methods), str, body_val);
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
 }
 
 static VALUE
@@ -765,7 +790,7 @@ EVAL_node_eq(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_f
     } else if (l_val.type == NIL && r_val.type == NIL) {
         return (VALUE) {
             .type = BOOLEAN,
-            .value.boolean = false,
+            .value.boolean = true,
         };
     } else {
         return (VALUE) {
@@ -798,7 +823,7 @@ EVAL_node_neq(CTX * restrict c,  NODE * restrict n, NODE * lhs, node_dispatcher_
     } else if (l_val.type == NIL && r_val.type == NIL) {
         return (VALUE) {
             .type = BOOLEAN,
-            .value.boolean = true,
+            .value.boolean = false,
         };
     } else {
         return (VALUE) {

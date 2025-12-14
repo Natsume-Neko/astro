@@ -15,6 +15,7 @@ typedef enum ObjType {
     OBJ_UPVALUE,
     OBJ_CLASS,
     OBJ_INSTANCE,
+    OBJ_BOUND_METHOD,
 } ObjType;
 
 typedef struct Obj {
@@ -104,6 +105,12 @@ typedef struct ObjInstance {
     Table fields;
 } ObjInstance;
 
+typedef struct ObjBoundMethod {
+    Obj obj;
+    VALUE receiver;
+    ObjClosure *method;
+} ObjBoundMethod;
+
 typedef struct CallFrame {
     ObjClosure *closure;
     VALUE *slots;
@@ -159,3 +166,4 @@ ObjClosure* create_closure(CTX * c, ObjFunction* function);
 ObjUpvalue* create_upvalue(CTX * c, VALUE *slot);
 ObjClass* create_class(CTX * c, ObjString *name);
 ObjInstance* create_instance(CTX * c, ObjClass *klass);
+ObjBoundMethod* create_bound_method(CTX * c, VALUE receiver, ObjClosure *method);

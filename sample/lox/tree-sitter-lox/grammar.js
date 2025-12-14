@@ -31,8 +31,24 @@ module.exports = grammar({
         $.identifier
       )),
       "{",
-      repeat($.function_declaration),
+      repeat($.function),
       "}"
+    ),
+
+    function: $ => seq(
+      $.identifier,
+      "(",
+      optional(
+        seq(
+          $.identifier,
+          repeat(seq(
+            ",",
+            $.identifier
+          ))
+        )
+      ),
+      ")",
+      $.block
     ),
 
     function_declaration: $ => seq(

@@ -49,6 +49,13 @@ static bool check_instance(VALUE val) {
     return false;
 }
 
+static bool check_bound_method(VALUE val) {
+    if (val.type == OBJ && val.value.obj->type == OBJ_BOUND_METHOD) {
+        return true;
+    }
+    return false;
+}
+
 static ObjUpvalue* capture_upvalue(CTX * restrict c, VALUE* val) {
     ObjUpvalue* prev_upvalue = NULL;
     ObjUpvalue* upvalue = c->open_upvalues;
@@ -328,7 +335,11 @@ node_get_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char
         if (table_get(&instance->fields, str, &val)) {
             return val;
         } else {
-            printf("Cannot find the property: %s, in instance: %s\n", name, instance->klass->name->chars);
+            ObjClass *klass = instance->klass;
+            if (table_get(&klass->methods, str, &val)) {
+                return val;
+            }
+            printf("Cannot find the property: %s, in instance: %s\n", name, klass->name->chars);
             exit(1); // TODO: Error handling
         }
     } else {
@@ -351,6 +362,20 @@ node_set_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char
         printf("Must set to an instance!\n");
         exit(1); // TODO: Error handling
     }
+}
+
+NODE_DEF
+node_method_declaration(CTX * restrict c, NODE * restrict n, char * restrict name, NODE * restrict body, NODE * restrict klass)
+{
+    VALUE klass_val = EVAL_ARG(c, klass);
+    ObjClass *klass_obj = (ObjClass*)klass_val.value.obj;
+    VALUE body_val = EVAL_ARG(c, body);
+    ObjString *str = take_string(c, name, strlen(name));
+    table_set(&(klass_obj->methods), str, body_val);
+    return (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    };
 }
 
 NODE_DEF
@@ -762,7 +787,7 @@ node_eq(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restric
     } else if (l_val.type == NIL && r_val.type == NIL) {
         return (VALUE) {
             .type = BOOLEAN,
-            .value.boolean = false,
+            .value.boolean = true,
         };
     } else {
         return (VALUE) {
@@ -795,7 +820,7 @@ node_neq(CTX * restrict c, NODE * restrict n, NODE * restrict lhs, NODE * restri
     } else if (l_val.type == NIL && r_val.type == NIL) {
         return (VALUE) {
             .type = BOOLEAN,
-            .value.boolean = true,
+            .value.boolean = false,
         };
     } else {
         return (VALUE) {

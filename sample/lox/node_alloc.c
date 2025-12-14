@@ -120,6 +120,14 @@ static const struct NodeKind kind_node_set_property = {
     .dumper = DUMP_node_set_property,
 };
 
+static const struct NodeKind kind_node_method_declaration = {
+    .default_dispatcher_name = "DISPATCH_node_method_declaration",
+    .default_dispatcher = DISPATCH_node_method_declaration,
+    .hash_func = HASH_node_method_declaration,
+    .specializer = SPECIALIZE_node_method_declaration,
+    .dumper = DUMP_node_method_declaration,
+};
+
 static const struct NodeKind kind_node_ident_global = {
     .default_dispatcher_name = "DISPATCH_node_ident_global",
     .default_dispatcher = DISPATCH_node_ident_global,
@@ -685,6 +693,29 @@ ALLOC_node_set_property(NODE * obj, char * name, NODE * value) {
     if (_n->u.node_set_property.obj) {_n->u.node_set_property.obj->head.parent = _n;}
 
     if (_n->u.node_set_property.value) {_n->u.node_set_property.value->head.parent = _n;}
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
+ALLOC_node_method_declaration(char * name, NODE * body, NODE * klass) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_method_declaration_struct));
+    _n->head.dispatcher = DISPATCH_node_method_declaration;
+    _n->head.dispatcher_name = "DISPATCH_node_method_declaration";
+    _n->head.kind = &kind_node_method_declaration;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_method_declaration.name = name;
+    _n->u.node_method_declaration.body = body;
+    _n->u.node_method_declaration.klass = klass;
+
+    if (_n->u.node_method_declaration.body) {_n->u.node_method_declaration.body->head.parent = _n;}
+    if (_n->u.node_method_declaration.klass) {_n->u.node_method_declaration.klass->head.parent = _n;}
     OPTIMIZE(_n);
     if (OPTION.record_all) code_repo_add(NULL, _n, false);
     return _n;

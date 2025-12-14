@@ -18,7 +18,6 @@ fun prime() {
             }
             n = n + 1;
         }
-        print count;
         runs = runs + 1;
     }
 }

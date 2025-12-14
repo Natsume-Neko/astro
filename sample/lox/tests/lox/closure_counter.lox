@@ -1,0 +1,20 @@
+fun main() {
+    fun makeCounter() {
+        var i = 0;
+        fun count() {
+            i = i + 1;
+            return i;
+        }
+        return count;
+    }
+
+    var counter = makeCounter();
+    var n = 0;
+    for (var i = 0; i < 100000000; i = i + 1) {
+        n = counter();
+    }
+
+    print n;
+}
+
+main();

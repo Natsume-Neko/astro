@@ -139,6 +139,16 @@ HASH_node_set_property(NODE *n)
 }
 
 static node_hash_t
+HASH_node_method_declaration(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_method_declaration");
+    h = hash_merge(h, hash_cstr(n->u.node_method_declaration.name));
+    h = hash_merge(h, hash_node(n->u.node_method_declaration.body));
+    h = hash_merge(h, hash_node(n->u.node_method_declaration.klass));
+    return h;
+}
+
+static node_hash_t
 HASH_node_ident_global(NODE *n)
 {
     node_hash_t h = hash_cstr("node_ident_global");

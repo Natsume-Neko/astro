@@ -188,6 +188,13 @@ ObjInstance* create_instance(CTX * c, ObjClass *klass) {
     return instance;
 }
 
+ObjBoundMethod* create_bound_method(CTX * c, VALUE receiver, ObjClosure *method) {
+    ObjBoundMethod* bound = (ObjBoundMethod*)allocate_object(c, sizeof(ObjBoundMethod), OBJ_BOUND_METHOD);
+    bound->receiver = receiver;
+    bound->method = method;
+    return bound;
+}
+
 void init_ctx(CTX *c) {
     c->objects = NULL;
     c->globals = malloc(sizeof(Table));

@@ -469,6 +469,40 @@ SPECIALIZE_node_set_property(FILE *fp, NODE *n)
 }
 
 static void
+SPECIALIZE_node_method_declaration(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_method_declaration.body);
+    SPECIALIZE(fp, n->u.node_method_declaration.klass);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_method_declaration.body) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_method_declaration.body->head.dispatcher_name); }
+    if (n->u.node_method_declaration.klass) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_method_declaration.klass->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_method_declaration(c, n, \n");
+    fprintf(fp, "        \"%s\"", n->u.node_method_declaration.name);
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_method_declaration.body,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_method_declaration.body));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_method_declaration.klass,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_method_declaration.klass));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
 SPECIALIZE_node_ident_global(FILE *fp, NODE *n)
 {
 

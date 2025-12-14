@@ -1,0 +1,11 @@
+class Some {
+    hello() {
+        return "hello";
+    }
+}
+print Some;
+var some = Some();
+print some;
+some.world = "world";
+print some.hello() + " " + some.world;
+print nil == nil;

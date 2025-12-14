@@ -231,6 +231,23 @@ DUMP_node_set_property(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_method_declaration(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_method_declaration ");
+          fprintf(fp, "\"%s\"", n->u.node_method_declaration.name);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_method_declaration.body, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_method_declaration.klass, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_ident_global(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {

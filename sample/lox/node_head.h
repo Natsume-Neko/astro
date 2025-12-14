@@ -77,6 +77,12 @@ struct node_set_property_struct {
     NODE * value;
 };
 
+struct node_method_declaration_struct {
+    char * name;
+    NODE * body;
+    NODE * klass;
+};
+
 struct node_ident_global_struct {
     char * ident;
 };
@@ -242,6 +248,7 @@ struct Node {
         struct node_expr_stmt_struct node_expr_stmt;
         struct node_get_property_struct node_get_property;
         struct node_set_property_struct node_set_property;
+        struct node_method_declaration_struct node_method_declaration;
         struct node_ident_global_struct node_ident_global;
         struct node_ident_local_struct node_ident_local;
         struct node_ident_upvalue_struct node_ident_upvalue;
@@ -292,6 +299,7 @@ NODE *ALLOC_node_break(int32_t _);;
 NODE *ALLOC_node_expr_stmt(NODE * expr);;
 NODE *ALLOC_node_get_property(NODE * obj, char * name);;
 NODE *ALLOC_node_set_property(NODE * obj, char * name, NODE * value);;
+NODE *ALLOC_node_method_declaration(char * name, NODE * body, NODE * klass);;
 NODE *ALLOC_node_ident_global(char * ident);;
 NODE *ALLOC_node_ident_local(uint32_t index);;
 NODE *ALLOC_node_ident_upvalue(uint32_t index);;
