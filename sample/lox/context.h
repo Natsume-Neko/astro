@@ -83,6 +83,7 @@ typedef struct LocalState{
 
 typedef struct ClassCompileState {
     struct ClassCompileState* enclosing;
+    bool has_superclass;
 } ClassCompileState;
 
 typedef struct Entry {
@@ -123,6 +124,7 @@ void init_table(Table* table);
 bool table_set(Table* table, ObjString* key, VALUE value);
 bool table_get(Table* table, ObjString* key, VALUE* value);
 bool table_delete(Table* table, ObjString* key);
+void table_add_all(Table* from, Table* to);
 
 
 struct lox_option {

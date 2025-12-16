@@ -553,6 +553,28 @@ EVAL_node_invoke(CTX * restrict c,  NODE * restrict n, NODE * instance, node_dis
 }
 
 static VALUE
+EVAL_node_inherit(CTX * restrict c,  NODE * restrict n, NODE * parent, node_dispatcher_func_t parent_dispatcher, NODE * child, node_dispatcher_func_t child_dispatcher)
+{
+    VALUE parent_val = EVAL_ARG(c, parent);
+    VALUE child_val = EVAL_ARG(c, child);
+    if (check_class(parent_val)) {
+        ObjClass *parent_obj = (ObjClass*)parent_val.value.obj;
+        ObjClass *child_obj = (ObjClass*)child_val.value.obj;
+        // child_obj->parent = parent_obj;
+        table_add_all(&parent_obj->methods, &child_obj->methods);
+        return (VALUE) {
+            .type = NIL,
+            .value.nil = 0,
+        };
+    } else {
+        printf("Must inherit from a class!\n");
+        exit(1); // TODO: Error handling
+    }
+}
+
+
+
+static VALUE
 EVAL_node_num(CTX * restrict c,  NODE * restrict n, int32_t num)
 {
     return (VALUE) {

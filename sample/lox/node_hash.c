@@ -194,6 +194,15 @@ HASH_node_invoke(NODE *n)
 }
 
 static node_hash_t
+HASH_node_inherit(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_inherit");
+    h = hash_merge(h, hash_node(n->u.node_inherit.parent));
+    h = hash_merge(h, hash_node(n->u.node_inherit.child));
+    return h;
+}
+
+static node_hash_t
 HASH_node_num(NODE *n)
 {
     node_hash_t h = hash_cstr("node_num");

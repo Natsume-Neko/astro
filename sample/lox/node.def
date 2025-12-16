@@ -355,6 +355,26 @@ node_get_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char
 }
 
 NODE_DEF
+node_get_super(CTX * restrict c, NODE * restrict n, NODE * restrict obj, NODE * restrict super_class, char * restrict name)
+{
+    VALUE obj_val = EVAL_ARG(c, obj);
+    VALUE super_class_val = EVAL_ARG(c, super_class);
+    ObjClass *super_class_obj = (ObjClass*)super_class_val.value.obj;
+    ObjString *str = take_string(c, name, strlen(name));
+    VALUE val;
+    if (table_get(&super_class_obj->methods, str, &val)) {
+        Obj* bound = (Obj*)create_bound_method(c, obj_val, (ObjClosure*)val.value.obj);
+        return (VALUE) {
+            .type = OBJ,
+            .value.obj = bound
+        };
+    } else {
+        printf("Cannot find the property: %s, in super class: %s\n", name, super_class_obj->name->chars);
+        exit(1); // TODO: Error handling
+    }
+}
+
+NODE_DEF
 node_set_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char * restrict name, NODE * restrict value)
 {
     VALUE obj_val = EVAL_ARG(c, obj);
@@ -548,6 +568,42 @@ node_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance, char 
         exit(1); // TODO: Error handling
     }
 }
+
+NODE_DEF
+node_super_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance, NODE * restrict super_class, char * restrict name, uint32_t arg_count, NODE * args)
+{
+    VALUE instance_val = EVAL_ARG(c, instance);
+    VALUE super_class_val = EVAL_ARG(c, super_class);
+    ObjInstance* instance_obj = (ObjInstance*)instance_val.value.obj;
+    ObjClass* super_class_obj = (ObjClass*)super_class_val.value.obj;
+    ObjString *str = take_string(c, name, strlen(name));
+    VALUE method_val;
+    if (!table_get(&super_class_obj->methods, str, &method_val)) {
+        printf("Cannot find the method: %s, in super class: %s\n", name, super_class_obj->name->chars);
+        exit(1); // TODO: Error handling
+    }
+}
+
+NODE_DEF
+node_inherit(CTX * restrict c, NODE * restrict n, NODE * restrict parent, NODE * restrict child)
+{
+    VALUE parent_val = EVAL_ARG(c, parent);
+    VALUE child_val = EVAL_ARG(c, child);
+    if (check_class(parent_val)) {
+        ObjClass *parent_obj = (ObjClass*)parent_val.value.obj;
+        ObjClass *child_obj = (ObjClass*)child_val.value.obj;
+        table_add_all(&parent_obj->methods, &child_obj->methods);
+        return (VALUE) {
+            .type = NIL,
+            .value.nil = 0,
+        };
+    } else {
+        printf("Must inherit from a class!\n");
+        exit(1); // TODO: Error handling
+    }
+}
+
+
 
 NODE_DEF
 node_num(CTX * restrict c, NODE * restrict n, int32_t num)

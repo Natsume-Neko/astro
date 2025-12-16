@@ -168,6 +168,14 @@ static const struct NodeKind kind_node_invoke = {
     .dumper = DUMP_node_invoke,
 };
 
+static const struct NodeKind kind_node_inherit = {
+    .default_dispatcher_name = "DISPATCH_node_inherit",
+    .default_dispatcher = DISPATCH_node_inherit,
+    .hash_func = HASH_node_inherit,
+    .specializer = SPECIALIZE_node_inherit,
+    .dumper = DUMP_node_inherit,
+};
+
 static const struct NodeKind kind_node_num = {
     .default_dispatcher_name = "DISPATCH_node_num",
     .default_dispatcher = DISPATCH_node_num,
@@ -829,6 +837,27 @@ ALLOC_node_invoke(NODE * instance, char * name, uint32_t arg_count, NODE * args)
 
 
     if (_n->u.node_invoke.args) {_n->u.node_invoke.args->head.parent = _n;}
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
+ALLOC_node_inherit(NODE * parent, NODE * child) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_inherit_struct));
+    _n->head.dispatcher = DISPATCH_node_inherit;
+    _n->head.dispatcher_name = "DISPATCH_node_inherit";
+    _n->head.kind = &kind_node_inherit;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_inherit.parent = parent;
+    _n->u.node_inherit.child = child;
+    if (_n->u.node_inherit.parent) {_n->u.node_inherit.parent->head.parent = _n;}
+    if (_n->u.node_inherit.child) {_n->u.node_inherit.child->head.parent = _n;}
     OPTIMIZE(_n);
     if (OPTION.record_all) code_repo_add(NULL, _n, false);
     return _n;

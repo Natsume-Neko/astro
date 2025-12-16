@@ -108,6 +108,11 @@ struct node_invoke_struct {
     NODE * args;
 };
 
+struct node_inherit_struct {
+    NODE * parent;
+    NODE * child;
+};
+
 struct node_num_struct {
     int32_t num;
 };
@@ -261,6 +266,7 @@ struct Node {
         struct node_ident_upvalue_struct node_ident_upvalue;
         struct node_call_struct node_call;
         struct node_invoke_struct node_invoke;
+        struct node_inherit_struct node_inherit;
         struct node_num_struct node_num;
         struct node_bool_struct node_bool;
         struct node_obj_string_struct node_obj_string;
@@ -313,6 +319,7 @@ NODE *ALLOC_node_ident_local(uint32_t index);;
 NODE *ALLOC_node_ident_upvalue(uint32_t index);;
 NODE *ALLOC_node_call(NODE * callee, uint32_t arg_count, NODE * args);;
 NODE *ALLOC_node_invoke(NODE * instance, char * name, uint32_t arg_count, NODE * args);;
+NODE *ALLOC_node_inherit(NODE * parent, NODE * child);;
 NODE *ALLOC_node_num(int32_t num);;
 NODE *ALLOC_node_bool(bool b);;
 NODE *ALLOC_node_obj_string(char * str);;

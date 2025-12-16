@@ -142,6 +142,14 @@ bool table_delete(Table *table, ObjString *key) {
     return true;
 }
 
+void table_add_all(Table* from, Table* to) {
+    for (int i = 0; i < from->capacity; i++) {
+        Entry* entry = &from->entries[i];
+        if (entry->key == NULL) continue;
+        table_set(to, entry->key, entry->value);
+    }
+}
+
 ObjFunction* create_function(CTX * c, uint32_t arity, struct Node *body, uint32_t upvalue_count) {
     ObjFunction* function = (ObjFunction*)allocate_object(c, sizeof(ObjFunction), OBJ_FUNCTION);
     function->arity = arity;

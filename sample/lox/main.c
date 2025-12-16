@@ -367,6 +367,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
     } else if (strcmp(ts_node_type(cur_node), "class_declaration") == 0) {
         ClassCompileState class_state;
         class_state.enclosing = current_class;
+        class_state.has_superclass = false;
         current_class = &class_state;
         int child_count = ts_node_child_count(cur_node);
         TSNode ident_child = ts_node_child(cur_node, 1);
@@ -381,8 +382,43 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             body_start = 5;
             is_inherit = true;
         }
-        int num_nodes = child_count - body_start;
+        int num_nodes = child_count - body_start + 1;
         NODE ** nodes = malloc(sizeof(NODE*) * num_nodes);
+        set_local_depth(get_local_depth() + 1);
+        if (is_inherit) {
+            TSNode parent_child = ts_node_child(cur_node, 3);
+            char* parent_name = get_text(source_code, parent_child);
+            if (strcmp(ident_name, parent_name) == 0) {
+                printf(
+                    "Cannot inherit class from itself\n At position: %d, %d\n",
+                    ts_node_start_point(parent_child).row,
+                    ts_node_start_point(parent_child).column
+                );
+                exit(1); // TODO: Error handling
+            }
+            add_local("super");
+            class_state.has_superclass = true;
+            int local_index = find_local(parent_name);
+            NODE* parent = NULL;
+            if (local_index >= 0) {
+                parent = ALLOC_node_ident_local(local_index);
+            } else {
+                int upvalue = resolve_upvalue(parent_name);
+                if (upvalue != -1) {
+                    parent = ALLOC_node_ident_upvalue(upvalue);
+                } else {
+                    parent = ALLOC_node_ident_global(parent_name);
+                }
+            }
+            if (get_local_depth() <= 1) {
+                nodes[1] = ALLOC_node_inherit(parent, ALLOC_node_ident_global(ident_name));
+            } else {
+                nodes[1] = ALLOC_node_inherit(parent, ALLOC_node_ident_local(get_local_count() - 1));
+            }
+        } else {
+            nodes[1] = ALLOC_node_nil(0);
+        }
+        
         for (int i = body_start; i < child_count - 1; i++) {
             TSNode child = ts_node_child(cur_node, i);
             TSNode method_child = ts_node_child(child, 0);
@@ -423,12 +459,13 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             NODE* function = ALLOC_node_obj_function(params_count, body, upvalue_count);
             NODE* closure = ALLOC_node_obj_closure(function, upvalue_seq);
             pop_compile_state();
-            if (get_local_depth() == 0) {
-                nodes[i - body_start + 1] = ALLOC_node_method_declaration(method_name, closure, ALLOC_node_ident_global(ident_name));
+            if (get_local_depth() <= 1) {
+                nodes[i - body_start + 2] = ALLOC_node_method_declaration(method_name, closure, ALLOC_node_ident_global(ident_name));
             } else {
-                nodes[i - body_start + 1] = ALLOC_node_method_declaration(method_name, closure, ALLOC_node_ident_local(get_local_count() - 1));
+                nodes[i - body_start + 2] = ALLOC_node_method_declaration(method_name, closure, ALLOC_node_ident_local(get_local_count() - 1));
             }
         }
+        set_local_depth(get_local_depth() - 1);
         if (get_local_depth() == 0) {
             nodes[0] = ALLOC_node_var_declaration_global(ident_name, klass);
         } else {
@@ -729,6 +766,36 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         TSNode ident_child = ts_node_child(cur_node, 2);
         char* ident_name = get_text(source_code, ident_child);
         return ALLOC_node_get_property(expr, ident_name);
+    } else if (strcmp(ts_node_type(cur_node), "super_dot") == 0) {
+        if (current_class == NULL || !current_class->has_superclass) {
+            printf(
+                "Cannot use 'super' outside of a class with superclass\n At position: %d, %d\n",
+                ts_node_start_point(cur_node).row,
+                ts_node_start_point(cur_node).column
+            );
+            exit(1); // TODO: Error handling
+        }
+        TSNode method_child = ts_node_child(cur_node, 2);
+        char* method_name = get_text(source_code, method_child);
+        int upvalue = resolve_upvalue("super");
+        NODE* superclass = ALLOC_node_ident_upvalue(upvalue);
+        NODE* this_instance;
+        int this_local_index = find_local("this");
+        if (this_local_index >= 0) {
+            this_instance = ALLOC_node_ident_local(this_local_index);
+        } else {
+            int this_upvalue = resolve_upvalue("this");
+            if (this_upvalue != -1) {
+                this_instance = ALLOC_node_ident_upvalue(this_upvalue);
+            } else {
+                printf(
+                    "UNKNOWN ERROR\n At position: %d, %d\n",
+                    ts_node_start_point(cur_node).row,
+                    ts_node_start_point(cur_node).column
+                );
+            }
+        }
+        return ALLOC_node_get_super(superclass, this_instance, method_name);
     } else if (strcmp(ts_node_type(cur_node), "invoke") == 0) {
         TSNode instance_child = ts_node_child(cur_node, 0);
         NODE * instance = parse(source_code, c, instance_child);
@@ -742,7 +809,37 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         }
         NODE * seq = generate_seq(params, params_count);
         return ALLOC_node_invoke(instance, method_name, params_count, seq);
-    } else if (strcmp(ts_node_type(cur_node), "identifier") == 0) {
+    } else if (strcmp(ts_node_type(cur_node), "super_invoke") == 0) {
+        if (current_class == NULL || !current_class->has_superclass) {
+            printf(
+                "Cannot use 'super' outside of a class with superclass\n At position: %d, %d\n",
+                ts_node_start_point(cur_node).row,
+                ts_node_start_point(cur_node).column
+            );
+            exit(1); // TODO: Error handling
+        }
+        TSNode method_child = ts_node_child(cur_node, 2);
+        char* method_name = get_text(source_code, method_child);
+        int upvalue = resolve_upvalue("super");
+        NODE* superclass = ALLOC_node_ident_upvalue(upvalue);
+        NODE* this_instance;
+        int this_local_index = find_local("this");
+        if (this_local_index >= 0) {
+            this_instance = ALLOC_node_ident_local(this_local_index);
+        } else {
+            int this_upvalue = resolve_upvalue("this");
+            if (this_upvalue != -1) {
+                this_instance = ALLOC_node_ident_upvalue(this_upvalue);
+            } else {
+                printf(
+                    "UNKNOWN ERROR\n At position: %d, %d\n",
+                    ts_node_start_point(cur_node).row,
+                    ts_node_start_point(cur_node).column
+                );
+            }
+        }
+    }
+    else if (strcmp(ts_node_type(cur_node), "identifier") == 0) {
         char * ident_name = get_text(source_code, cur_node);
         int local_index = find_local(ident_name);
         if (local_index >= 0) {
@@ -770,7 +867,26 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         if (upvalue != -1) {
             return ALLOC_node_ident_upvalue(upvalue);
         }
-        return ALLOC_node_ident_global("this");
+        printf(
+            "UNKNOWN ERROR\n At position: %d, %d\n",
+            ts_node_start_point(cur_node).row,
+            ts_node_start_point(cur_node).column
+        );
+    } else if (strcmp(ts_node_type(cur_node), "super") == 0) {
+        if (current_class == NULL || !current_class->has_superclass) {
+            printf(
+                "Cannot use 'super' outside of a class with superclass\n At position: %d, %d\n",
+                ts_node_start_point(cur_node).row,
+                ts_node_start_point(cur_node).column
+            );
+            exit(1); // TODO: Error handling
+        }
+        printf(
+            "Cannot use 'super' standalone without method call\n At position: %d, %d\n",
+            ts_node_start_point(cur_node).row,
+            ts_node_start_point(cur_node).column
+        );
+        exit(1); // TODO: Error handling
     } else if (strcmp(ts_node_type(cur_node), "number") == 0) {
         char * str = get_text(source_code, cur_node);
         return ALLOC_node_num(atof(str));

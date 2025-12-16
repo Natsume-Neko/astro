@@ -651,6 +651,38 @@ SPECIALIZE_node_invoke(FILE *fp, NODE *n)
 }
 
 static void
+SPECIALIZE_node_inherit(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_inherit.parent);
+    SPECIALIZE(fp, n->u.node_inherit.child);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_inherit.parent) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_inherit.parent->head.dispatcher_name); }
+    if (n->u.node_inherit.child) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_inherit.child->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_inherit(c, n, \n");
+    fprintf(fp, "        n->u.node_inherit.parent,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_inherit.parent));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_inherit.child,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_inherit.child));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
 SPECIALIZE_node_num(FILE *fp, NODE *n)
 {
 

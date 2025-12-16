@@ -561,7 +561,7 @@ maker.brew();
 
 // === Ch 29 Superclasses. PASS ==============================================
 // ===========================================================================
-/*
+
 class Doughnut {
   cook() {
     print("Dunk in the fryer.");
@@ -577,7 +577,7 @@ class Cruller < Doughnut {
 var c = Cruller();
 c.cook();
 c.finish();
-*/
+
 
 // === Ch 29 Referencing Superclass with 'super'. PASS =======================
 // ===========================================================================

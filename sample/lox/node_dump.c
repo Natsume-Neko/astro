@@ -323,6 +323,21 @@ DUMP_node_invoke(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_inherit(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_inherit ");
+          DUMP(fp, n->u.node_inherit.parent, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_inherit.child, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_num(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {

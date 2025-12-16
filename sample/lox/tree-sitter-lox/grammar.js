@@ -283,12 +283,35 @@ module.exports = grammar({
       ")"
     )),
 
+    super_dot: $ => prec.left(9, seq(
+      "super",
+      ".",
+      $.identifier
+    )),
+
+    super_invoke: $ => prec(10, seq(
+      "super",
+      ".",
+      $.identifier,
+      "(",
+      optional(
+        seq(
+          $._expression,
+          repeat(seq(
+            ",",
+            $._expression
+          ))
+        )
+      ),
+      ")"
+    )),
 
     _primary: $ => choice(
       "true",
       "false",
       "nil",
       "this",
+      "super",
       $.number,
       $.string_holder,
       $.identifier,
