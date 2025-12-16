@@ -435,6 +435,40 @@ SPECIALIZE_node_get_property(FILE *fp, NODE *n)
 }
 
 static void
+SPECIALIZE_node_get_super(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_get_super.obj);
+    SPECIALIZE(fp, n->u.node_get_super.super_class);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_get_super.obj) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_get_super.obj->head.dispatcher_name); }
+    if (n->u.node_get_super.super_class) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_get_super.super_class->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_get_super(c, n, \n");
+    fprintf(fp, "        n->u.node_get_super.obj,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_get_super.obj));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_get_super.super_class,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_get_super.super_class));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        \"%s\"", n->u.node_get_super.name);
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
 SPECIALIZE_node_set_property(FILE *fp, NODE *n)
 {
     SPECIALIZE(fp, n->u.node_set_property.obj);
@@ -644,6 +678,47 @@ SPECIALIZE_node_invoke(FILE *fp, NODE *n)
     fprintf(fp, ",\n");
     fprintf(fp, "        n->u.node_invoke.args,\n");
     fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_invoke.args));
+    fprintf(fp, "\n    );\n");
+    fprintf(fp, "    dispatch_info(c, n, true);\n");
+    fprintf(fp, "    return v;\n");
+    fprintf(fp, "}\n\n");
+}
+
+static void
+SPECIALIZE_node_super_invoke(FILE *fp, NODE *n)
+{
+    SPECIALIZE(fp, n->u.node_super_invoke.instance);
+    SPECIALIZE(fp, n->u.node_super_invoke.super_class);
+    SPECIALIZE(fp, n->u.node_super_invoke.args);
+    const char *dispatcher_name = alloc_dispatcher_name(n); // SD_%lx % hash_node(n)
+    n->head.dispatcher_name = dispatcher_name;
+
+    // comment
+    fprintf(fp, "// ");
+    DUMP(fp, n, true);
+    fprintf(fp, "\n");
+
+    if (n->u.node_super_invoke.instance) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_super_invoke.instance->head.dispatcher_name); }
+    if (n->u.node_super_invoke.super_class) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_super_invoke.super_class->head.dispatcher_name); }
+    if (n->u.node_super_invoke.args) { fprintf(fp, "static inline VALUE %s(CTX *c, NODE *n);\n", n->u.node_super_invoke.args->head.dispatcher_name); }
+
+    fprintf(fp, "static VALUE\n");
+    fprintf(fp, "%s(CTX * restrict c,  NODE * restrict n)\n", dispatcher_name);
+    fprintf(fp, "{\n");
+    fprintf(fp, "    dispatch_info(c, n, false);\n");
+    fprintf(fp, "    VALUE v = EVAL_node_super_invoke(c, n, \n");
+    fprintf(fp, "        n->u.node_super_invoke.instance,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_super_invoke.instance));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_super_invoke.super_class,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_super_invoke.super_class));
+    fprintf(fp, ",\n");
+    fprintf(fp, "        \"%s\"", n->u.node_super_invoke.name);
+    fprintf(fp, ",\n");
+    fprintf(fp, "        %u", n->u.node_super_invoke.arg_count);
+    fprintf(fp, ",\n");
+    fprintf(fp, "        n->u.node_super_invoke.args,\n");
+    fprintf(fp, "        %s", DISPATCHER_NAME(n->u.node_super_invoke.args));
     fprintf(fp, "\n    );\n");
     fprintf(fp, "    dispatch_info(c, n, true);\n");
     fprintf(fp, "    return v;\n");

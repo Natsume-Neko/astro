@@ -129,6 +129,16 @@ HASH_node_get_property(NODE *n)
 }
 
 static node_hash_t
+HASH_node_get_super(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_get_super");
+    h = hash_merge(h, hash_node(n->u.node_get_super.obj));
+    h = hash_merge(h, hash_node(n->u.node_get_super.super_class));
+    h = hash_merge(h, hash_cstr(n->u.node_get_super.name));
+    return h;
+}
+
+static node_hash_t
 HASH_node_set_property(NODE *n)
 {
     node_hash_t h = hash_cstr("node_set_property");
@@ -190,6 +200,18 @@ HASH_node_invoke(NODE *n)
     h = hash_merge(h, hash_cstr(n->u.node_invoke.name));
     h = hash_merge(h, hash_uint32(n->u.node_invoke.arg_count));
     h = hash_merge(h, hash_node(n->u.node_invoke.args));
+    return h;
+}
+
+static node_hash_t
+HASH_node_super_invoke(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_super_invoke");
+    h = hash_merge(h, hash_node(n->u.node_super_invoke.instance));
+    h = hash_merge(h, hash_node(n->u.node_super_invoke.super_class));
+    h = hash_merge(h, hash_cstr(n->u.node_super_invoke.name));
+    h = hash_merge(h, hash_uint32(n->u.node_super_invoke.arg_count));
+    h = hash_merge(h, hash_node(n->u.node_super_invoke.args));
     return h;
 }
 

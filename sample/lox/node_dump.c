@@ -214,6 +214,23 @@ DUMP_node_get_property(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_get_super(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_get_super ");
+          DUMP(fp, n->u.node_get_super.obj, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_get_super.super_class, oneline);;
+        fprintf(fp, " ");
+        fprintf(fp, "\"%s\"", n->u.node_get_super.name);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_set_property(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -315,6 +332,27 @@ DUMP_node_invoke(FILE *fp, NODE *n, bool oneline)
         fprintf(fp, "%u", n->u.node_invoke.arg_count);;
         fprintf(fp, " ");
         DUMP(fp, n->u.node_invoke.args, oneline);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
+DUMP_node_super_invoke(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_super_invoke ");
+          DUMP(fp, n->u.node_super_invoke.instance, oneline);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_super_invoke.super_class, oneline);;
+        fprintf(fp, " ");
+        fprintf(fp, "\"%s\"", n->u.node_super_invoke.name);;
+        fprintf(fp, " ");
+        fprintf(fp, "%u", n->u.node_super_invoke.arg_count);;
+        fprintf(fp, " ");
+        DUMP(fp, n->u.node_super_invoke.args, oneline);
         fprintf(fp, ")");
   }
   else {

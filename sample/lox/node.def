@@ -574,6 +574,10 @@ node_super_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance,
 {
     VALUE instance_val = EVAL_ARG(c, instance);
     VALUE super_class_val = EVAL_ARG(c, super_class);
+    printf("DEBUG: instance_val type: %d\n", instance_val.type);
+    printf("DEBUG: super_class_val type: %d\n", super_class_val.type);
+    printf("DEBUG: instance_val obj type: %p\n", instance_val.value.obj);
+    printf("DEBUG: super_class_val obj type: %p\n", super_class_val.value.obj);
     ObjInstance* instance_obj = (ObjInstance*)instance_val.value.obj;
     ObjClass* super_class_obj = (ObjClass*)super_class_val.value.obj;
     ObjString *str = take_string(c, name, strlen(name));
@@ -582,6 +586,29 @@ node_super_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance,
         printf("Cannot find the method: %s, in super class: %s\n", name, super_class_obj->name->chars);
         exit(1); // TODO: Error handling
     }
+    ObjClosure *closure = (ObjClosure*)method_val.value.obj;
+    ObjFunction *function = closure->function;
+    c->locals[c->sp] = (VALUE) {
+        .type = OBJ,
+        .value.obj = (Obj *)instance_obj
+    };
+    if (arg_count != function->arity) {
+        printf("Wrong number of arguments, in function call!\n");
+        exit(1); // TODO: Error handling
+    }
+    if (arg_count != 0) {
+        EVAL_ARG(c, args);
+    }
+    c->frame_count++;
+    if (c->frame_count >= 64) {
+        printf("Call stack too deep!\n");
+        exit(1); // TODO: Error handling
+    }
+    c->frames[c->frame_count - 1].slots = &c->locals[c->sp];
+    c->frames[c->frame_count - 1].closure = closure;
+    VALUE ret_val = EVAL(c, function->body);
+    c->frame_count--;
+    return ret_val;
 }
 
 NODE_DEF

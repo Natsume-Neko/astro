@@ -1,0 +1,21 @@
+{
+  class Doughnut {
+    cook() {
+      print("Dunk in the fryer.");
+      this.finish();
+    }
+
+    finish(ingredient) {
+      print("Finish with " + ingredient);
+    }
+  }
+
+  class Cruller < Doughnut {
+    finish() {
+      super.finish("icing");
+    }
+  }
+
+  var c = Cruller();
+  c.cook();
+}

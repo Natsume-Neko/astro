@@ -543,62 +543,65 @@ method(); // print Alex
 jane.name = "Jane";
 method(); // print Jane
 
-class CoffeeMaker {
-  init(coffee) {
-    this.coffee = coffee;
-  }
+{
+  class CoffeeMaker {
+    init(coffee) {
+      this.coffee = coffee;
+    }
 
-  brew() {
-    print("Enjoy your cup of " + this.coffee);
+    brew() {
+      print("Enjoy your cup of " + this.coffee);
 
-    // No reusing the grounds!
-    this.coffee = nil;
+      // No reusing the grounds!
+      this.coffee = nil;
+    }
   }
+  var maker = CoffeeMaker("coffee and chicory");
+  maker.brew();
 }
 
-var maker = CoffeeMaker("coffee and chicory");
-maker.brew();
 
 // === Ch 29 Superclasses. PASS ==============================================
 // ===========================================================================
-
-class Doughnut {
-  cook() {
-    print("Dunk in the fryer.");
+{
+  class Doughnut {
+    cook() {
+      print("Dunk in the fryer.");
+    }
   }
-}
 
-class Cruller < Doughnut {
-  finish() {
-    print("Glaze with icing");
+  class Cruller < Doughnut {
+    finish() {
+      print("Glaze with icing");
+    }
   }
-}
 
-var c = Cruller();
-c.cook();
-c.finish();
+  var c = Cruller();
+  c.cook();
+  c.finish();
+}
 
 
 // === Ch 29 Referencing Superclass with 'super'. PASS =======================
 // ===========================================================================
-/*
-class Doughnut {
-  cook() {
-    print("Dunk in the fryer.");
-    this.finish();
+{
+  class Doughnut {
+    cook() {
+      print("Dunk in the fryer.");
+      this.finish();
+    }
+
+    finish(ingredient) {
+      print("Finish with " + ingredient);
+    }
   }
 
-  finish(ingredient) {
-    print("Finish with " + ingredient);
+  class Cruller < Doughnut {
+    finish() {
+      super.finish("icing");
+    }
   }
+
+  var c = Cruller();
+  c.cook();
 }
-
-class Cruller < Doughnut {
-  finish() {
-    super.finish("icing");
-  }
-}
-
-var c = Cruller();
-c.cook();
-*/

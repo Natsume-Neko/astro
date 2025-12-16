@@ -171,7 +171,9 @@ module.exports = grammar({
       $.unary,
       $.call,
       $.dot,
+      $.super_dot,
       $.invoke,
+      $.super_invoke,
       $._primary
       // TODO: other expressions
     ),
@@ -283,7 +285,7 @@ module.exports = grammar({
       ")"
     )),
 
-    super_dot: $ => prec.left(9, seq(
+    super_dot: $ => prec(9, seq(
       "super",
       ".",
       $.identifier

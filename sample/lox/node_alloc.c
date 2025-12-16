@@ -112,6 +112,14 @@ static const struct NodeKind kind_node_get_property = {
     .dumper = DUMP_node_get_property,
 };
 
+static const struct NodeKind kind_node_get_super = {
+    .default_dispatcher_name = "DISPATCH_node_get_super",
+    .default_dispatcher = DISPATCH_node_get_super,
+    .hash_func = HASH_node_get_super,
+    .specializer = SPECIALIZE_node_get_super,
+    .dumper = DUMP_node_get_super,
+};
+
 static const struct NodeKind kind_node_set_property = {
     .default_dispatcher_name = "DISPATCH_node_set_property",
     .default_dispatcher = DISPATCH_node_set_property,
@@ -166,6 +174,14 @@ static const struct NodeKind kind_node_invoke = {
     .hash_func = HASH_node_invoke,
     .specializer = SPECIALIZE_node_invoke,
     .dumper = DUMP_node_invoke,
+};
+
+static const struct NodeKind kind_node_super_invoke = {
+    .default_dispatcher_name = "DISPATCH_node_super_invoke",
+    .default_dispatcher = DISPATCH_node_super_invoke,
+    .hash_func = HASH_node_super_invoke,
+    .specializer = SPECIALIZE_node_super_invoke,
+    .dumper = DUMP_node_super_invoke,
 };
 
 static const struct NodeKind kind_node_inherit = {
@@ -692,6 +708,29 @@ ALLOC_node_get_property(NODE * obj, char * name) {
 }
 
 NODE *
+ALLOC_node_get_super(NODE * obj, NODE * super_class, char * name) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_get_super_struct));
+    _n->head.dispatcher = DISPATCH_node_get_super;
+    _n->head.dispatcher_name = "DISPATCH_node_get_super";
+    _n->head.kind = &kind_node_get_super;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_get_super.obj = obj;
+    _n->u.node_get_super.super_class = super_class;
+    _n->u.node_get_super.name = name;
+    if (_n->u.node_get_super.obj) {_n->u.node_get_super.obj->head.parent = _n;}
+    if (_n->u.node_get_super.super_class) {_n->u.node_get_super.super_class->head.parent = _n;}
+
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
 ALLOC_node_set_property(NODE * obj, char * name, NODE * value) {
     NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_set_property_struct));
     _n->head.dispatcher = DISPATCH_node_set_property;
@@ -837,6 +876,33 @@ ALLOC_node_invoke(NODE * instance, char * name, uint32_t arg_count, NODE * args)
 
 
     if (_n->u.node_invoke.args) {_n->u.node_invoke.args->head.parent = _n;}
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
+ALLOC_node_super_invoke(NODE * instance, NODE * super_class, char * name, uint32_t arg_count, NODE * args) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_super_invoke_struct));
+    _n->head.dispatcher = DISPATCH_node_super_invoke;
+    _n->head.dispatcher_name = "DISPATCH_node_super_invoke";
+    _n->head.kind = &kind_node_super_invoke;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_super_invoke.instance = instance;
+    _n->u.node_super_invoke.super_class = super_class;
+    _n->u.node_super_invoke.name = name;
+    _n->u.node_super_invoke.arg_count = arg_count;
+    _n->u.node_super_invoke.args = args;
+    if (_n->u.node_super_invoke.instance) {_n->u.node_super_invoke.instance->head.parent = _n;}
+    if (_n->u.node_super_invoke.super_class) {_n->u.node_super_invoke.super_class->head.parent = _n;}
+
+
+    if (_n->u.node_super_invoke.args) {_n->u.node_super_invoke.args->head.parent = _n;}
     OPTIMIZE(_n);
     if (OPTION.record_all) code_repo_add(NULL, _n, false);
     return _n;
