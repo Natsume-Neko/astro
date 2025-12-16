@@ -53,7 +53,7 @@ void free_table(Table *table) {
 
 
 static Entry* find_entry(Entry* entries, int capacity, ObjString* key) {
-    uint32_t index = key->hash % capacity;
+    uint32_t index = key->hash & (capacity - 1);
     Entry* tombstone = NULL;
     for (;;) {
         Entry* entry = &entries[index];
@@ -66,7 +66,7 @@ static Entry* find_entry(Entry* entries, int capacity, ObjString* key) {
         } else if (entry->key->hash == key->hash && strcmp(key->chars, entry->key->chars) == 0) {
             return entry;
         }
-        index = (index + 1) % capacity;
+        index = (index + 1) & (capacity - 1);
     }
 }
 
@@ -205,4 +205,6 @@ void init_ctx(CTX *c) {
     init_table(c->globals);
     c->upvalue_count = 0;
     c->open_upvalues = NULL;
+    c->init_string = NULL;
+    c->init_string = copy_string(c, "init", 4);
 }

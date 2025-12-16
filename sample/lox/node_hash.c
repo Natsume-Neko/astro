@@ -183,6 +183,17 @@ HASH_node_call(NODE *n)
 }
 
 static node_hash_t
+HASH_node_invoke(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_invoke");
+    h = hash_merge(h, hash_node(n->u.node_invoke.instance));
+    h = hash_merge(h, hash_cstr(n->u.node_invoke.name));
+    h = hash_merge(h, hash_uint32(n->u.node_invoke.arg_count));
+    h = hash_merge(h, hash_node(n->u.node_invoke.args));
+    return h;
+}
+
+static node_hash_t
 HASH_node_num(NODE *n)
 {
     node_hash_t h = hash_cstr("node_num");

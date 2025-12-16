@@ -160,6 +160,14 @@ static const struct NodeKind kind_node_call = {
     .dumper = DUMP_node_call,
 };
 
+static const struct NodeKind kind_node_invoke = {
+    .default_dispatcher_name = "DISPATCH_node_invoke",
+    .default_dispatcher = DISPATCH_node_invoke,
+    .hash_func = HASH_node_invoke,
+    .specializer = SPECIALIZE_node_invoke,
+    .dumper = DUMP_node_invoke,
+};
+
 static const struct NodeKind kind_node_num = {
     .default_dispatcher_name = "DISPATCH_node_num",
     .default_dispatcher = DISPATCH_node_num,
@@ -796,6 +804,31 @@ ALLOC_node_call(NODE * callee, uint32_t arg_count, NODE * args) {
     if (_n->u.node_call.callee) {_n->u.node_call.callee->head.parent = _n;}
 
     if (_n->u.node_call.args) {_n->u.node_call.args->head.parent = _n;}
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
+ALLOC_node_invoke(NODE * instance, char * name, uint32_t arg_count, NODE * args) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_invoke_struct));
+    _n->head.dispatcher = DISPATCH_node_invoke;
+    _n->head.dispatcher_name = "DISPATCH_node_invoke";
+    _n->head.kind = &kind_node_invoke;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_invoke.instance = instance;
+    _n->u.node_invoke.name = name;
+    _n->u.node_invoke.arg_count = arg_count;
+    _n->u.node_invoke.args = args;
+    if (_n->u.node_invoke.instance) {_n->u.node_invoke.instance->head.parent = _n;}
+
+
+    if (_n->u.node_invoke.args) {_n->u.node_invoke.args->head.parent = _n;}
     OPTIMIZE(_n);
     if (OPTION.record_all) code_repo_add(NULL, _n, false);
     return _n;

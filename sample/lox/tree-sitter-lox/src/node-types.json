@@ -40,6 +40,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -167,6 +171,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -253,6 +261,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -317,6 +329,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "invoke",
           "named": true
         },
         {
@@ -387,6 +403,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -454,6 +474,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -518,6 +542,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "invoke",
           "named": true
         },
         {
@@ -605,6 +633,10 @@
         },
         {
           "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "invoke",
           "named": true
         },
         {
@@ -729,6 +761,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -816,6 +852,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -849,6 +889,77 @@
         },
         {
           "type": "while_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "invoke",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "comparison",
+          "named": true
+        },
+        {
+          "type": "dot",
+          "named": true
+        },
+        {
+          "type": "equality",
+          "named": true
+        },
+        {
+          "type": "factor",
+          "named": true
+        },
+        {
+          "type": "group",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "invoke",
+          "named": true
+        },
+        {
+          "type": "logical_and",
+          "named": true
+        },
+        {
+          "type": "logical_or",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "string_holder",
+          "named": true
+        },
+        {
+          "type": "term",
+          "named": true
+        },
+        {
+          "type": "unary",
           "named": true
         }
       ]
@@ -892,6 +1003,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "invoke",
           "named": true
         },
         {
@@ -962,6 +1077,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -1029,6 +1148,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -1093,6 +1216,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "invoke",
           "named": true
         },
         {
@@ -1234,6 +1361,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -1301,6 +1432,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -1365,6 +1500,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "invoke",
           "named": true
         },
         {
@@ -1455,6 +1594,10 @@
           "named": true
         },
         {
+          "type": "invoke",
+          "named": true
+        },
+        {
           "type": "logical_and",
           "named": true
         },
@@ -1503,10 +1646,6 @@
   },
   {
     "type": "\"",
-    "named": false
-  },
-  {
-    "type": "&&",
     "named": false
   },
   {
@@ -1570,12 +1709,21 @@
     "named": false
   },
   {
+    "type": "and",
+    "named": false
+  },
+  {
     "type": "break",
     "named": false
   },
   {
     "type": "class",
     "named": false
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "extra": true
   },
   {
     "type": "else",
@@ -1614,6 +1762,10 @@
     "named": true
   },
   {
+    "type": "or",
+    "named": false
+  },
+  {
     "type": "print",
     "named": false
   },
@@ -1624,6 +1776,10 @@
   {
     "type": "string",
     "named": true
+  },
+  {
+    "type": "this",
+    "named": false
   },
   {
     "type": "true",
@@ -1639,10 +1795,6 @@
   },
   {
     "type": "{",
-    "named": false
-  },
-  {
-    "type": "||",
     "named": false
   },
   {

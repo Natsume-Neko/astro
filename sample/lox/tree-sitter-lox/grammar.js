@@ -10,6 +10,10 @@
 module.exports = grammar({
   name: "lox",
 
+  extras: ($) => [
+    /\s/, // whitespace
+    $.comment,
+  ],
 
   rules: {
     // TODO: add the actual grammar rules
@@ -167,6 +171,7 @@ module.exports = grammar({
       $.unary,
       $.call,
       $.dot,
+      $.invoke,
       $._primary
       // TODO: other expressions
     ),
@@ -182,13 +187,13 @@ module.exports = grammar({
 
     logical_or: $ => prec.left(2, seq(
       $._expression,
-      "||",
+      "or",
       $._expression
     )),
 
     logical_and: $ => prec.left(3, seq(
       $._expression,
-      "&&",
+      "and",
       $._expression
     )),
 
@@ -261,11 +266,29 @@ module.exports = grammar({
       $.identifier
     )),
 
+    invoke: $ => prec(10, seq(
+      $._expression,
+      ".",
+      $.identifier,
+      "(",
+      optional(
+        seq(
+          $._expression,
+          repeat(seq(
+            ",",
+            $._expression
+          ))
+        )
+      ),
+      ")"
+    )),
+
 
     _primary: $ => choice(
       "true",
       "false",
       "nil",
+      "this",
       $.number,
       $.string_holder,
       $.identifier,
@@ -291,5 +314,10 @@ module.exports = grammar({
     identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
 
     number: $ => /\d+/,
+
+    comment: ($) =>
+      token(
+        choice(seq("//", /.*/), seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/")),
+      ),
   }
 });

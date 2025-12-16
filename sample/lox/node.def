@@ -273,6 +273,8 @@ node_print(CTX * restrict c, NODE * restrict n, NODE * restrict arg)
             printf("<class>: %s\n", ((ObjClass*)arg_val.value.obj)->name->chars);
         } else if (arg_val.value.obj->type == OBJ_INSTANCE) {
             printf("<instance>: %s\n", ((ObjInstance*)arg_val.value.obj)->klass->name->chars);
+        } else if (arg_val.value.obj->type == OBJ_BOUND_METHOD) {
+            printf("<method>\n");
         } else {
             printf("No such object print logic!\n");
             exit(1); // TODO: Other Obj printing
@@ -337,7 +339,11 @@ node_get_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char
         } else {
             ObjClass *klass = instance->klass;
             if (table_get(&klass->methods, str, &val)) {
-                return val;
+                Obj *bound = (Obj*)create_bound_method(c, obj_val, (ObjClosure*)val.value.obj);
+                return (VALUE) {
+                    .type = OBJ,
+                    .value.obj = bound
+                };
             }
             printf("Cannot find the property: %s, in instance: %s\n", name, klass->name->chars);
             exit(1); // TODO: Error handling
@@ -435,9 +441,62 @@ node_call(CTX * restrict c, NODE * restrict n, NODE * restrict callee, uint32_t 
         VALUE ret_val = EVAL(c, function->body);
         c->frame_count--;
         return ret_val;
+    } else if (check_bound_method(callee_val)) {
+        ObjBoundMethod *bound_method = (ObjBoundMethod*)callee_val.value.obj;
+        ObjClosure *closure = bound_method->method;
+        ObjFunction *function = closure->function;
+        c->locals[c->sp] = bound_method->receiver;
+        // I have to repeat them because I have no way to take the arg_dispatcher
+        if (arg_count != function->arity) {
+            printf("Wrong number of arguments, in function call!\n");
+            exit(1); // TODO: Error handling
+        }
+        if (arg_count != 0) {
+            EVAL_ARG(c, args);
+        }
+        c->frame_count++;
+        if (c->frame_count >= 64) {
+            printf("Call stack too deep!\n");
+            exit(1); // TODO: Error handling
+        }
+        c->frames[c->frame_count - 1].slots = &c->locals[c->sp];
+        c->frames[c->frame_count - 1].closure = closure;
+        // printf("DEBUG: sp: %d\n", c->sp);
+        VALUE ret_val = EVAL(c, function->body);
+        c->frame_count--;
+        return ret_val;
     } else if (check_class(callee_val)) {
         ObjClass *klass = (ObjClass*)callee_val.value.obj;
         Obj* instance = (Obj*)create_instance(c, klass);
+        VALUE initializer;
+        if (table_get(&klass->methods, c->init_string, &initializer)) {
+            ObjClosure *closure = (ObjClosure*)initializer.value.obj;
+            ObjFunction *function = closure->function;
+            c->locals[c->sp] = (VALUE) {
+                .type = OBJ,
+                .value.obj = instance
+            };
+            if (arg_count != function->arity) {
+                printf("Wrong number of arguments, in function call!\n");
+                exit(1); // TODO: Error handling
+            }
+            if (arg_count != 0) {
+                EVAL_ARG(c, args);
+            }
+            c->frame_count++;
+            if (c->frame_count >= 64) {
+                printf("Call stack too deep!\n");
+                exit(1); // TODO: Error handling
+            }
+            c->frames[c->frame_count - 1].slots = &c->locals[c->sp];
+            c->frames[c->frame_count - 1].closure = closure;
+            // printf("DEBUG: sp: %d\n", c->sp);
+            EVAL(c, function->body);
+            c->frame_count--;
+        } else if (arg_count != 0) {
+            printf("Expected arg count: 0, but found %d\n", arg_count);
+            exit(1); // TODO: Error handling
+        }
         return (VALUE) {
             .type = OBJ,
             .value.obj = instance
@@ -445,6 +504,47 @@ node_call(CTX * restrict c, NODE * restrict n, NODE * restrict callee, uint32_t 
     } else {
         // printf("DEBUG: callee_val type: %d\n", callee_val.type);
         printf("Callee must be a function/closure!\n");
+        exit(1); // TODO: Error handling
+    }
+}
+
+NODE_DEF
+node_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance, char * restrict name, uint32_t arg_count, NODE * args)
+{
+    VALUE instance_val = EVAL_ARG(c, instance);
+    if (check_instance(instance_val)) {
+        ObjInstance *instance_obj = (ObjInstance*)instance_val.value.obj;
+        ObjString *str = take_string(c, name, strlen(name));
+        VALUE method_val;
+        if (!table_get(&instance_obj->fields, str, &method_val)) {
+            if (!table_get(&instance_obj->klass->methods, str, &method_val)) {
+                printf("Cannot find the method: %s, in instance: %s\n", name, instance_obj->klass->name->chars);
+                exit(1); // TODO: Error handling
+            }
+        }
+        ObjClosure *closure = (ObjClosure*)method_val.value.obj;
+        ObjFunction *function = closure->function;
+        c->locals[c->sp] = instance_val;
+        if (arg_count != function->arity) {
+            printf("Wrong number of arguments, in function call!\n");
+            exit(1); // TODO: Error handling
+        }
+        if (arg_count != 0) {
+            EVAL_ARG(c, args);
+        }
+        c->frame_count++;
+        if (c->frame_count >= 64) {
+            printf("Call stack too deep!\n");
+            exit(1); // TODO: Error handling
+        }
+        c->frames[c->frame_count - 1].slots = &c->locals[c->sp];
+        c->frames[c->frame_count - 1].closure = closure;
+        // printf("DEBUG: sp: %d\n", c->sp);
+        VALUE ret_val = EVAL(c, function->body);
+        c->frame_count--;
+        return ret_val;
+    } else {
+        printf("Must invoke on an instance!\n");
         exit(1); // TODO: Error handling
     }
 }

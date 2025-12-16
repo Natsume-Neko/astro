@@ -12,6 +12,12 @@
     npm.enable = true;
   };
 
+  languages.rust = {
+    enable = true;
+    channel = "stable";
+    version = "1.85.0";
+  };
+
   packages = [ 
     pkgs.libyaml
     pkgs.clang

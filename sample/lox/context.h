@@ -81,6 +81,9 @@ typedef struct LocalState{
     bool is_captured;
 } LocalState;
 
+typedef struct ClassCompileState {
+    struct ClassCompileState* enclosing;
+} ClassCompileState;
 
 typedef struct Entry {
     ObjString* key;
@@ -149,6 +152,7 @@ typedef struct CTX_struct {
     CallFrame frames[MAX_FRAME];
     VALUE locals[MAX_INT8 * MAX_FRAME];
     bool is_captured[MAX_INT8 * MAX_FRAME];
+    ObjString* init_string;
 
     // Tmps
     Upvalue upvalues_[MAX_INT8];

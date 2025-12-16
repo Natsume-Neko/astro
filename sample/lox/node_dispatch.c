@@ -202,6 +202,16 @@ DISPATCH_node_call(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_invoke(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_invoke(c, n, n->u.node_invoke.instance, n->u.node_invoke.instance->head.dispatcher, n->u.node_invoke.name, n->u.node_invoke.arg_count, n->u.node_invoke.args, n->u.node_invoke.args->head.dispatcher);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_num(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);

@@ -39,10 +39,8 @@ fun f0(n) {
 }
 
 fun main() {
-    var n = 1000000;
-    while (n > 0) {
+    for (var i = 0; i < 1000000; i = i + 1) {
         f0(40);
-        n = n - 1;
     }
     print "done";
 }
