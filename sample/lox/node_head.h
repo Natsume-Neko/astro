@@ -50,6 +50,10 @@ struct node_for_struct {
     NODE * capture;
 };
 
+struct node_clock_struct {
+    uint32_t _;
+};
+
 struct node_print_struct {
     NODE * arg;
 };
@@ -73,7 +77,6 @@ struct node_get_property_struct {
 
 struct node_get_super_struct {
     NODE * obj;
-    NODE * super_class;
     char * name;
 };
 
@@ -116,7 +119,6 @@ struct node_invoke_struct {
 
 struct node_super_invoke_struct {
     NODE * instance;
-    NODE * super_class;
     char * name;
     uint32_t arg_count;
     NODE * args;
@@ -268,6 +270,7 @@ struct Node {
         struct node_if_struct node_if;
         struct node_while_struct node_while;
         struct node_for_struct node_for;
+        struct node_clock_struct node_clock;
         struct node_print_struct node_print;
         struct node_return_struct node_return;
         struct node_break_struct node_break;
@@ -323,12 +326,13 @@ NODE *ALLOC_node_args(uint32_t index, NODE * val);;
 NODE *ALLOC_node_if(NODE * cond, NODE * then_node, NODE * else_node);;
 NODE *ALLOC_node_while(NODE * cond, NODE * body);;
 NODE *ALLOC_node_for(NODE * init, NODE * cond, NODE * inc, NODE * body, NODE * capture);;
+NODE *ALLOC_node_clock(uint32_t _);;
 NODE *ALLOC_node_print(NODE * arg);;
 NODE *ALLOC_node_return(NODE * arg);;
 NODE *ALLOC_node_break(int32_t _);;
 NODE *ALLOC_node_expr_stmt(NODE * expr);;
 NODE *ALLOC_node_get_property(NODE * obj, char * name);;
-NODE *ALLOC_node_get_super(NODE * obj, NODE * super_class, char * name);;
+NODE *ALLOC_node_get_super(NODE * obj, char * name);;
 NODE *ALLOC_node_set_property(NODE * obj, char * name, NODE * value);;
 NODE *ALLOC_node_method_declaration(char * name, NODE * body, NODE * klass);;
 NODE *ALLOC_node_ident_global(char * ident);;
@@ -336,7 +340,7 @@ NODE *ALLOC_node_ident_local(uint32_t index);;
 NODE *ALLOC_node_ident_upvalue(uint32_t index);;
 NODE *ALLOC_node_call(NODE * callee, uint32_t arg_count, NODE * args);;
 NODE *ALLOC_node_invoke(NODE * instance, char * name, uint32_t arg_count, NODE * args);;
-NODE *ALLOC_node_super_invoke(NODE * instance, NODE * super_class, char * name, uint32_t arg_count, NODE * args);;
+NODE *ALLOC_node_super_invoke(NODE * instance, char * name, uint32_t arg_count, NODE * args);;
 NODE *ALLOC_node_inherit(NODE * parent, NODE * child);;
 NODE *ALLOC_node_num(int32_t num);;
 NODE *ALLOC_node_bool(bool b);;

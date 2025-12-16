@@ -88,6 +88,14 @@ HASH_node_for(NODE *n)
 }
 
 static node_hash_t
+HASH_node_clock(NODE *n)
+{
+    node_hash_t h = hash_cstr("node_clock");
+    h = hash_merge(h, hash_uint32(n->u.node_clock._));
+    return h;
+}
+
+static node_hash_t
 HASH_node_print(NODE *n)
 {
     node_hash_t h = hash_cstr("node_print");
@@ -133,7 +141,6 @@ HASH_node_get_super(NODE *n)
 {
     node_hash_t h = hash_cstr("node_get_super");
     h = hash_merge(h, hash_node(n->u.node_get_super.obj));
-    h = hash_merge(h, hash_node(n->u.node_get_super.super_class));
     h = hash_merge(h, hash_cstr(n->u.node_get_super.name));
     return h;
 }
@@ -208,7 +215,6 @@ HASH_node_super_invoke(NODE *n)
 {
     node_hash_t h = hash_cstr("node_super_invoke");
     h = hash_merge(h, hash_node(n->u.node_super_invoke.instance));
-    h = hash_merge(h, hash_node(n->u.node_super_invoke.super_class));
     h = hash_merge(h, hash_cstr(n->u.node_super_invoke.name));
     h = hash_merge(h, hash_uint32(n->u.node_super_invoke.arg_count));
     h = hash_merge(h, hash_node(n->u.node_super_invoke.args));

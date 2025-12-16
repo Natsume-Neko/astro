@@ -500,6 +500,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "clock_expression"
+        },
+        {
+          "type": "SYMBOL",
           "name": "assignment"
         },
         {
@@ -553,6 +557,23 @@
         {
           "type": "SYMBOL",
           "name": "_primary"
+        }
+      ]
+    },
+    "clock_expression": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "clock"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
       ]
     },

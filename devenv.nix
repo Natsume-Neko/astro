@@ -18,6 +18,9 @@
     version = "1.85.0";
   };
 
+  languages.lua.enable = true;
+  languages.dart.enable = true;
+
   packages = [ 
     pkgs.libyaml
     pkgs.clang

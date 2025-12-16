@@ -259,6 +259,17 @@ EVAL_node_for(CTX * restrict c,  NODE * restrict n, NODE * init, node_dispatcher
 }
 
 static VALUE
+EVAL_node_clock(CTX * restrict c,  NODE * restrict n, uint32_t _)
+{
+    clock_t now = clock();
+    int32_t millis = (int32_t)((now * 1000) / CLOCKS_PER_SEC);
+    return (VALUE) {
+        .type = NUM,
+        .value.num = millis,
+    };
+}
+
+static VALUE
 EVAL_node_print(CTX * restrict c,  NODE * restrict n, NODE * arg, node_dispatcher_func_t arg_dispatcher)
 {
     VALUE arg_val = EVAL_ARG(c, arg);
@@ -358,11 +369,19 @@ EVAL_node_get_property(CTX * restrict c,  NODE * restrict n, NODE * obj, node_di
 }
 
 static VALUE
-EVAL_node_get_super(CTX * restrict c,  NODE * restrict n, NODE * obj, node_dispatcher_func_t obj_dispatcher, NODE * super_class, node_dispatcher_func_t super_class_dispatcher, char * name)
+EVAL_node_get_super(CTX * restrict c,  NODE * restrict n, NODE * obj, node_dispatcher_func_t obj_dispatcher, char * name)
 {
     VALUE obj_val = EVAL_ARG(c, obj);
-    VALUE super_class_val = EVAL_ARG(c, super_class);
-    ObjClass *super_class_obj = (ObjClass*)super_class_val.value.obj;
+    if (!check_instance(obj_val)) {
+        printf("Must get super from an instance!\n");
+        exit(1); // TODO: Error handling
+    }
+    ObjInstance *instance_obj = (ObjInstance*)obj_val.value.obj;
+    ObjClass *super_class_obj = instance_obj->klass ? instance_obj->klass->superclass : NULL;
+    if (!super_class_obj) {
+        printf("Cannot find the superclass for get_super\n");
+        exit(1); // TODO: Error handling
+    }
     ObjString *str = take_string(c, name, strlen(name));
     VALUE val;
     if (table_get(&super_class_obj->methods, str, &val)) {
@@ -573,45 +592,49 @@ EVAL_node_invoke(CTX * restrict c,  NODE * restrict n, NODE * instance, node_dis
 }
 
 static VALUE
-EVAL_node_super_invoke(CTX * restrict c,  NODE * restrict n, NODE * instance, node_dispatcher_func_t instance_dispatcher, NODE * super_class, node_dispatcher_func_t super_class_dispatcher, char * name, uint32_t arg_count, NODE * args, node_dispatcher_func_t args_dispatcher)
+EVAL_node_super_invoke(CTX * restrict c,  NODE * restrict n, NODE * instance, node_dispatcher_func_t instance_dispatcher, char * name, uint32_t arg_count, NODE * args, node_dispatcher_func_t args_dispatcher)
 {
     VALUE instance_val = EVAL_ARG(c, instance);
-    VALUE super_class_val = EVAL_ARG(c, super_class);
-    printf("DEBUG: instance_val type: %d\n", instance_val.type);
-    printf("DEBUG: super_class_val type: %d\n", super_class_val.type);
-    printf("DEBUG: instance_val obj type: %p\n", instance_val.value.obj);
-    printf("DEBUG: super_class_val obj type: %p\n", super_class_val.value.obj);
-    ObjInstance* instance_obj = (ObjInstance*)instance_val.value.obj;
-    ObjClass* super_class_obj = (ObjClass*)super_class_val.value.obj;
-    ObjString *str = take_string(c, name, strlen(name));
-    VALUE method_val;
-    if (!table_get(&super_class_obj->methods, str, &method_val)) {
-        printf("Cannot find the method: %s, in super class: %s\n", name, super_class_obj->name->chars);
+    if (check_instance(instance_val)) {
+        ObjInstance* instance_obj = (ObjInstance*)instance_val.value.obj;
+        ObjClass* super_class_obj = instance_obj->klass ? instance_obj->klass->superclass : NULL;
+        if (!super_class_obj) {
+            printf("Cannot find the superclass for invoke\n");
+            exit(1); // TODO: Error handling
+        }
+        ObjString *str = take_string(c, name, strlen(name));
+        VALUE method_val;
+        if (!table_get(&super_class_obj->methods, str, &method_val)) {
+            printf("Cannot find the method: %s, in super class: %s\n", name, super_class_obj->name->chars);
+            exit(1); // TODO: Error handling
+        }
+        ObjClosure *closure = (ObjClosure*)method_val.value.obj;
+        ObjFunction *function = closure->function;
+        c->locals[c->sp] = (VALUE) {
+            .type = OBJ,
+            .value.obj = (Obj *)instance_obj
+        };
+        if (arg_count != function->arity) {
+            printf("Wrong number of arguments, in function call!\n");
+            exit(1); // TODO: Error handling
+        }
+        if (arg_count != 0) {
+            EVAL_ARG(c, args);
+        }
+        c->frame_count++;
+        if (c->frame_count >= 64) {
+            printf("Call stack too deep!\n");
+            exit(1); // TODO: Error handling
+        }
+        c->frames[c->frame_count - 1].slots = &c->locals[c->sp];
+        c->frames[c->frame_count - 1].closure = closure;
+        VALUE ret_val = EVAL(c, function->body);
+        c->frame_count--;
+        return ret_val;
+    } else {
+        printf("Must invoke on an instance of a class with superclass!\n");
         exit(1); // TODO: Error handling
     }
-    ObjClosure *closure = (ObjClosure*)method_val.value.obj;
-    ObjFunction *function = closure->function;
-    c->locals[c->sp] = (VALUE) {
-        .type = OBJ,
-        .value.obj = (Obj *)instance_obj
-    };
-    if (arg_count != function->arity) {
-        printf("Wrong number of arguments, in function call!\n");
-        exit(1); // TODO: Error handling
-    }
-    if (arg_count != 0) {
-        EVAL_ARG(c, args);
-    }
-    c->frame_count++;
-    if (c->frame_count >= 64) {
-        printf("Call stack too deep!\n");
-        exit(1); // TODO: Error handling
-    }
-    c->frames[c->frame_count - 1].slots = &c->locals[c->sp];
-    c->frames[c->frame_count - 1].closure = closure;
-    VALUE ret_val = EVAL(c, function->body);
-    c->frame_count--;
-    return ret_val;
 }
 
 static VALUE
@@ -623,6 +646,7 @@ EVAL_node_inherit(CTX * restrict c,  NODE * restrict n, NODE * parent, node_disp
         ObjClass *parent_obj = (ObjClass*)parent_val.value.obj;
         ObjClass *child_obj = (ObjClass*)child_val.value.obj;
         table_add_all(&parent_obj->methods, &child_obj->methods);
+        child_obj->superclass = parent_obj;
         return (VALUE) {
             .type = NIL,
             .value.nil = 0,

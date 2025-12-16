@@ -72,6 +72,14 @@ static const struct NodeKind kind_node_for = {
     .dumper = DUMP_node_for,
 };
 
+static const struct NodeKind kind_node_clock = {
+    .default_dispatcher_name = "DISPATCH_node_clock",
+    .default_dispatcher = DISPATCH_node_clock,
+    .hash_func = HASH_node_clock,
+    .specializer = SPECIALIZE_node_clock,
+    .dumper = DUMP_node_clock,
+};
+
 static const struct NodeKind kind_node_print = {
     .default_dispatcher_name = "DISPATCH_node_print",
     .default_dispatcher = DISPATCH_node_print,
@@ -611,6 +619,25 @@ ALLOC_node_for(NODE * init, NODE * cond, NODE * inc, NODE * body, NODE * capture
 }
 
 NODE *
+ALLOC_node_clock(uint32_t _) {
+    NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_clock_struct));
+    _n->head.dispatcher = DISPATCH_node_clock;
+    _n->head.dispatcher_name = "DISPATCH_node_clock";
+    _n->head.kind = &kind_node_clock;
+    _n->head.parent = NULL;
+    _n->head.flags.has_hash_value = false;
+    _n->head.flags.is_specialized = false;
+    _n->head.flags.is_specializing = false;
+    _n->head.flags.is_dumping = false;
+    _n->head.flags.no_inline = false;
+    _n->u.node_clock._ = _;
+
+    OPTIMIZE(_n);
+    if (OPTION.record_all) code_repo_add(NULL, _n, false);
+    return _n;
+}
+
+NODE *
 ALLOC_node_print(NODE * arg) {
     NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_print_struct));
     _n->head.dispatcher = DISPATCH_node_print;
@@ -708,7 +735,7 @@ ALLOC_node_get_property(NODE * obj, char * name) {
 }
 
 NODE *
-ALLOC_node_get_super(NODE * obj, NODE * super_class, char * name) {
+ALLOC_node_get_super(NODE * obj, char * name) {
     NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_get_super_struct));
     _n->head.dispatcher = DISPATCH_node_get_super;
     _n->head.dispatcher_name = "DISPATCH_node_get_super";
@@ -720,10 +747,8 @@ ALLOC_node_get_super(NODE * obj, NODE * super_class, char * name) {
     _n->head.flags.is_dumping = false;
     _n->head.flags.no_inline = false;
     _n->u.node_get_super.obj = obj;
-    _n->u.node_get_super.super_class = super_class;
     _n->u.node_get_super.name = name;
     if (_n->u.node_get_super.obj) {_n->u.node_get_super.obj->head.parent = _n;}
-    if (_n->u.node_get_super.super_class) {_n->u.node_get_super.super_class->head.parent = _n;}
 
     OPTIMIZE(_n);
     if (OPTION.record_all) code_repo_add(NULL, _n, false);
@@ -882,7 +907,7 @@ ALLOC_node_invoke(NODE * instance, char * name, uint32_t arg_count, NODE * args)
 }
 
 NODE *
-ALLOC_node_super_invoke(NODE * instance, NODE * super_class, char * name, uint32_t arg_count, NODE * args) {
+ALLOC_node_super_invoke(NODE * instance, char * name, uint32_t arg_count, NODE * args) {
     NODE *_n = node_allocate(sizeof(struct NodeHead) + sizeof(struct node_super_invoke_struct));
     _n->head.dispatcher = DISPATCH_node_super_invoke;
     _n->head.dispatcher_name = "DISPATCH_node_super_invoke";
@@ -894,12 +919,10 @@ ALLOC_node_super_invoke(NODE * instance, NODE * super_class, char * name, uint32
     _n->head.flags.is_dumping = false;
     _n->head.flags.no_inline = false;
     _n->u.node_super_invoke.instance = instance;
-    _n->u.node_super_invoke.super_class = super_class;
     _n->u.node_super_invoke.name = name;
     _n->u.node_super_invoke.arg_count = arg_count;
     _n->u.node_super_invoke.args = args;
     if (_n->u.node_super_invoke.instance) {_n->u.node_super_invoke.instance->head.parent = _n;}
-    if (_n->u.node_super_invoke.super_class) {_n->u.node_super_invoke.super_class->head.parent = _n;}
 
 
     if (_n->u.node_super_invoke.args) {_n->u.node_super_invoke.args->head.parent = _n;}

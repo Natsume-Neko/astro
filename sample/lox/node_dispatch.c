@@ -92,6 +92,16 @@ DISPATCH_node_for(CTX * restrict c,  NODE * restrict n)
 }
 
 static VALUE
+DISPATCH_node_clock(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, 0);
+    VALUE v = EVAL_node_clock(c, n, n->u.node_clock._);
+    dispatch_info(c, n, 1);
+
+    return v;
+}
+
+static VALUE
 DISPATCH_node_print(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
@@ -145,7 +155,7 @@ static VALUE
 DISPATCH_node_get_super(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
-    VALUE v = EVAL_node_get_super(c, n, n->u.node_get_super.obj, n->u.node_get_super.obj->head.dispatcher, n->u.node_get_super.super_class, n->u.node_get_super.super_class->head.dispatcher, n->u.node_get_super.name);
+    VALUE v = EVAL_node_get_super(c, n, n->u.node_get_super.obj, n->u.node_get_super.obj->head.dispatcher, n->u.node_get_super.name);
     dispatch_info(c, n, 1);
 
     return v;
@@ -225,7 +235,7 @@ static VALUE
 DISPATCH_node_super_invoke(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, 0);
-    VALUE v = EVAL_node_super_invoke(c, n, n->u.node_super_invoke.instance, n->u.node_super_invoke.instance->head.dispatcher, n->u.node_super_invoke.super_class, n->u.node_super_invoke.super_class->head.dispatcher, n->u.node_super_invoke.name, n->u.node_super_invoke.arg_count, n->u.node_super_invoke.args, n->u.node_super_invoke.args->head.dispatcher);
+    VALUE v = EVAL_node_super_invoke(c, n, n->u.node_super_invoke.instance, n->u.node_super_invoke.instance->head.dispatcher, n->u.node_super_invoke.name, n->u.node_super_invoke.arg_count, n->u.node_super_invoke.args, n->u.node_super_invoke.args->head.dispatcher);
     dispatch_info(c, n, 1);
 
     return v;

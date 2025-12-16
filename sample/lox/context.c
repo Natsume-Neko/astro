@@ -185,6 +185,7 @@ ObjUpvalue* create_upvalue(CTX * c, VALUE *slot) {
 ObjClass* create_class(CTX * c, ObjString *name) {
     ObjClass* klass = (ObjClass*)allocate_object(c, sizeof(ObjClass), OBJ_CLASS);
     klass->name = name;
+    klass->superclass = NULL;
     init_table(&klass->methods);
     return klass;
 }

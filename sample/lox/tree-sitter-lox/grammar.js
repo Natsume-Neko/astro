@@ -161,6 +161,7 @@ module.exports = grammar({
     ),
 
     _expression: $ => choice(
+      $.clock_expression,
       $.assignment,
       $.logical_or,
       $.logical_and,
@@ -176,6 +177,12 @@ module.exports = grammar({
       $.super_invoke,
       $._primary
       // TODO: other expressions
+    ),
+
+    clock_expression: $ => seq(
+      "clock",
+      "(",
+      ")"
     ),
 
     assignment: $ => prec(1, seq(

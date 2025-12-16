@@ -100,6 +100,7 @@ typedef struct Table {
 typedef struct ObjClass {
     Obj obj;
     ObjString *name;
+    struct ObjClass *superclass;
     Table methods;
 } ObjClass;
 

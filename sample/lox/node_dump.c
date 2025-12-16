@@ -147,6 +147,19 @@ DUMP_node_for(FILE *fp, NODE *n, bool oneline)
 }
 
 static void
+DUMP_node_clock(FILE *fp, NODE *n, bool oneline)
+{
+    if (oneline) {
+        fprintf(fp, "(node_clock ");
+          fprintf(fp, "%u", n->u.node_clock._);
+        fprintf(fp, ")");
+  }
+  else {
+    // ...
+  }
+}
+
+static void
 DUMP_node_print(FILE *fp, NODE *n, bool oneline)
 {
     if (oneline) {
@@ -219,8 +232,6 @@ DUMP_node_get_super(FILE *fp, NODE *n, bool oneline)
     if (oneline) {
         fprintf(fp, "(node_get_super ");
           DUMP(fp, n->u.node_get_super.obj, oneline);;
-        fprintf(fp, " ");
-        DUMP(fp, n->u.node_get_super.super_class, oneline);;
         fprintf(fp, " ");
         fprintf(fp, "\"%s\"", n->u.node_get_super.name);
         fprintf(fp, ")");
@@ -345,8 +356,6 @@ DUMP_node_super_invoke(FILE *fp, NODE *n, bool oneline)
     if (oneline) {
         fprintf(fp, "(node_super_invoke ");
           DUMP(fp, n->u.node_super_invoke.instance, oneline);;
-        fprintf(fp, " ");
-        DUMP(fp, n->u.node_super_invoke.super_class, oneline);;
         fprintf(fp, " ");
         fprintf(fp, "\"%s\"", n->u.node_super_invoke.name);;
         fprintf(fp, " ");

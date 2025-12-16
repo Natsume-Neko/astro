@@ -16,6 +16,10 @@
           "named": true
         },
         {
+          "type": "clock_expression",
+          "named": true
+        },
+        {
           "type": "comparison",
           "named": true
         },
@@ -155,6 +159,10 @@
           "named": true
         },
         {
+          "type": "clock_expression",
+          "named": true
+        },
+        {
           "type": "comparison",
           "named": true
         },
@@ -237,6 +245,11 @@
     }
   },
   {
+    "type": "clock_expression",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "comparison",
     "named": true,
     "fields": {},
@@ -250,6 +263,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "clock_expression",
           "named": true
         },
         {
@@ -332,6 +349,10 @@
           "named": true
         },
         {
+          "type": "clock_expression",
+          "named": true
+        },
+        {
           "type": "comparison",
           "named": true
         },
@@ -408,6 +429,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "clock_expression",
           "named": true
         },
         {
@@ -490,6 +515,10 @@
           "named": true
         },
         {
+          "type": "clock_expression",
+          "named": true
+        },
+        {
           "type": "comparison",
           "named": true
         },
@@ -566,6 +595,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "clock_expression",
           "named": true
         },
         {
@@ -653,6 +686,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "clock_expression",
           "named": true
         },
         {
@@ -801,6 +838,10 @@
           "named": true
         },
         {
+          "type": "clock_expression",
+          "named": true
+        },
+        {
           "type": "comparison",
           "named": true
         },
@@ -885,6 +926,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "clock_expression",
           "named": true
         },
         {
@@ -991,6 +1036,10 @@
           "named": true
         },
         {
+          "type": "clock_expression",
+          "named": true
+        },
+        {
           "type": "comparison",
           "named": true
         },
@@ -1067,6 +1116,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "clock_expression",
           "named": true
         },
         {
@@ -1149,6 +1202,10 @@
           "named": true
         },
         {
+          "type": "clock_expression",
+          "named": true
+        },
+        {
           "type": "comparison",
           "named": true
         },
@@ -1228,6 +1285,10 @@
           "named": true
         },
         {
+          "type": "clock_expression",
+          "named": true
+        },
+        {
           "type": "comparison",
           "named": true
         },
@@ -1304,6 +1365,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "clock_expression",
           "named": true
         },
         {
@@ -1472,6 +1537,10 @@
           "named": true
         },
         {
+          "type": "clock_expression",
+          "named": true
+        },
+        {
           "type": "comparison",
           "named": true
         },
@@ -1548,6 +1617,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "clock_expression",
           "named": true
         },
         {
@@ -1630,6 +1703,10 @@
           "named": true
         },
         {
+          "type": "clock_expression",
+          "named": true
+        },
+        {
           "type": "comparison",
           "named": true
         },
@@ -1706,6 +1783,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "clock_expression",
           "named": true
         },
         {
@@ -1793,6 +1874,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "clock_expression",
           "named": true
         },
         {
@@ -1964,6 +2049,10 @@
   },
   {
     "type": "class",
+    "named": false
+  },
+  {
+    "type": "clock",
     "named": false
   },
   {
