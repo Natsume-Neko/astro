@@ -6,3 +6,5 @@ inputs:
     inputs:
       nixpkgs:
         follows: nixpkgs
+  dart-pkgs:
+    url: github:NixOS/nixpkgs/53951c0c1444e500585205e8b2510270b2ad188f

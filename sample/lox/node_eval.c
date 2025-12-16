@@ -646,6 +646,7 @@ EVAL_node_inherit(CTX * restrict c,  NODE * restrict n, NODE * parent, node_disp
         ObjClass *parent_obj = (ObjClass*)parent_val.value.obj;
         ObjClass *child_obj = (ObjClass*)child_val.value.obj;
         table_add_all(&parent_obj->methods, &child_obj->methods);
+        // TODO: super should resolve statically
         child_obj->superclass = parent_obj;
         return (VALUE) {
             .type = NIL,

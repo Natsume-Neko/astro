@@ -19,7 +19,10 @@
   };
 
   languages.lua.enable = true;
-  languages.dart.enable = true;
+  languages.dart = {
+    enable = true;
+    package = inputs.dart-pkgs.legacyPackages.${pkgs.system}.dart;
+  };
 
   packages = [ 
     pkgs.libyaml

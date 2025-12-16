@@ -15,8 +15,9 @@ module.exports = grammar({
     $.comment,
   ],
 
+  word: $ => $.identifier,
+
   rules: {
-    // TODO: add the actual grammar rules
     source_file: $ => repeat($._declaration),
 
     _declaration: $ => choice(
@@ -24,7 +25,6 @@ module.exports = grammar({
       $.function_declaration,
       $.var_declaration,
       $._statement
-      // todo: other declarations
     ),
 
     class_declaration: $ => seq(
@@ -185,14 +185,17 @@ module.exports = grammar({
       ")"
     ),
 
-    assignment: $ => prec(1, seq(
+    assignment: $ => prec.right(1, seq(
       choice(
         $.identifier,
-        $.dot
+        $.dot,
+        $.expression
       ),
       "=",
       $._expression
     )),
+
+    expression: $ => $._expression,
 
     logical_or: $ => prec.left(2, seq(
       $._expression,
@@ -347,9 +350,30 @@ module.exports = grammar({
 
     number: $ => /\d+/,
 
-    comment: ($) =>
-      token(
+    comment: ($) => token(
         choice(seq("//", /.*/), seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/")),
-      ),
+    ),
+
+    // _words: $ => choice(
+    //   "true",
+    //   "false",
+    //   "nil",
+    //   "this",
+    //   "super",
+    //   "class",
+    //   "fun",
+    //   "var",
+    //   "return",
+    //   "if",
+    //   "else",
+    //   "while",
+    //   "for",
+    //   "break",
+    //   "print",
+    //   "clock",
+    //   "and",
+    //   "or",
+    // ),
+
   }
 });

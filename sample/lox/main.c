@@ -643,6 +643,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
     } else if (strcmp(ts_node_type(cur_node), "clock_expression") == 0) {
         return ALLOC_node_clock(0);
     } else if (strcmp(ts_node_type(cur_node), "assignment") == 0) {
+        // TODO!: should not accept a + b = c
         TSNode child = ts_node_child(cur_node, 0);
         if (strcmp(ts_node_type(child), "identifier") == 0) {
             char* ident_name = get_text(source_code, child);
@@ -848,6 +849,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
     }
     else if (strcmp(ts_node_type(cur_node), "identifier") == 0) {
         char * ident_name = get_text(source_code, cur_node);
+        // TODO: forbid it to match to keywords
         int local_index = find_local(ident_name);
         if (local_index >= 0) {
             return ALLOC_node_ident_local(local_index);
@@ -948,8 +950,8 @@ main(int argc, char *argv[])
     TSNode root_node = ts_tree_root_node(tree);
 
     NODE *ast = parse(contents, c, root_node);
-    DUMP(stdout, ast, true);
-    printf("\n");
+    // DUMP(stdout, ast, true);
+    // printf("\n");
     OPTIMIZE(ast);
 
     // printf("result: %s\n", ((ObjString *)EVAL(c, ast).value.obj)->chars);

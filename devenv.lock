@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "dart-pkgs": {
+      "locked": {
+        "lastModified": 1621797987,
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "53951c0c1444e500585205e8b2510270b2ad188f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "53951c0c1444e500585205e8b2510270b2ad188f",
+        "type": "github"
+      }
+    },
     "devenv": {
       "locked": {
         "dir": "src/modules",
@@ -89,6 +104,7 @@
     },
     "root": {
       "inputs": {
+        "dart-pkgs": "dart-pkgs",
         "devenv": "devenv",
         "git-hooks": "git-hooks",
         "nixpkgs": "nixpkgs",
