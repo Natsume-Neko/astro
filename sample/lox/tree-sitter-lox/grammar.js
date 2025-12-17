@@ -347,7 +347,7 @@ module.exports = grammar({
 
     identifier: $ => /[a-zA-Z_][a-zA-Z0-9_]*/,
 
-    number: $ => /\d+/,
+    number: $ => /\d+(\.\d*)?|\.\d+/,
 
     comment: ($) => token(
         choice(seq("//", /.*/), seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/")),
