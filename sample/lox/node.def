@@ -271,7 +271,7 @@ node_print(CTX * restrict c, NODE * restrict n, NODE * restrict arg)
 {
     VALUE arg_val = EVAL_ARG(c, arg);
     if (arg_val.type == NUM) {
-        printf("%d\n", arg_val.value.num);
+        printf("%f\n", arg_val.value.num);
     } else if (arg_val.type == OBJ) {
         if (arg_val.value.obj->type == OBJ_STRING) {
             ObjString *str = (ObjString*)arg_val.value.obj;
