@@ -1121,7 +1121,7 @@
     },
     "number": {
       "type": "PATTERN",
-      "value": "\\d+"
+      "value": "\\d+(\\.\\d*)?|\\.\\d+"
     },
     "comment": {
       "type": "TOKEN",

@@ -53,7 +53,7 @@ node_eval.c: ../../lib/* node.def
 
 tree-sitter-lox/src/parser.c: tree-sitter-lox/grammar.js
 	cd tree-sitter-lox && \
-	/home/natsumeneko/workspace/astro/.devenv/state/cargo-install/bin/tree-sitter generate && \
+	../../../.devenv/state/cargo-install/bin/tree-sitter generate && \
 	cd ..
 
 clean: 
