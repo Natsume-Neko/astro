@@ -51,6 +51,8 @@ clang_node.s: node.c node_eval.c node_specialized.c
 node_eval.c: ../../lib/* node.def
 	ruby -I ../../lib -r astrogen -e 'ASTroGen.start []'
 
+# It works for devenv managed system, if you use normal system, install tree-sitter first, and change the 
+# ../../../.devenv/state/cargo-install/bin/tree-sitter to the path of your tree-sitter executable.
 tree-sitter-lox/src/parser.c: tree-sitter-lox/grammar.js
 	cd tree-sitter-lox && \
 	../../../.devenv/state/cargo-install/bin/tree-sitter generate && \
