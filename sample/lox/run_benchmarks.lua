@@ -66,9 +66,9 @@ local function run_benchmark(path)
   }
 end
 
-local function fmt_time(ms)
-  if not ms then return "n/a" end
-  return string.format("%.3fs", ms / 1000)
+local function fmt_time(s)
+  if not s then return "n/a" end
+  return string.format("%.3fs", s)
 end
 
 local function printf(fmt, ...)
