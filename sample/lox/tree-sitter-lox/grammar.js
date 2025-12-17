@@ -243,7 +243,6 @@ module.exports = grammar({
       choice(
         "*",
         "/",
-        "mod",
       ),
       $._expression
     )),

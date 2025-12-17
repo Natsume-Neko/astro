@@ -733,8 +733,6 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             return ALLOC_node_div(lhs, rhs);
         } else if (strcmp(op, "*") == 0) {
             return ALLOC_node_mul(lhs, rhs);
-        } else if (strcmp(op, "mod") == 0) {
-            return ALLOC_node_mod(lhs, rhs);
         } else {
             printf("NOT MATCHED");
             exit(1); // TODO: Error handling, add mod

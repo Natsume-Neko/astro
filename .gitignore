@@ -23,6 +23,7 @@ sample/lox/clang_lox
 sample/lox/clang_lox_g
 sample/lox/clang_lox_noop
 sample/lox/clang_lox_sanitize
+sample/lox/clang_lox_release
 sample/lox/node.s
 sample/lox/clang_node.s
 sample/lox/lox

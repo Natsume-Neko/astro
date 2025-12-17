@@ -42,32 +42,32 @@ hash_uint32(uint32_t ui)
     return x;
 }
 
-// static node_hash_t
-// hash_uint64(uint64_t ui)
-// {
-//     node_hash_t x = (node_hash_t)ui;
+static node_hash_t
+hash_uint64(uint64_t ui)
+{
+    node_hash_t x = (node_hash_t)ui;
 
-//     x ^= x >> 33;
-//     x *= 0xff51afd7ed558ccdULL;
-//     x ^= x >> 33;
-//     x *= 0xc4ceb9fe1a85ec53ULL;
-//     x ^= x >> 33;
+    x ^= x >> 33;
+    x *= 0xff51afd7ed558ccdULL;
+    x ^= x >> 33;
+    x *= 0xc4ceb9fe1a85ec53ULL;
+    x ^= x >> 33;
 
-//     return x;
-// }
+    return x;
+}
 
-// static node_hash_t
-// hash_double(double d)
-// {
-//     if (d == 0.0) {
-//         d = 0.0;
-//     }
+static node_hash_t
+hash_double(double d)
+{
+    if (d == 0.0) {
+        d = 0.0;
+    }
 
-//     uint64_t bits;
-//     memcpy(&bits, &d, sizeof(bits));
+    uint64_t bits;
+    memcpy(&bits, &d, sizeof(bits));
 
-//     return hash_uint64(bits);
-// }
+    return hash_uint64(bits);
+}
 
 static node_hash_t
 hash_bool(bool b)
