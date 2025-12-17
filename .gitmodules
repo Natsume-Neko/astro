@@ -4,3 +4,9 @@
 [submodule "sample/lox/tree-sitter"]
 	path = sample/lox/tree-sitter
 	url = git@github.com:tree-sitter/tree-sitter.git
+[submodule "sample/lox/craftinginterpreters"]
+	path = sample/lox/craftinginterpreters
+	url = https://github.com/Natsume-Neko/craftinginterpreters
+[submodule "sample/lox/loxcraft"]
+	path = sample/lox/loxcraft
+	url = https://github.com/Natsume-Neko/loxcraft
