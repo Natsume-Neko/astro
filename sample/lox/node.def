@@ -259,7 +259,7 @@ NODE_DEF
 node_clock(CTX * restrict c, NODE * restrict n, uint32_t _)
 {
     clock_t now = clock();
-    int32_t millis = (int32_t)((now * 1000) / CLOCKS_PER_SEC);
+    double millis = now / CLOCKS_PER_SEC;
     return (VALUE) {
         .type = NUM,
         .value.num = millis,
@@ -271,7 +271,7 @@ node_print(CTX * restrict c, NODE * restrict n, NODE * restrict arg)
 {
     VALUE arg_val = EVAL_ARG(c, arg);
     if (arg_val.type == NUM) {
-        printf("%f\n", arg_val.value.num);
+        printf("%g\n", arg_val.value.num);
     } else if (arg_val.type == OBJ) {
         if (arg_val.value.obj->type == OBJ_STRING) {
             ObjString *str = (ObjString*)arg_val.value.obj;
