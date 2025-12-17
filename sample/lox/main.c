@@ -375,7 +375,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         if (get_local_depth() != 0) {
             add_local(ident_name);
         }
-        NODE * klass = ALLOC_node_obj_class(ident_name);
+        NODE * klass = ALLOC_node_obj_class(copy_string(c, ident_name, strlen(ident_name)));
         int body_start = 3;
         bool is_inherit = false;
         if (strcmp(ts_node_type(ts_node_child(cur_node, 2)), "<") == 0) {
@@ -406,11 +406,11 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
                 if (upvalue != -1) {
                     parent = ALLOC_node_ident_upvalue(upvalue);
                 } else {
-                    parent = ALLOC_node_ident_global(parent_name);
+                    parent = ALLOC_node_ident_global(copy_string(c, parent_name, strlen(parent_name)));
                 }
             }
             if (get_local_depth() == 0) {
-                nodes[0] = ALLOC_node_inherit(parent, ALLOC_node_ident_global(ident_name));
+                nodes[0] = ALLOC_node_inherit(parent, ALLOC_node_ident_global(copy_string(c, ident_name, strlen(ident_name))));
             } else {
                 nodes[0] = ALLOC_node_inherit(parent, ALLOC_node_ident_local(get_local_count() - 1));
             }
@@ -459,13 +459,13 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             NODE* closure = ALLOC_node_obj_closure(function, upvalue_seq);
             pop_compile_state();
             if (get_local_depth() == 0) {
-                nodes[i - body_start + 1] = ALLOC_node_method_declaration(method_name, closure, ALLOC_node_ident_global(ident_name));
+                nodes[i - body_start + 1] = ALLOC_node_method_declaration(copy_string(c, method_name, strlen(method_name)), closure, ALLOC_node_ident_global(copy_string(c, ident_name, strlen(ident_name))));
             } else {
-                nodes[i - body_start + 1] = ALLOC_node_method_declaration(method_name, closure, ALLOC_node_ident_local(get_local_count() - 1));
+                nodes[i - body_start + 1] = ALLOC_node_method_declaration(copy_string(c, method_name, strlen(method_name)), closure, ALLOC_node_ident_local(get_local_count() - 1));
             }
         }
         if (get_local_depth() == 0) {
-            outer_nodes[0] = ALLOC_node_var_declaration_global(ident_name, klass);
+            outer_nodes[0] = ALLOC_node_var_declaration_global(copy_string(c, ident_name, strlen(ident_name)), klass);
         } else {
             outer_nodes[0] = ALLOC_node_var_declaration_local(get_local_count() - 1, klass);
         }
@@ -516,7 +516,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         pop_compile_state();
 
         if (get_local_depth() == 0) {
-            return ALLOC_node_var_declaration_global(ident_name, closure);
+            return ALLOC_node_var_declaration_global(copy_string(c, ident_name, strlen(ident_name)), closure);
         } else {
             return ALLOC_node_var_declaration_local(get_local_count() - 1, closure);
         }
@@ -529,7 +529,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             init = parse(source_code, c, ts_node_child(cur_node, 3));
         }
         if (get_local_depth() == 0) {
-            return ALLOC_node_var_declaration_global(ident_name, init);
+            return ALLOC_node_var_declaration_global(copy_string(c, ident_name, strlen(ident_name)), init);
         } else {
             add_local(ident_name);
             return ALLOC_node_var_declaration_local(get_local_count() - 1, init);
@@ -657,7 +657,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             if (upvalue != -1) {
                 return ALLOC_node_assignment_upvalue(upvalue, value);
             }
-            return ALLOC_node_assignment_global(ident_name, value);
+            return ALLOC_node_assignment_global(copy_string(c, ident_name, strlen(ident_name)), value);
         } else if (strcmp(ts_node_type(child), "dot") == 0) {
             TSNode expr_child = ts_node_child(child, 0);
             NODE * expr = parse(source_code, c, expr_child);
@@ -665,7 +665,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             char* ident_name = get_text(source_code, ident_child);
             TSNode value_child = ts_node_child(cur_node, 2);
             NODE * value = parse(source_code, c, value_child);
-            return ALLOC_node_set_property(expr, ident_name, value);
+            return ALLOC_node_set_property(expr, copy_string(c, ident_name, strlen(ident_name)), value);
         } else if (strcmp(ts_node_type(child), "this") == 0) {
             printf(
                 "Cannot assign to 'this'\n At position: %d, %d\n",
@@ -766,7 +766,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         NODE * expr = parse(source_code, c, expr_child);
         TSNode ident_child = ts_node_child(cur_node, 2);
         char* ident_name = get_text(source_code, ident_child);
-        return ALLOC_node_get_property(expr, ident_name);
+        return ALLOC_node_get_property(expr, copy_string(c, ident_name, strlen(ident_name)));
     } else if (strcmp(ts_node_type(cur_node), "super_dot") == 0) {
         if (current_class == NULL || !current_class->has_superclass) {
             printf(
@@ -795,7 +795,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
                 exit(1); // TODO: Error handling
             }
         }
-        return ALLOC_node_get_super(this_instance, method_name);
+        return ALLOC_node_get_super(this_instance, copy_string(c, method_name, strlen(method_name)));
     } else if (strcmp(ts_node_type(cur_node), "invoke") == 0) {
         TSNode instance_child = ts_node_child(cur_node, 0);
         NODE * instance = parse(source_code, c, instance_child);
@@ -808,7 +808,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             params[i] = ALLOC_node_args(i + 1, parse(source_code, c, child));
         }
         NODE * seq = generate_seq(params, params_count);
-        return ALLOC_node_invoke(instance, method_name, params_count, seq);
+        return ALLOC_node_invoke(instance, copy_string(c, method_name, strlen(method_name)), params_count, seq);
     } else if (strcmp(ts_node_type(cur_node), "super_invoke") == 0) {
         if (current_class == NULL || !current_class->has_superclass) {
             printf(
@@ -843,7 +843,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             params[i] = ALLOC_node_args(i + 1, parse(source_code, c, child));
         }
         NODE * seq = generate_seq(params, params_count);
-        return ALLOC_node_super_invoke(this_instance, method_name, params_count, seq);
+        return ALLOC_node_super_invoke(this_instance, copy_string(c, method_name, strlen(method_name)), params_count, seq);
     }
     else if (strcmp(ts_node_type(cur_node), "identifier") == 0) {
         char * ident_name = get_text(source_code, cur_node);
@@ -856,7 +856,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         if (upvalue != -1) {
             return ALLOC_node_ident_upvalue(upvalue);
         }
-        return ALLOC_node_ident_global(ident_name);
+        return ALLOC_node_ident_global(copy_string(c, ident_name, strlen(ident_name)));
     } else if (strcmp(ts_node_type(cur_node), "this") == 0) {
         if (current_class == NULL) {
             printf(
@@ -899,7 +899,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         return ALLOC_node_num(atof(str));
     } else if (strcmp(ts_node_type(cur_node), "string_holder") == 0) {
         char * str = get_text(source_code, ts_node_child(cur_node, 1));
-        return ALLOC_node_obj_string(str);
+        return ALLOC_node_obj_string(copy_string(c, str, strlen(str)));
     } else if (strcmp(ts_node_type(cur_node), "nil") == 0) {
         return ALLOC_node_nil(0);
     } else if (strcmp(ts_node_type(cur_node), "true") == 0) {

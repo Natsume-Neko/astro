@@ -124,11 +124,10 @@ node_set_capture(CTX * restrict c, NODE * restrict n, uint32_t index, uint32_t i
 }
 
 NODE_DEF
-node_var_declaration_global(CTX * restrict c, NODE * restrict n, char * restrict ident, NODE * restrict init)
+node_var_declaration_global(CTX * restrict c, NODE * restrict n, ObjString * restrict ident, NODE * restrict init)
 {
-    ObjString* str = take_string(c, ident, strlen(ident));
     VALUE init_val = EVAL_ARG(c, init);
-    table_set(c->globals, str, init_val);
+    table_set(c->globals, ident, init_val);
     return (VALUE) {
         .type = NIL,
         .value.nil = 0,
@@ -338,25 +337,24 @@ node_expr_stmt(CTX * restrict c, NODE * restrict n, NODE * restrict expr)
 }
 
 NODE_DEF
-node_get_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char * restrict name)
+node_get_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, ObjString * restrict name)
 {
     VALUE obj_val = EVAL_ARG(c, obj);
     if (check_instance(obj_val)) {
         ObjInstance *instance = (ObjInstance*)obj_val.value.obj;
-        ObjString *str = take_string(c, name, strlen(name));
         VALUE val;
-        if (table_get(&instance->fields, str, &val)) {
+        if (table_get(&instance->fields, name, &val)) {
             return val;
         } else {
             ObjClass *klass = instance->klass;
-            if (table_get(&klass->methods, str, &val)) {
+            if (table_get(&klass->methods, name, &val)) {
                 Obj *bound = (Obj*)create_bound_method(c, obj_val, (ObjClosure*)val.value.obj);
                 return (VALUE) {
                     .type = OBJ,
                     .value.obj = bound
                 };
             }
-            printf("Cannot find the property: %s, in instance: %s\n", name, klass->name->chars);
+            printf("Cannot find the property: %s, in instance: %s\n", name->chars, klass->name->chars);
             exit(1); // TODO: Error handling
         }
     } else {
@@ -366,7 +364,7 @@ node_get_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char
 }
 
 NODE_DEF
-node_get_super(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char * restrict name)
+node_get_super(CTX * restrict c, NODE * restrict n, NODE * restrict obj, ObjString * restrict name)
 {
     VALUE obj_val = EVAL_ARG(c, obj);
     if (!check_instance(obj_val)) {
@@ -379,29 +377,27 @@ node_get_super(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char * 
         printf("Cannot find the superclass for get_super\n");
         exit(1); // TODO: Error handling
     }
-    ObjString *str = take_string(c, name, strlen(name));
     VALUE val;
-    if (table_get(&super_class_obj->methods, str, &val)) {
+    if (table_get(&super_class_obj->methods, name, &val)) {
         Obj* bound = (Obj*)create_bound_method(c, obj_val, (ObjClosure*)val.value.obj);
         return (VALUE) {
             .type = OBJ,
             .value.obj = bound
         };
     } else {
-        printf("Cannot find the property: %s, in super class: %s\n", name, super_class_obj->name->chars);
+        printf("Cannot find the property: %s, in super class: %s\n", name->chars, super_class_obj->name->chars);
         exit(1); // TODO: Error handling
     }
 }
 
 NODE_DEF
-node_set_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char * restrict name, NODE * restrict value)
+node_set_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, ObjString * restrict name, NODE * restrict value)
 {
     VALUE obj_val = EVAL_ARG(c, obj);
     if (check_instance(obj_val)) {
         ObjInstance *instance = (ObjInstance*)obj_val.value.obj;
-        ObjString *str = take_string(c, name, strlen(name));
         VALUE value_val = EVAL_ARG(c, value);
-        table_set(&instance->fields, str, value_val);
+        table_set(&instance->fields, name, value_val);
         return value_val;
     } else {
         printf("Must set to an instance!\n");
@@ -410,13 +406,12 @@ node_set_property(CTX * restrict c, NODE * restrict n, NODE * restrict obj, char
 }
 
 NODE_DEF
-node_method_declaration(CTX * restrict c, NODE * restrict n, char * restrict name, NODE * restrict body, NODE * restrict klass)
+node_method_declaration(CTX * restrict c, NODE * restrict n, ObjString * restrict name, NODE * restrict body, NODE * restrict klass)
 {
     VALUE klass_val = EVAL_ARG(c, klass);
     ObjClass *klass_obj = (ObjClass*)klass_val.value.obj;
     VALUE body_val = EVAL_ARG(c, body);
-    ObjString *str = take_string(c, name, strlen(name));
-    table_set(&(klass_obj->methods), str, body_val);
+    table_set(&(klass_obj->methods), name, body_val);
     return (VALUE) {
         .type = NIL,
         .value.nil = 0,
@@ -424,14 +419,13 @@ node_method_declaration(CTX * restrict c, NODE * restrict n, char * restrict nam
 }
 
 NODE_DEF
-node_ident_global(CTX * restrict c, NODE * restrict n, char * restrict ident)
+node_ident_global(CTX * restrict c, NODE * restrict n, ObjString * restrict ident)
 {
-    ObjString* str = take_string(c, ident, strlen(ident));
     VALUE val;
-    if (table_get(c->globals, str, &val)) {
+    if (table_get(c->globals, ident, &val)) {
         return val;
     } else {
-        printf("Cannot find the variable: %s, in GLOBAL\n", ident);
+        printf("Cannot find the variable: %s, in GLOBAL\n", ident->chars);
         exit(1); // TODO: Error handling
     }
 }
@@ -548,16 +542,15 @@ node_call(CTX * restrict c, NODE * restrict n, NODE * restrict callee, uint32_t 
 }
 
 NODE_DEF
-node_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance, char * restrict name, uint32_t arg_count, NODE * args)
+node_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance, ObjString * restrict name, uint32_t arg_count, NODE * args)
 {
     VALUE instance_val = EVAL_ARG(c, instance);
     if (check_instance(instance_val)) {
         ObjInstance *instance_obj = (ObjInstance*)instance_val.value.obj;
-        ObjString *str = take_string(c, name, strlen(name));
         VALUE method_val;
-        if (!table_get(&instance_obj->fields, str, &method_val)) {
-            if (!table_get(&instance_obj->klass->methods, str, &method_val)) {
-                printf("Cannot find the method: %s, in instance: %s\n", name, instance_obj->klass->name->chars);
+        if (!table_get(&instance_obj->fields, name, &method_val)) {
+            if (!table_get(&instance_obj->klass->methods, name, &method_val)) {
+                printf("Cannot find the method: %s, in instance: %s\n", name->chars, instance_obj->klass->name->chars);
                 exit(1); // TODO: Error handling
             }
         }
@@ -589,7 +582,7 @@ node_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance, char 
 }
 
 NODE_DEF
-node_super_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance, char * restrict name, uint32_t arg_count, NODE * args)
+node_super_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance, ObjString * restrict name, uint32_t arg_count, NODE * args)
 {
     VALUE instance_val = EVAL_ARG(c, instance);
     if (check_instance(instance_val)) {
@@ -599,10 +592,9 @@ node_super_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance,
             printf("Cannot find the superclass for invoke\n");
             exit(1); // TODO: Error handling
         }
-        ObjString *str = take_string(c, name, strlen(name));
         VALUE method_val;
-        if (!table_get(&super_class_obj->methods, str, &method_val)) {
-            printf("Cannot find the method: %s, in super class: %s\n", name, super_class_obj->name->chars);
+        if (!table_get(&super_class_obj->methods, name, &method_val)) {
+            printf("Cannot find the method: %s, in super class: %s\n", name->chars, super_class_obj->name->chars);
             exit(1); // TODO: Error handling
         }
         ObjClosure *closure = (ObjClosure*)method_val.value.obj;
@@ -676,9 +668,9 @@ node_bool(CTX * restrict c, NODE * restrict n, bool b)
 }
 
 NODE_DEF
-node_obj_string(CTX * restrict c, NODE * restrict n, char * restrict str)
+node_obj_string(CTX * restrict c, NODE * restrict n, ObjString * restrict str)
 {
-    Obj *string = (Obj*)take_string(c, str, strlen(str));
+    Obj *string = (Obj*)str;
     return (VALUE) {
         .type = OBJ,
         .value.obj = string
@@ -686,10 +678,9 @@ node_obj_string(CTX * restrict c, NODE * restrict n, char * restrict str)
 }
 
 NODE_DEF
-node_obj_class(CTX * restrict c, NODE * restrict n, char * restrict str)
+node_obj_class(CTX * restrict c, NODE * restrict n, ObjString * restrict str)
 {
-    ObjString *class_name = take_string(c, str, strlen(str));
-    Obj *class = (Obj*)create_class(c, class_name);
+    Obj *class = (Obj*)create_class(c, str);
     return (VALUE) {
         .type = OBJ,
         .value.obj = class
@@ -755,13 +746,12 @@ node_nil(CTX * restrict c, NODE * restrict n, uint32_t _)
 }
 
 NODE_DEF
-node_assignment_global(CTX * restrict c, NODE * restrict n, char * restrict ident, NODE * restrict value)
+node_assignment_global(CTX * restrict c, NODE * restrict n, ObjString * restrict ident, NODE * restrict value)
 {
-    ObjString* str = take_string(c, ident, strlen(ident));
     VALUE value_val = EVAL_ARG(c, value);
     VALUE dummy;
-    if (table_get(c->globals, str, &dummy)) {
-        table_set(c->globals, str, value_val);
+    if (table_get(c->globals, ident, &dummy)) {
+        table_set(c->globals, ident, value_val);
         return value_val;
     } else {
         printf("Cannot find the variable, in NODE_ASSIGNMENT_GLOBAL\n");

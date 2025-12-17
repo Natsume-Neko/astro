@@ -55,6 +55,8 @@ module ASTroGen
             "hash_cstr(#{val})"
           when 'char *'
             "hash_cstr(#{val})"
+          when 'ObjString *'
+            "hash_obj_string(#{val})"
           when 'struct builtin_func *'
             "hash_builtin_func(#{val})"
           when 'builtin_func_ptr'
@@ -84,6 +86,8 @@ module ASTroGen
             "        fprintf(fp, \"\\\"%s\\\"\", n->u.#{name}.#{self.name});"
           when 'char *'
             "        fprintf(fp, \"\\\"%s\\\"\", n->u.#{name}.#{self.name});"
+          when 'ObjString *'
+            "        fprintf(fp, \"\\\"%s\\\"\", n->u.#{name}.#{self.name}->chars);"
           when 'struct builtin_func *'
             "        fprintf(fp, \"bf:%s\", n->u.#{name}.#{self.name}->name);"
           when 'builtin_func_ptr'
@@ -115,6 +119,8 @@ module ASTroGen
             "    fprintf(fp, \"        \\\"%s\\\"\", n->u.#{name}.#{self.name});"
           when 'char *'
             "    fprintf(fp, \"        \\\"%s\\\"\", n->u.#{name}.#{self.name});"
+          when 'ObjString *'
+            "    fprintf(fp, \"        n->u.#{name}.#{self.name}\");"
           when 'struct builtin_func *'
             "    fprintf(fp, \"        %s\", \"n->u.#{name}.#{self.name}\");"
           when 'builtin_func_ptr'

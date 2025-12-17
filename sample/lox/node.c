@@ -28,17 +28,18 @@ hash_cstr(const char *s)
     return h;
 }
 
+
 static node_hash_t
 hash_uint32(uint32_t ui)
 {
     node_hash_t x = (node_hash_t)ui;
-
+    
     x ^= x >> 33;
     x *= 0xff51afd7ed558ccdULL;
     x ^= x >> 33;
     x *= 0xc4ceb9fe1a85ec53ULL;
     x ^= x >> 33;
-
+    
     return x;
 }
 
@@ -46,13 +47,13 @@ static node_hash_t
 hash_uint64(uint64_t ui)
 {
     node_hash_t x = (node_hash_t)ui;
-
+    
     x ^= x >> 33;
     x *= 0xff51afd7ed558ccdULL;
     x ^= x >> 33;
     x *= 0xc4ceb9fe1a85ec53ULL;
     x ^= x >> 33;
-
+    
     return x;
 }
 
@@ -62,11 +63,18 @@ hash_double(double d)
     if (d == 0.0) {
         d = 0.0;
     }
-
+    
     uint64_t bits;
     memcpy(&bits, &d, sizeof(bits));
-
+    
     return hash_uint64(bits);
+}
+
+static node_hash_t
+hash_obj_string(ObjString *s) {
+    node_hash_t cstr_hash = hash_cstr(s->chars);
+    node_hash_t len_hash = hash_uint32(s->length);
+    return hash_merge(cstr_hash, len_hash);
 }
 
 static node_hash_t
