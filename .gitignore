@@ -18,7 +18,19 @@ build
 .vscode
 
 perf*
-sample/lox/clang_lox*
+assets
+sample/lox/clang_lox
+sample/lox/clang_lox_g
+sample/lox/clang_lox_noop
+sample/lox/clang_lox_sanitize
+sample/lox/node.s
+sample/lox/clang_node.s
 sample/lox/lox
-sample/lox/bench.html
 sample/lox/node_specialized.c
+sample/lox/node_specialize.c
+sample/lox/node_alloc.c
+sample/lox/node_dispatch.c
+sample/lox/node_dump.c
+sample/lox/node_hash.c
+sample/lox/node_eval.c
+sample/lox/node_head.h
