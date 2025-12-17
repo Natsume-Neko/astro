@@ -259,7 +259,7 @@ NODE_DEF
 node_clock(CTX * restrict c, NODE * restrict n, uint32_t _)
 {
     clock_t now = clock();
-    double millis = (double)now / (double)CLOCKS_PER_SEC;
+    double millis = (double)now / CLOCKS_PER_SEC;
     return (VALUE) {
         .type = NUM,
         .value.num = millis,
