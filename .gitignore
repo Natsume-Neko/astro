@@ -18,3 +18,7 @@ build
 .vscode
 
 perf*
+sample/lox/clang_lox*
+sample/lox/lox
+sample/lox/bench.html
+sample/lox/node_specialized.c

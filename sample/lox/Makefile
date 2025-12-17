@@ -26,7 +26,7 @@ clang_lox_sanitize: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-l
              main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
 
 clang_lox_g: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
-	clang -I. $(optflags) -ggdb3 -Wall -g \
+	clang -I. $(optflags) -gdwarf -Wall -g \
             -o clang_lox_g \
              main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
 

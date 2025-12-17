@@ -1,30 +1,3 @@
-// (node_obj_class "Tree")
-static VALUE
-SD_fd6794bbbbb78cdd(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_obj_class(c, n, 
-        "Tree"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_var_declaration_global "Tree" (node_obj_class "Tree"))
-static inline VALUE SD_fd6794bbbbb78cdd(CTX *c, NODE *n);
-static VALUE
-SD_2ab688d267c8bd84(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_var_declaration_global(c, n, 
-        "Tree",
-        n->u.node_var_declaration_global.init,
-        SD_fd6794bbbbb78cdd
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
 // (node_nil 0)
 static VALUE
 SD_41792e3d035d1de8(CTX * restrict c,  NODE * restrict n)
@@ -37,491 +10,46 @@ SD_41792e3d035d1de8(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_ident_local 0)
+// (node_obj_class "Foo")
 static VALUE
-SD_ad99457c05bd9b02(CTX * restrict c,  NODE * restrict n)
+SD_4e60799901b2497f(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_local(c, n, 
-        0
+    VALUE v = EVAL_node_obj_class(c, n, 
+        "Foo"
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_ident_local 1)
+// (node_var_declaration_global "Foo" (node_obj_class "Foo"))
+static inline VALUE SD_4e60799901b2497f(CTX *c, NODE *n);
 static VALUE
-SD_e130827fd2f24ede(CTX * restrict c,  NODE * restrict n)
+SD_6e6984c5b9c08012(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_local(c, n, 
-        1
+    VALUE v = EVAL_node_var_declaration_global(c, n, 
+        "Foo",
+        n->u.node_var_declaration_global.init,
+        SD_4e60799901b2497f
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_set_property (node_ident_local 0) "item" (node_ident_local 1))
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
-static inline VALUE SD_e130827fd2f24ede(CTX *c, NODE *n);
+// (node_scope 0 (node_nil 0) (node_nil 0))
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
 static VALUE
-SD_a8b9e362c3b1c87b(CTX * restrict c,  NODE * restrict n)
+SD_52ca6a20591cad09(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_set_property(c, n, 
-        n->u.node_set_property.obj,
-        SD_ad99457c05bd9b02,
-        "item",
-        n->u.node_set_property.value,
-        SD_e130827fd2f24ede
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1)))
-static inline VALUE SD_a8b9e362c3b1c87b(CTX *c, NODE *n);
-static VALUE
-SD_125f83a49f977f1d(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_a8b9e362c3b1c87b
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_ident_local 2)
-static VALUE
-SD_6ad86f53a2b60719(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_local(c, n, 
-        2
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
-static inline VALUE SD_6ad86f53a2b60719(CTX *c, NODE *n);
-static VALUE
-SD_7277402fc8352cc(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_set_property(c, n, 
-        n->u.node_set_property.obj,
-        SD_ad99457c05bd9b02,
-        "depth",
-        n->u.node_set_property.value,
-        SD_6ad86f53a2b60719
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2)))
-static inline VALUE SD_7277402fc8352cc(CTX *c, NODE *n);
-static VALUE
-SD_70c9f24756c0e54e(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_7277402fc8352cc
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_num 0)
-static VALUE
-SD_b3867d200d39cfd2(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_num(c, n, 
-        0
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_gt (node_ident_local 2) (node_num 0))
-static inline VALUE SD_6ad86f53a2b60719(CTX *c, NODE *n);
-static inline VALUE SD_b3867d200d39cfd2(CTX *c, NODE *n);
-static VALUE
-SD_777b27b1bdf2663e(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_gt(c, n, 
-        n->u.node_gt.lhs,
-        SD_6ad86f53a2b60719,
-        n->u.node_gt.rhs,
-        SD_b3867d200d39cfd2
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_add (node_ident_local 1) (node_ident_local 1))
-static inline VALUE SD_e130827fd2f24ede(CTX *c, NODE *n);
-static inline VALUE SD_e130827fd2f24ede(CTX *c, NODE *n);
-static VALUE
-SD_bb8b1145b353bac1(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_add(c, n, 
-        n->u.node_add.lhs,
-        SD_e130827fd2f24ede,
-        n->u.node_add.rhs,
-        SD_e130827fd2f24ede
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1)))
-static inline VALUE SD_bb8b1145b353bac1(CTX *c, NODE *n);
-static VALUE
-SD_77885a41fb5ac7d9(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_var_declaration_local(c, n, 
-        3,
-        n->u.node_var_declaration_local.init,
-        SD_bb8b1145b353bac1
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_num 1)
-static VALUE
-SD_ef2d3a2c467c98a6(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_num(c, n, 
-        1
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_sub (node_ident_local 2) (node_num 1))
-static inline VALUE SD_6ad86f53a2b60719(CTX *c, NODE *n);
-static inline VALUE SD_ef2d3a2c467c98a6(CTX *c, NODE *n);
-static VALUE
-SD_f20c9454d6571f1a(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_sub(c, n, 
-        n->u.node_sub.lhs,
-        SD_6ad86f53a2b60719,
-        n->u.node_sub.rhs,
-        SD_ef2d3a2c467c98a6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))
-static inline VALUE SD_f20c9454d6571f1a(CTX *c, NODE *n);
-static VALUE
-SD_7eefe2306cfc707e(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_assignment_local(c, n, 
-        2,
-        n->u.node_assignment_local.value,
-        SD_f20c9454d6571f1a
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1))))
-static inline VALUE SD_7eefe2306cfc707e(CTX *c, NODE *n);
-static VALUE
-SD_c8819c6ac159c718(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_7eefe2306cfc707e
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_ident_global "Tree")
-static VALUE
-SD_5635ac1c07fdbc75(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_global(c, n, 
-        "Tree"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_ident_local 3)
-static VALUE
-SD_ba2bc6b70fa4bc70(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_local(c, n, 
-        3
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_sub (node_ident_local 3) (node_num 1))
-static inline VALUE SD_ba2bc6b70fa4bc70(CTX *c, NODE *n);
-static inline VALUE SD_ef2d3a2c467c98a6(CTX *c, NODE *n);
-static VALUE
-SD_b5de36afa5085ffd(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_sub(c, n, 
-        n->u.node_sub.lhs,
-        SD_ba2bc6b70fa4bc70,
-        n->u.node_sub.rhs,
-        SD_ef2d3a2c467c98a6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_args 1 (node_sub (node_ident_local 3) (node_num 1)))
-static inline VALUE SD_b5de36afa5085ffd(CTX *c, NODE *n);
-static VALUE
-SD_12d3d6781a1dc0b0(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_args(c, n, 
-        1,
-        n->u.node_args.val,
-        SD_b5de36afa5085ffd
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_args 2 (node_ident_local 2))
-static inline VALUE SD_6ad86f53a2b60719(CTX *c, NODE *n);
-static VALUE
-SD_52a7ee5d4f1d4d56(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_args(c, n, 
-        2,
-        n->u.node_args.val,
-        SD_6ad86f53a2b60719
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))
-static inline VALUE SD_12d3d6781a1dc0b0(CTX *c, NODE *n);
-static inline VALUE SD_52a7ee5d4f1d4d56(CTX *c, NODE *n);
-static VALUE
-SD_7ae5ea17199ab119(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_12d3d6781a1dc0b0,
-        n->u.node_seq.next,
-        SD_52a7ee5d4f1d4d56
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2))))
-static inline VALUE SD_5635ac1c07fdbc75(CTX *c, NODE *n);
-static inline VALUE SD_7ae5ea17199ab119(CTX *c, NODE *n);
-static VALUE
-SD_9e47f12cef1a7938(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_call(c, n, 
-        n->u.node_call.callee,
-        SD_5635ac1c07fdbc75,
-        2,
-        n->u.node_call.args,
-        SD_7ae5ea17199ab119
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
-static inline VALUE SD_9e47f12cef1a7938(CTX *c, NODE *n);
-static VALUE
-SD_554edd5e7b759b94(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_set_property(c, n, 
-        n->u.node_set_property.obj,
-        SD_ad99457c05bd9b02,
-        "left",
-        n->u.node_set_property.value,
-        SD_9e47f12cef1a7938
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2))))))
-static inline VALUE SD_554edd5e7b759b94(CTX *c, NODE *n);
-static VALUE
-SD_a1229998d7d32c06(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_554edd5e7b759b94
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_args 1 (node_ident_local 3))
-static inline VALUE SD_ba2bc6b70fa4bc70(CTX *c, NODE *n);
-static VALUE
-SD_16a666417179643f(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_args(c, n, 
-        1,
-        n->u.node_args.val,
-        SD_ba2bc6b70fa4bc70
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2)))
-static inline VALUE SD_16a666417179643f(CTX *c, NODE *n);
-static inline VALUE SD_52a7ee5d4f1d4d56(CTX *c, NODE *n);
-static VALUE
-SD_158d18dcd1959757(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_16a666417179643f,
-        n->u.node_seq.next,
-        SD_52a7ee5d4f1d4d56
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))
-static inline VALUE SD_5635ac1c07fdbc75(CTX *c, NODE *n);
-static inline VALUE SD_158d18dcd1959757(CTX *c, NODE *n);
-static VALUE
-SD_399f206627175366(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_call(c, n, 
-        n->u.node_call.callee,
-        SD_5635ac1c07fdbc75,
-        2,
-        n->u.node_call.args,
-        SD_158d18dcd1959757
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2)))))
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
-static inline VALUE SD_399f206627175366(CTX *c, NODE *n);
-static VALUE
-SD_e925c860f954da4e(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_set_property(c, n, 
-        n->u.node_set_property.obj,
-        SD_ad99457c05bd9b02,
-        "right",
-        n->u.node_set_property.value,
-        SD_399f206627175366
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))
-static inline VALUE SD_e925c860f954da4e(CTX *c, NODE *n);
-static VALUE
-SD_52cba6a555326ec8(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_e925c860f954da4e
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2)))))))
-static inline VALUE SD_a1229998d7d32c06(CTX *c, NODE *n);
-static inline VALUE SD_52cba6a555326ec8(CTX *c, NODE *n);
-static VALUE
-SD_f8c7b7ae3a7267aa(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_a1229998d7d32c06,
-        n->u.node_seq.next,
-        SD_52cba6a555326ec8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))
-static inline VALUE SD_c8819c6ac159c718(CTX *c, NODE *n);
-static inline VALUE SD_f8c7b7ae3a7267aa(CTX *c, NODE *n);
-static VALUE
-SD_e512923089ec70b3(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_c8819c6ac159c718,
-        n->u.node_seq.next,
-        SD_f8c7b7ae3a7267aa
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2)))))))))
-static inline VALUE SD_77885a41fb5ac7d9(CTX *c, NODE *n);
-static inline VALUE SD_e512923089ec70b3(CTX *c, NODE *n);
-static VALUE
-SD_372c6367efc52b5a(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_77885a41fb5ac7d9,
-        n->u.node_seq.next,
-        SD_e512923089ec70b3
+    VALUE v = EVAL_node_scope(c, n, 
+        0,
+        n->u.node_scope.body,
+        SD_41792e3d035d1de8,
+        n->u.node_scope.capture,
+        SD_41792e3d035d1de8
     );
     dispatch_info(c, n, true);
     return v;
@@ -540,17 +68,17 @@ SD_ef992ee6a9bb06a1(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0))
-static inline VALUE SD_372c6367efc52b5a(CTX *c, NODE *n);
+// (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0))
+static inline VALUE SD_52ca6a20591cad09(CTX *c, NODE *n);
 static inline VALUE SD_ef992ee6a9bb06a1(CTX *c, NODE *n);
 static VALUE
-SD_d82e2f5ad026c33e(CTX * restrict c,  NODE * restrict n)
+SD_63160d55b3d8d9f2(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_scope(c, n, 
         1,
         n->u.node_scope.body,
-        SD_372c6367efc52b5a,
+        SD_52ca6a20591cad09,
         n->u.node_scope.capture,
         SD_ef992ee6a9bb06a1
     );
@@ -558,281 +86,32 @@ SD_d82e2f5ad026c33e(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_set_property (node_ident_local 0) "left" (node_nil 0))
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+// (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0)
+static inline VALUE SD_63160d55b3d8d9f2(CTX *c, NODE *n);
 static VALUE
-SD_383d1a4e6f3af744(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_set_property(c, n, 
-        n->u.node_set_property.obj,
-        SD_ad99457c05bd9b02,
-        "left",
-        n->u.node_set_property.value,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0)))
-static inline VALUE SD_383d1a4e6f3af744(CTX *c, NODE *n);
-static VALUE
-SD_83dc5488c31841d6(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_383d1a4e6f3af744
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_set_property (node_ident_local 0) "right" (node_nil 0))
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static VALUE
-SD_114fda49dd9e94cc(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_set_property(c, n, 
-        n->u.node_set_property.obj,
-        SD_ad99457c05bd9b02,
-        "right",
-        n->u.node_set_property.value,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))
-static inline VALUE SD_114fda49dd9e94cc(CTX *c, NODE *n);
-static VALUE
-SD_6521948db1e4234e(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_114fda49dd9e94cc
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0))))
-static inline VALUE SD_83dc5488c31841d6(CTX *c, NODE *n);
-static inline VALUE SD_6521948db1e4234e(CTX *c, NODE *n);
-static VALUE
-SD_79403ca2f8304241(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_83dc5488c31841d6,
-        n->u.node_seq.next,
-        SD_6521948db1e4234e
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))
-static inline VALUE SD_79403ca2f8304241(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static VALUE
-SD_cb8779d37fda8405(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_scope(c, n, 
-        0,
-        n->u.node_scope.body,
-        SD_79403ca2f8304241,
-        n->u.node_scope.capture,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0)))
-static inline VALUE SD_777b27b1bdf2663e(CTX *c, NODE *n);
-static inline VALUE SD_d82e2f5ad026c33e(CTX *c, NODE *n);
-static inline VALUE SD_cb8779d37fda8405(CTX *c, NODE *n);
-static VALUE
-SD_cdb0b29ba5018f08(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_if(c, n, 
-        n->u.node_if.cond,
-        SD_777b27b1bdf2663e,
-        n->u.node_if.then_node,
-        SD_d82e2f5ad026c33e,
-        n->u.node_if.else_node,
-        SD_cb8779d37fda8405
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))))
-static inline VALUE SD_70c9f24756c0e54e(CTX *c, NODE *n);
-static inline VALUE SD_cdb0b29ba5018f08(CTX *c, NODE *n);
-static VALUE
-SD_3188006b5939c7b(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_70c9f24756c0e54e,
-        n->u.node_seq.next,
-        SD_cdb0b29ba5018f08
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0)))))
-static inline VALUE SD_125f83a49f977f1d(CTX *c, NODE *n);
-static inline VALUE SD_3188006b5939c7b(CTX *c, NODE *n);
-static VALUE
-SD_64c78f36552593da(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_125f83a49f977f1d,
-        n->u.node_seq.next,
-        SD_3188006b5939c7b
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))))) (node_nil 0))
-static inline VALUE SD_64c78f36552593da(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static VALUE
-SD_246e982e2ed0a8b8(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_scope(c, n, 
-        0,
-        n->u.node_scope.body,
-        SD_64c78f36552593da,
-        n->u.node_scope.capture,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_set_capture 2 0)
-static VALUE
-SD_c576ccdc8a4b0ac0(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_set_capture(c, n, 
-        2,
-        0
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_set_capture 1 0)
-static VALUE
-SD_dca30996f51e2988(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_set_capture(c, n, 
-        1,
-        0
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_set_capture 1 0) (node_set_capture 0 0))
-static inline VALUE SD_dca30996f51e2988(CTX *c, NODE *n);
-static inline VALUE SD_ef992ee6a9bb06a1(CTX *c, NODE *n);
-static VALUE
-SD_def2b7baebc07d39(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_dca30996f51e2988,
-        n->u.node_seq.next,
-        SD_ef992ee6a9bb06a1
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_set_capture 2 0) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))
-static inline VALUE SD_c576ccdc8a4b0ac0(CTX *c, NODE *n);
-static inline VALUE SD_def2b7baebc07d39(CTX *c, NODE *n);
-static VALUE
-SD_353b7bbdaaaed64d(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_c576ccdc8a4b0ac0,
-        n->u.node_seq.next,
-        SD_def2b7baebc07d39
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_scope 3 (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))))) (node_nil 0)) (node_seq (node_set_capture 2 0) (node_seq (node_set_capture 1 0) (node_set_capture 0 0))))
-static inline VALUE SD_246e982e2ed0a8b8(CTX *c, NODE *n);
-static inline VALUE SD_353b7bbdaaaed64d(CTX *c, NODE *n);
-static VALUE
-SD_40d0c82d15510c36(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_scope(c, n, 
-        3,
-        n->u.node_scope.body,
-        SD_246e982e2ed0a8b8,
-        n->u.node_scope.capture,
-        SD_353b7bbdaaaed64d
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_obj_function 2 (node_scope 3 (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))))) (node_nil 0)) (node_seq (node_set_capture 2 0) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) 0)
-static inline VALUE SD_40d0c82d15510c36(CTX *c, NODE *n);
-static VALUE
-SD_1ee838c48d798c37(CTX * restrict c,  NODE * restrict n)
+SD_4c9a3a330b40f7cd(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_obj_function(c, n, 
-        2,
+        0,
         n->u.node_obj_function.body,
-        SD_40d0c82d15510c36,
+        SD_63160d55b3d8d9f2,
         0
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_obj_closure (node_obj_function 2 (node_scope 3 (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))))) (node_nil 0)) (node_seq (node_set_capture 2 0) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) 0) (node_nil 0))
-static inline VALUE SD_1ee838c48d798c37(CTX *c, NODE *n);
+// (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0))
+static inline VALUE SD_4c9a3a330b40f7cd(CTX *c, NODE *n);
 static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
 static VALUE
-SD_1b69edeb0f03d531(CTX * restrict c,  NODE * restrict n)
+SD_d1dc2af30ab8217e(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_obj_closure(c, n, 
         n->u.node_obj_closure.function,
-        SD_1ee838c48d798c37,
+        SD_4c9a3a330b40f7cd,
         n->u.node_obj_closure.upvalues,
         SD_41792e3d035d1de8
     );
@@ -840,472 +119,1113 @@ SD_1b69edeb0f03d531(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_method_declaration "init" (node_obj_closure (node_obj_function 2 (node_scope 3 (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))))) (node_nil 0)) (node_seq (node_set_capture 2 0) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) 0) (node_nil 0)) (node_ident_global "Tree"))
-static inline VALUE SD_1b69edeb0f03d531(CTX *c, NODE *n);
-static inline VALUE SD_5635ac1c07fdbc75(CTX *c, NODE *n);
+// (node_ident_global "Foo")
 static VALUE
-SD_839c0e19729d5105(CTX * restrict c,  NODE * restrict n)
+SD_e33d57fe5df9e2d3(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_ident_global(c, n, 
+        "Foo"
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method0" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_a2e0a048fcae0a66(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_method_declaration(c, n, 
-        "init",
+        "method0",
         n->u.node_method_declaration.body,
-        SD_1b69edeb0f03d531,
+        SD_d1dc2af30ab8217e,
         n->u.node_method_declaration.klass,
-        SD_5635ac1c07fdbc75
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_get_property (node_ident_local 0) "left")
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
+// (node_method_declaration "method1" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_793dbbe52b0ea309(CTX * restrict c,  NODE * restrict n)
+SD_a2dea2b1a82b0a4b(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_get_property(c, n, 
-        n->u.node_get_property.obj,
-        SD_ad99457c05bd9b02,
-        "left"
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method1",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0))
-static inline VALUE SD_793dbbe52b0ea309(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+// (node_method_declaration "method2" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_218e4020560555b4(CTX * restrict c,  NODE * restrict n)
+SD_a2fca1571b37e8ef(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_eq(c, n, 
-        n->u.node_eq.lhs,
-        SD_793dbbe52b0ea309,
-        n->u.node_eq.rhs,
-        SD_41792e3d035d1de8
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method2",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_get_property (node_ident_local 0) "item")
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
+// (node_method_declaration "method3" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_7dcacbcd1c5c5c9f(CTX * restrict c,  NODE * restrict n)
+SD_a31aa048c7e0091c(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_get_property(c, n, 
-        n->u.node_get_property.obj,
-        SD_ad99457c05bd9b02,
-        "item"
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method3",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_return (node_get_property (node_ident_local 0) "item"))
-static inline VALUE SD_7dcacbcd1c5c5c9f(CTX *c, NODE *n);
+// (node_method_declaration "method4" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_948b6ee0fd246c92(CTX * restrict c,  NODE * restrict n)
+SD_a618e45d90e6aa03(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_return(c, n, 
-        n->u.node_return.arg,
-        SD_7dcacbcd1c5c5c9f
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method4",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0))
-static inline VALUE SD_948b6ee0fd246c92(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+// (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_6abafd7a5bc2c1f5(CTX * restrict c,  NODE * restrict n)
+SD_a616e5774c29109e(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_scope(c, n, 
-        0,
-        n->u.node_scope.body,
-        SD_948b6ee0fd246c92,
-        n->u.node_scope.capture,
-        SD_41792e3d035d1de8
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method5",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0))
-static inline VALUE SD_218e4020560555b4(CTX *c, NODE *n);
-static inline VALUE SD_6abafd7a5bc2c1f5(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+// (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_97fd305412b2482e(CTX * restrict c,  NODE * restrict n)
+SD_a614e65c2f5b0ed0(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_if(c, n, 
-        n->u.node_if.cond,
-        SD_218e4020560555b4,
-        n->u.node_if.then_node,
-        SD_6abafd7a5bc2c1f5,
-        n->u.node_if.else_node,
-        SD_41792e3d035d1de8
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method6",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))
-static inline VALUE SD_793dbbe52b0ea309(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+// (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_460e5ee027a8f756(CTX * restrict c,  NODE * restrict n)
+SD_a662e75d840b8279(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_invoke(c, n, 
-        n->u.node_invoke.instance,
-        SD_793dbbe52b0ea309,
-        "check",
-        0,
-        n->u.node_invoke.args,
-        SD_41792e3d035d1de8
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method7",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0)))
-static inline VALUE SD_7dcacbcd1c5c5c9f(CTX *c, NODE *n);
-static inline VALUE SD_460e5ee027a8f756(CTX *c, NODE *n);
+// (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_6d48bc5bc342f3fd(CTX * restrict c,  NODE * restrict n)
+SD_a580e04bf5e58595(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_add(c, n, 
-        n->u.node_add.lhs,
-        SD_7dcacbcd1c5c5c9f,
-        n->u.node_add.rhs,
-        SD_460e5ee027a8f756
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method8",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_get_property (node_ident_local 0) "right")
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
+// (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_cb33f2435c1e78bc(CTX * restrict c,  NODE * restrict n)
+SD_a59ee16412e7dc9a(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_get_property(c, n, 
-        n->u.node_get_property.obj,
-        SD_ad99457c05bd9b02,
-        "right"
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method9",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))
-static inline VALUE SD_cb33f2435c1e78bc(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+// (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_3b801d7f8a4226b5(CTX * restrict c,  NODE * restrict n)
+SD_5a296da159a505f6(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_invoke(c, n, 
-        n->u.node_invoke.instance,
-        SD_cb33f2435c1e78bc,
-        "check",
-        0,
-        n->u.node_invoke.args,
-        SD_41792e3d035d1de8
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method10",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0)))
-static inline VALUE SD_6d48bc5bc342f3fd(CTX *c, NODE *n);
-static inline VALUE SD_3b801d7f8a4226b5(CTX *c, NODE *n);
+// (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_37403ca0ba67b119(CTX * restrict c,  NODE * restrict n)
+SD_5a276eac7b709b11(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_sub(c, n, 
-        n->u.node_sub.lhs,
-        SD_6d48bc5bc342f3fd,
-        n->u.node_sub.rhs,
-        SD_3b801d7f8a4226b5
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method11",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))))
-static inline VALUE SD_37403ca0ba67b119(CTX *c, NODE *n);
+// (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_d31cfd935353300c(CTX * restrict c,  NODE * restrict n)
+SD_5a256fa28bf43cf2(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_return(c, n, 
-        n->u.node_return.arg,
-        SD_37403ca0ba67b119
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method12",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_seq (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0)) (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0)))))
-static inline VALUE SD_97fd305412b2482e(CTX *c, NODE *n);
-static inline VALUE SD_d31cfd935353300c(CTX *c, NODE *n);
+// (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
 static VALUE
-SD_c82f7e8d84c597c9(CTX * restrict c,  NODE * restrict n)
+SD_459b4db36ec62dd4(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method13",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_5ba96a8afba19bb8(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method14",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_5ba769c30c32a786(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method15",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_5ba568c1ed0635ed(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method16",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_5a2b6ca4813aae3c(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method17",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_5b1965718c3c480f(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method18",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_5b17665a708016c7(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method19",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_6a106ee238a74850(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method20",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_6a126e2c69e02261(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method21",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_6bac637a96e50117(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method22",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_6bae625dc5c3e5ea(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method23",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_6ba0617cecff6bdb(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method24",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_6ba27f9023a2a424(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method25",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_6a2c67125c93a552(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method26",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_6a2e66f4bdc6376b(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method27",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_6a206bc7a2cae246(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method28",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))
+static inline VALUE SD_d1dc2af30ab8217e(CTX *c, NODE *n);
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static VALUE
+SD_6a026adafd820c9f(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_method_declaration(c, n, 
+        "method29",
+        n->u.node_method_declaration.body,
+        SD_d1dc2af30ab8217e,
+        n->u.node_method_declaration.klass,
+        SD_e33d57fe5df9e2d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))
+static inline VALUE SD_6a206bc7a2cae246(CTX *c, NODE *n);
+static inline VALUE SD_6a026adafd820c9f(CTX *c, NODE *n);
+static VALUE
+SD_c6c4ca2efc6d00a5(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_97fd305412b2482e,
+        SD_6a206bc7a2cae246,
         n->u.node_seq.next,
-        SD_d31cfd935353300c
+        SD_6a026adafd820c9f
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_scope 0 (node_seq (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0)) (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))))) (node_nil 0))
-static inline VALUE SD_c82f7e8d84c597c9(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+// (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))
+static inline VALUE SD_6a2e66f4bdc6376b(CTX *c, NODE *n);
+static inline VALUE SD_c6c4ca2efc6d00a5(CTX *c, NODE *n);
 static VALUE
-SD_b3e8b5e78b99cca(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_scope(c, n, 
-        0,
-        n->u.node_scope.body,
-        SD_c82f7e8d84c597c9,
-        n->u.node_scope.capture,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_scope 1 (node_scope 0 (node_seq (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0)) (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))))) (node_nil 0)) (node_set_capture 0 0))
-static inline VALUE SD_b3e8b5e78b99cca(CTX *c, NODE *n);
-static inline VALUE SD_ef992ee6a9bb06a1(CTX *c, NODE *n);
-static VALUE
-SD_effd0875a785b2b7(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_scope(c, n, 
-        1,
-        n->u.node_scope.body,
-        SD_b3e8b5e78b99cca,
-        n->u.node_scope.capture,
-        SD_ef992ee6a9bb06a1
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_obj_function 0 (node_scope 1 (node_scope 0 (node_seq (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0)) (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))))) (node_nil 0)) (node_set_capture 0 0)) 0)
-static inline VALUE SD_effd0875a785b2b7(CTX *c, NODE *n);
-static VALUE
-SD_119948506e759e6b(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_obj_function(c, n, 
-        0,
-        n->u.node_obj_function.body,
-        SD_effd0875a785b2b7,
-        0
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_seq (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0)) (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))))) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0))
-static inline VALUE SD_119948506e759e6b(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static VALUE
-SD_f4cb135ae377463a(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_obj_closure(c, n, 
-        n->u.node_obj_closure.function,
-        SD_119948506e759e6b,
-        n->u.node_obj_closure.upvalues,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_method_declaration "check" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_seq (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0)) (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))))) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Tree"))
-static inline VALUE SD_f4cb135ae377463a(CTX *c, NODE *n);
-static inline VALUE SD_5635ac1c07fdbc75(CTX *c, NODE *n);
-static VALUE
-SD_c3486eb6f0d617ed(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_method_declaration(c, n, 
-        "check",
-        n->u.node_method_declaration.body,
-        SD_f4cb135ae377463a,
-        n->u.node_method_declaration.klass,
-        SD_5635ac1c07fdbc75
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_method_declaration "init" (node_obj_closure (node_obj_function 2 (node_scope 3 (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))))) (node_nil 0)) (node_seq (node_set_capture 2 0) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) 0) (node_nil 0)) (node_ident_global "Tree")) (node_method_declaration "check" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_seq (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0)) (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))))) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Tree")))
-static inline VALUE SD_839c0e19729d5105(CTX *c, NODE *n);
-static inline VALUE SD_c3486eb6f0d617ed(CTX *c, NODE *n);
-static VALUE
-SD_976cdb581ddc27fe(CTX * restrict c,  NODE * restrict n)
+SD_47a57a9268d2a2c1(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_839c0e19729d5105,
+        SD_6a2e66f4bdc6376b,
         n->u.node_seq.next,
-        SD_c3486eb6f0d617ed
+        SD_c6c4ca2efc6d00a5
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_seq (node_nil 0) (node_seq (node_method_declaration "init" (node_obj_closure (node_obj_function 2 (node_scope 3 (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))))) (node_nil 0)) (node_seq (node_set_capture 2 0) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) 0) (node_nil 0)) (node_ident_global "Tree")) (node_method_declaration "check" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_seq (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0)) (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))))) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Tree"))))
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static inline VALUE SD_976cdb581ddc27fe(CTX *c, NODE *n);
+// (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))
+static inline VALUE SD_6a2c67125c93a552(CTX *c, NODE *n);
+static inline VALUE SD_47a57a9268d2a2c1(CTX *c, NODE *n);
 static VALUE
-SD_2358334406301f60(CTX * restrict c,  NODE * restrict n)
+SD_e4dec246ea7ad5a8(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_6a2c67125c93a552,
+        n->u.node_seq.next,
+        SD_47a57a9268d2a2c1
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))
+static inline VALUE SD_6ba27f9023a2a424(CTX *c, NODE *n);
+static inline VALUE SD_e4dec246ea7ad5a8(CTX *c, NODE *n);
+static VALUE
+SD_ba4d34e804689396(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_6ba27f9023a2a424,
+        n->u.node_seq.next,
+        SD_e4dec246ea7ad5a8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))
+static inline VALUE SD_6ba0617cecff6bdb(CTX *c, NODE *n);
+static inline VALUE SD_ba4d34e804689396(CTX *c, NODE *n);
+static VALUE
+SD_b3238e8d7ccfb6b5(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_6ba0617cecff6bdb,
+        n->u.node_seq.next,
+        SD_ba4d34e804689396
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))
+static inline VALUE SD_6bae625dc5c3e5ea(CTX *c, NODE *n);
+static inline VALUE SD_b3238e8d7ccfb6b5(CTX *c, NODE *n);
+static VALUE
+SD_aa1702cd25da850a(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_6bae625dc5c3e5ea,
+        n->u.node_seq.next,
+        SD_b3238e8d7ccfb6b5
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))
+static inline VALUE SD_6bac637a96e50117(CTX *c, NODE *n);
+static inline VALUE SD_aa1702cd25da850a(CTX *c, NODE *n);
+static VALUE
+SD_43cdda3a66502472(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_6bac637a96e50117,
+        n->u.node_seq.next,
+        SD_aa1702cd25da850a
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))
+static inline VALUE SD_6a126e2c69e02261(CTX *c, NODE *n);
+static inline VALUE SD_43cdda3a66502472(CTX *c, NODE *n);
+static VALUE
+SD_18a934afbdc874fb(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_6a126e2c69e02261,
+        n->u.node_seq.next,
+        SD_43cdda3a66502472
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))
+static inline VALUE SD_6a106ee238a74850(CTX *c, NODE *n);
+static inline VALUE SD_18a934afbdc874fb(CTX *c, NODE *n);
+static VALUE
+SD_179d41bc4a0cd8dc(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_6a106ee238a74850,
+        n->u.node_seq.next,
+        SD_18a934afbdc874fb
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))
+static inline VALUE SD_5b17665a708016c7(CTX *c, NODE *n);
+static inline VALUE SD_179d41bc4a0cd8dc(CTX *c, NODE *n);
+static VALUE
+SD_b7330737f6548529(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_5b17665a708016c7,
+        n->u.node_seq.next,
+        SD_179d41bc4a0cd8dc
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))
+static inline VALUE SD_5b1965718c3c480f(CTX *c, NODE *n);
+static inline VALUE SD_b7330737f6548529(CTX *c, NODE *n);
+static VALUE
+SD_36d9121583f728cb(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_5b1965718c3c480f,
+        n->u.node_seq.next,
+        SD_b7330737f6548529
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))
+static inline VALUE SD_5a2b6ca4813aae3c(CTX *c, NODE *n);
+static inline VALUE SD_36d9121583f728cb(CTX *c, NODE *n);
+static VALUE
+SD_8921fcad771e343f(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_5a2b6ca4813aae3c,
+        n->u.node_seq.next,
+        SD_36d9121583f728cb
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))))
+static inline VALUE SD_5ba568c1ed0635ed(CTX *c, NODE *n);
+static inline VALUE SD_8921fcad771e343f(CTX *c, NODE *n);
+static VALUE
+SD_c6b4ac7ee6df4c99(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_5ba568c1ed0635ed,
+        n->u.node_seq.next,
+        SD_8921fcad771e343f
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))
+static inline VALUE SD_5ba769c30c32a786(CTX *c, NODE *n);
+static inline VALUE SD_c6b4ac7ee6df4c99(CTX *c, NODE *n);
+static VALUE
+SD_d8f00946313bf9d3(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_5ba769c30c32a786,
+        n->u.node_seq.next,
+        SD_c6b4ac7ee6df4c99
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))))))
+static inline VALUE SD_5ba96a8afba19bb8(CTX *c, NODE *n);
+static inline VALUE SD_d8f00946313bf9d3(CTX *c, NODE *n);
+static VALUE
+SD_d6ad4afc4263cb02(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_5ba96a8afba19bb8,
+        n->u.node_seq.next,
+        SD_d8f00946313bf9d3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))))
+static inline VALUE SD_459b4db36ec62dd4(CTX *c, NODE *n);
+static inline VALUE SD_d6ad4afc4263cb02(CTX *c, NODE *n);
+static VALUE
+SD_1df1bb399d02fd73(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_459b4db36ec62dd4,
+        n->u.node_seq.next,
+        SD_d6ad4afc4263cb02
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))))))))
+static inline VALUE SD_5a256fa28bf43cf2(CTX *c, NODE *n);
+static inline VALUE SD_1df1bb399d02fd73(CTX *c, NODE *n);
+static VALUE
+SD_50d2d9834a329d30(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_5a256fa28bf43cf2,
+        n->u.node_seq.next,
+        SD_1df1bb399d02fd73
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))))))
+static inline VALUE SD_5a276eac7b709b11(CTX *c, NODE *n);
+static inline VALUE SD_50d2d9834a329d30(CTX *c, NODE *n);
+static VALUE
+SD_6f3a4677d2e50cf2(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_5a276eac7b709b11,
+        n->u.node_seq.next,
+        SD_50d2d9834a329d30
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))))))))))
+static inline VALUE SD_5a296da159a505f6(CTX *c, NODE *n);
+static inline VALUE SD_6f3a4677d2e50cf2(CTX *c, NODE *n);
+static VALUE
+SD_6ebed0894490c0c3(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_5a296da159a505f6,
+        n->u.node_seq.next,
+        SD_6f3a4677d2e50cf2
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))))))))
+static inline VALUE SD_a59ee16412e7dc9a(CTX *c, NODE *n);
+static inline VALUE SD_6ebed0894490c0c3(CTX *c, NODE *n);
+static VALUE
+SD_4550cde97c0d43ff(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_a59ee16412e7dc9a,
+        n->u.node_seq.next,
+        SD_6ebed0894490c0c3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))))))))))))
+static inline VALUE SD_a580e04bf5e58595(CTX *c, NODE *n);
+static inline VALUE SD_4550cde97c0d43ff(CTX *c, NODE *n);
+static VALUE
+SD_1a976c1e2f7921af(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_a580e04bf5e58595,
+        n->u.node_seq.next,
+        SD_4550cde97c0d43ff
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))))))))))
+static inline VALUE SD_a662e75d840b8279(CTX *c, NODE *n);
+static inline VALUE SD_1a976c1e2f7921af(CTX *c, NODE *n);
+static VALUE
+SD_d2b2ebe185b91b94(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_a662e75d840b8279,
+        n->u.node_seq.next,
+        SD_1a976c1e2f7921af
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))))))))))))))
+static inline VALUE SD_a614e65c2f5b0ed0(CTX *c, NODE *n);
+static inline VALUE SD_d2b2ebe185b91b94(CTX *c, NODE *n);
+static VALUE
+SD_49f2b913bf49781d(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_a614e65c2f5b0ed0,
+        n->u.node_seq.next,
+        SD_d2b2ebe185b91b94
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))))))))))))
+static inline VALUE SD_a616e5774c29109e(CTX *c, NODE *n);
+static inline VALUE SD_49f2b913bf49781d(CTX *c, NODE *n);
+static VALUE
+SD_a1245c7c4b431be5(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_a616e5774c29109e,
+        n->u.node_seq.next,
+        SD_49f2b913bf49781d
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method4" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))))))))))))))))
+static inline VALUE SD_a618e45d90e6aa03(CTX *c, NODE *n);
+static inline VALUE SD_a1245c7c4b431be5(CTX *c, NODE *n);
+static VALUE
+SD_f6297681f826f860(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_a618e45d90e6aa03,
+        n->u.node_seq.next,
+        SD_a1245c7c4b431be5
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method3" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method4" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))))))))))))))
+static inline VALUE SD_a31aa048c7e0091c(CTX *c, NODE *n);
+static inline VALUE SD_f6297681f826f860(CTX *c, NODE *n);
+static VALUE
+SD_19d3fcf9bc6bc116(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_a31aa048c7e0091c,
+        n->u.node_seq.next,
+        SD_f6297681f826f860
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method2" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method3" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method4" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))))))))))))))))))
+static inline VALUE SD_a2fca1571b37e8ef(CTX *c, NODE *n);
+static inline VALUE SD_19d3fcf9bc6bc116(CTX *c, NODE *n);
+static VALUE
+SD_159435ef9d9cce1c(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_a2fca1571b37e8ef,
+        n->u.node_seq.next,
+        SD_19d3fcf9bc6bc116
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method1" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method2" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method3" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method4" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))))))))))))))))
+static inline VALUE SD_a2dea2b1a82b0a4b(CTX *c, NODE *n);
+static inline VALUE SD_159435ef9d9cce1c(CTX *c, NODE *n);
+static VALUE
+SD_f909cff6b4f277d8(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_a2dea2b1a82b0a4b,
+        n->u.node_seq.next,
+        SD_159435ef9d9cce1c
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_method_declaration "method0" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method1" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method2" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method3" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method4" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))))))))))))))))))))
+static inline VALUE SD_a2e0a048fcae0a66(CTX *c, NODE *n);
+static inline VALUE SD_f909cff6b4f277d8(CTX *c, NODE *n);
+static VALUE
+SD_b4e9fba6a7d0c104(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_a2e0a048fcae0a66,
+        n->u.node_seq.next,
+        SD_f909cff6b4f277d8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_nil 0) (node_seq (node_method_declaration "method0" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method1" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method2" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method3" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method4" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))))))))))))))))))
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static inline VALUE SD_b4e9fba6a7d0c104(CTX *c, NODE *n);
+static VALUE
+SD_1d710b78fc4b66a(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
         SD_41792e3d035d1de8,
         n->u.node_seq.next,
-        SD_976cdb581ddc27fe
+        SD_b4e9fba6a7d0c104
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_seq (node_var_declaration_global "Tree" (node_obj_class "Tree")) (node_seq (node_nil 0) (node_seq (node_method_declaration "init" (node_obj_closure (node_obj_function 2 (node_scope 3 (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))))) (node_nil 0)) (node_seq (node_set_capture 2 0) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) 0) (node_nil 0)) (node_ident_global "Tree")) (node_method_declaration "check" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_seq (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0)) (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))))) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Tree")))))
-static inline VALUE SD_2ab688d267c8bd84(CTX *c, NODE *n);
-static inline VALUE SD_2358334406301f60(CTX *c, NODE *n);
+// (node_seq (node_var_declaration_global "Foo" (node_obj_class "Foo")) (node_seq (node_nil 0) (node_seq (node_method_declaration "method0" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method1" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method2" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method3" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method4" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")))))))))))))))))))))))))))))))))
+static inline VALUE SD_6e6984c5b9c08012(CTX *c, NODE *n);
+static inline VALUE SD_1d710b78fc4b66a(CTX *c, NODE *n);
 static VALUE
-SD_f08b888a2dd972bc(CTX * restrict c,  NODE * restrict n)
+SD_e0d895e50bb03285(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_2ab688d267c8bd84,
+        SD_6e6984c5b9c08012,
         n->u.node_seq.next,
-        SD_2358334406301f60
+        SD_1d710b78fc4b66a
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_num 4)
+// (node_call (node_ident_global "Foo") 0 (node_nil 0))
+static inline VALUE SD_e33d57fe5df9e2d3(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
 static VALUE
-SD_7a167298d249d65f(CTX * restrict c,  NODE * restrict n)
+SD_da17a6e97629ce0a(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_num(c, n, 
-        4
+    VALUE v = EVAL_node_call(c, n, 
+        n->u.node_call.callee,
+        SD_e33d57fe5df9e2d3,
+        0,
+        n->u.node_call.args,
+        SD_41792e3d035d1de8
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_var_declaration_global "minDepth" (node_num 4))
-static inline VALUE SD_7a167298d249d65f(CTX *c, NODE *n);
+// (node_var_declaration_global "foo" (node_call (node_ident_global "Foo") 0 (node_nil 0)))
+static inline VALUE SD_da17a6e97629ce0a(CTX *c, NODE *n);
 static VALUE
-SD_2580d471520ada99(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_var_declaration_global(c, n, 
-        "minDepth",
-        n->u.node_var_declaration_global.init,
-        SD_7a167298d249d65f
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_num 16)
-static VALUE
-SD_1238b792f97f468e(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_num(c, n, 
-        16
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_var_declaration_global "maxDepth" (node_num 16))
-static inline VALUE SD_1238b792f97f468e(CTX *c, NODE *n);
-static VALUE
-SD_2263b90d1ff97053(CTX * restrict c,  NODE * restrict n)
+SD_50f89770c8596675(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_var_declaration_global(c, n, 
-        "maxDepth",
+        "foo",
         n->u.node_var_declaration_global.init,
-        SD_1238b792f97f468e
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_ident_global "maxDepth")
-static VALUE
-SD_97d0c6a0032150aa(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_global(c, n, 
-        "maxDepth"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_add (node_ident_global "maxDepth") (node_num 1))
-static inline VALUE SD_97d0c6a0032150aa(CTX *c, NODE *n);
-static inline VALUE SD_ef2d3a2c467c98a6(CTX *c, NODE *n);
-static VALUE
-SD_123f230dcdbfdee6(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_add(c, n, 
-        n->u.node_add.lhs,
-        SD_97d0c6a0032150aa,
-        n->u.node_add.rhs,
-        SD_ef2d3a2c467c98a6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_var_declaration_global "stretchDepth" (node_add (node_ident_global "maxDepth") (node_num 1)))
-static inline VALUE SD_123f230dcdbfdee6(CTX *c, NODE *n);
-static VALUE
-SD_7b4c43a9a84ba1f6(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_var_declaration_global(c, n, 
-        "stretchDepth",
-        n->u.node_var_declaration_global.init,
-        SD_123f230dcdbfdee6
+        SD_da17a6e97629ce0a
     );
     dispatch_info(c, n, true);
     return v;
@@ -1338,1359 +1258,97 @@ SD_7b4d305f5efd1f2f(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_obj_string "stretch tree of depth:")
+// (node_num 0)
 static VALUE
-SD_818f15e9f46554b(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_obj_string(c, n, 
-        "stretch tree of depth:"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_obj_string "stretch tree of depth:"))
-static inline VALUE SD_818f15e9f46554b(CTX *c, NODE *n);
-static VALUE
-SD_c50314595c0abe72(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_818f15e9f46554b
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_ident_global "stretchDepth")
-static VALUE
-SD_4f687add29f9e9a7(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_global(c, n, 
-        "stretchDepth"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_ident_global "stretchDepth"))
-static inline VALUE SD_4f687add29f9e9a7(CTX *c, NODE *n);
-static VALUE
-SD_1cd3a3dfe9b90aae(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_4f687add29f9e9a7
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_obj_string "check:")
-static VALUE
-SD_5157793fb1fc7610(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_obj_string(c, n, 
-        "check:"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_obj_string "check:"))
-static inline VALUE SD_5157793fb1fc7610(CTX *c, NODE *n);
-static VALUE
-SD_1ac09c7871c49f39(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_5157793fb1fc7610
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_args 1 (node_num 0))
-static inline VALUE SD_b3867d200d39cfd2(CTX *c, NODE *n);
-static VALUE
-SD_1c7b2de872e2709d(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_args(c, n, 
-        1,
-        n->u.node_args.val,
-        SD_b3867d200d39cfd2
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_args 2 (node_ident_global "stretchDepth"))
-static inline VALUE SD_4f687add29f9e9a7(CTX *c, NODE *n);
-static VALUE
-SD_b617fad4c6596bc0(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_args(c, n, 
-        2,
-        n->u.node_args.val,
-        SD_4f687add29f9e9a7
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))
-static inline VALUE SD_1c7b2de872e2709d(CTX *c, NODE *n);
-static inline VALUE SD_b617fad4c6596bc0(CTX *c, NODE *n);
-static VALUE
-SD_4ff19969698e05b9(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_1c7b2de872e2709d,
-        n->u.node_seq.next,
-        SD_b617fad4c6596bc0
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth"))))
-static inline VALUE SD_5635ac1c07fdbc75(CTX *c, NODE *n);
-static inline VALUE SD_4ff19969698e05b9(CTX *c, NODE *n);
-static VALUE
-SD_f333a1db5f0ea598(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_call(c, n, 
-        n->u.node_call.callee,
-        SD_5635ac1c07fdbc75,
-        2,
-        n->u.node_call.args,
-        SD_4ff19969698e05b9
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0))
-static inline VALUE SD_f333a1db5f0ea598(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static VALUE
-SD_eb07ffcc301f6b2b(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_invoke(c, n, 
-        n->u.node_invoke.instance,
-        SD_f333a1db5f0ea598,
-        "check",
-        0,
-        n->u.node_invoke.args,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0)))
-static inline VALUE SD_eb07ffcc301f6b2b(CTX *c, NODE *n);
-static VALUE
-SD_a03026ecefe38812(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_eb07ffcc301f6b2b
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_args 2 (node_ident_global "maxDepth"))
-static inline VALUE SD_97d0c6a0032150aa(CTX *c, NODE *n);
-static VALUE
-SD_7fae06912cb004c5(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_args(c, n, 
-        2,
-        n->u.node_args.val,
-        SD_97d0c6a0032150aa
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth")))
-static inline VALUE SD_1c7b2de872e2709d(CTX *c, NODE *n);
-static inline VALUE SD_7fae06912cb004c5(CTX *c, NODE *n);
-static VALUE
-SD_185bed2df72762bc(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_1c7b2de872e2709d,
-        n->u.node_seq.next,
-        SD_7fae06912cb004c5
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))
-static inline VALUE SD_5635ac1c07fdbc75(CTX *c, NODE *n);
-static inline VALUE SD_185bed2df72762bc(CTX *c, NODE *n);
-static VALUE
-SD_3cc9f417c2e5069b(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_call(c, n, 
-        n->u.node_call.callee,
-        SD_5635ac1c07fdbc75,
-        2,
-        n->u.node_call.args,
-        SD_185bed2df72762bc
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth")))))
-static inline VALUE SD_3cc9f417c2e5069b(CTX *c, NODE *n);
-static VALUE
-SD_5cb92ddeaf74cd40(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_var_declaration_global(c, n, 
-        "longLivedTree",
-        n->u.node_var_declaration_global.init,
-        SD_3cc9f417c2e5069b
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_var_declaration_global "iterations" (node_num 1))
-static inline VALUE SD_ef2d3a2c467c98a6(CTX *c, NODE *n);
-static VALUE
-SD_d2f12153cea1bebd(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_var_declaration_global(c, n, 
-        "iterations",
-        n->u.node_var_declaration_global.init,
-        SD_ef2d3a2c467c98a6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_var_declaration_global "d" (node_num 0))
-static inline VALUE SD_b3867d200d39cfd2(CTX *c, NODE *n);
-static VALUE
-SD_b974d8b623bc9489(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_var_declaration_global(c, n, 
-        "d",
-        n->u.node_var_declaration_global.init,
-        SD_b3867d200d39cfd2
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_ident_global "d")
-static VALUE
-SD_208593cd3348fc77(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_global(c, n, 
-        "d"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_lt (node_ident_global "d") (node_ident_global "maxDepth"))
-static inline VALUE SD_208593cd3348fc77(CTX *c, NODE *n);
-static inline VALUE SD_97d0c6a0032150aa(CTX *c, NODE *n);
-static VALUE
-SD_c9869369d81b7ecc(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_lt(c, n, 
-        n->u.node_lt.lhs,
-        SD_208593cd3348fc77,
-        n->u.node_lt.rhs,
-        SD_97d0c6a0032150aa
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_ident_global "iterations")
-static VALUE
-SD_feaa590567c2729d(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_global(c, n, 
-        "iterations"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_num 2)
-static VALUE
-SD_69455740963f43ed(CTX * restrict c,  NODE * restrict n)
+SD_b3867d200d39cfd2(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_num(c, n, 
-        2
+        0
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_mul (node_ident_global "iterations") (node_num 2))
-static inline VALUE SD_feaa590567c2729d(CTX *c, NODE *n);
-static inline VALUE SD_69455740963f43ed(CTX *c, NODE *n);
+// (node_var_declaration_global "i" (node_num 0))
+static inline VALUE SD_b3867d200d39cfd2(CTX *c, NODE *n);
 static VALUE
-SD_f0fbfbea088d1c60(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_mul(c, n, 
-        n->u.node_mul.lhs,
-        SD_feaa590567c2729d,
-        n->u.node_mul.rhs,
-        SD_69455740963f43ed
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))
-static inline VALUE SD_f0fbfbea088d1c60(CTX *c, NODE *n);
-static VALUE
-SD_5d7df0194ca7dc5d(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_assignment_global(c, n, 
-        "iterations",
-        n->u.node_assignment_global.value,
-        SD_f0fbfbea088d1c60
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2))))
-static inline VALUE SD_5d7df0194ca7dc5d(CTX *c, NODE *n);
-static VALUE
-SD_a9138e5d26ed6cff(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_5d7df0194ca7dc5d
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_add (node_ident_global "d") (node_num 1))
-static inline VALUE SD_208593cd3348fc77(CTX *c, NODE *n);
-static inline VALUE SD_ef2d3a2c467c98a6(CTX *c, NODE *n);
-static VALUE
-SD_4a12c4c5609fcb10(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_add(c, n, 
-        n->u.node_add.lhs,
-        SD_208593cd3348fc77,
-        n->u.node_add.rhs,
-        SD_ef2d3a2c467c98a6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1)))
-static inline VALUE SD_4a12c4c5609fcb10(CTX *c, NODE *n);
-static VALUE
-SD_39c1831b78f8c934(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_assignment_global(c, n, 
-        "d",
-        n->u.node_assignment_global.value,
-        SD_4a12c4c5609fcb10
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))
-static inline VALUE SD_39c1831b78f8c934(CTX *c, NODE *n);
-static VALUE
-SD_8d57e35fd55e7fa6(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_39c1831b78f8c934
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1)))))
-static inline VALUE SD_a9138e5d26ed6cff(CTX *c, NODE *n);
-static inline VALUE SD_8d57e35fd55e7fa6(CTX *c, NODE *n);
-static VALUE
-SD_3d2b33a59e1badf3(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_a9138e5d26ed6cff,
-        n->u.node_seq.next,
-        SD_8d57e35fd55e7fa6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))
-static inline VALUE SD_3d2b33a59e1badf3(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static VALUE
-SD_36af7c2182ebb402(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_scope(c, n, 
-        0,
-        n->u.node_scope.body,
-        SD_3d2b33a59e1badf3,
-        n->u.node_scope.capture,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0)))
-static inline VALUE SD_c9869369d81b7ecc(CTX *c, NODE *n);
-static inline VALUE SD_36af7c2182ebb402(CTX *c, NODE *n);
-static VALUE
-SD_fa428719a0f55c96(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_while(c, n, 
-        n->u.node_while.cond,
-        SD_c9869369d81b7ecc,
-        n->u.node_while.body,
-        SD_36af7c2182ebb402
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_ident_global "minDepth")
-static VALUE
-SD_d2944840d1e6e898(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_global(c, n, 
-        "minDepth"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_var_declaration_global "depth" (node_ident_global "minDepth"))
-static inline VALUE SD_d2944840d1e6e898(CTX *c, NODE *n);
-static VALUE
-SD_9c701cce59e1e646(CTX * restrict c,  NODE * restrict n)
+SD_bae4d72626d3a8eb(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_var_declaration_global(c, n, 
-        "depth",
+        "i",
         n->u.node_var_declaration_global.init,
-        SD_d2944840d1e6e898
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_ident_global "depth")
-static VALUE
-SD_661083a3b9982ffe(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_ident_global(c, n, 
-        "depth"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth"))
-static inline VALUE SD_661083a3b9982ffe(CTX *c, NODE *n);
-static inline VALUE SD_4f687add29f9e9a7(CTX *c, NODE *n);
-static VALUE
-SD_be8454b6a26be88a(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_lt(c, n, 
-        n->u.node_lt.lhs,
-        SD_661083a3b9982ffe,
-        n->u.node_lt.rhs,
-        SD_4f687add29f9e9a7
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_var_declaration_local 0 (node_num 0))
-static inline VALUE SD_b3867d200d39cfd2(CTX *c, NODE *n);
-static VALUE
-SD_4d185b788949416b(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_var_declaration_local(c, n, 
-        0,
-        n->u.node_var_declaration_local.init,
         SD_b3867d200d39cfd2
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_var_declaration_local 1 (node_num 1))
-static inline VALUE SD_ef2d3a2c467c98a6(CTX *c, NODE *n);
+// (node_ident_global "i")
 static VALUE
-SD_1aad2e0ca7d6b1e4(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_var_declaration_local(c, n, 
-        1,
-        n->u.node_var_declaration_local.init,
-        SD_ef2d3a2c467c98a6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_le (node_ident_local 1) (node_ident_global "iterations"))
-static inline VALUE SD_e130827fd2f24ede(CTX *c, NODE *n);
-static inline VALUE SD_feaa590567c2729d(CTX *c, NODE *n);
-static VALUE
-SD_da0862907662fb26(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_le(c, n, 
-        n->u.node_le.lhs,
-        SD_e130827fd2f24ede,
-        n->u.node_le.rhs,
-        SD_feaa590567c2729d
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_args 1 (node_ident_local 1))
-static inline VALUE SD_e130827fd2f24ede(CTX *c, NODE *n);
-static VALUE
-SD_cfa12a08342bf391(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_args(c, n, 
-        1,
-        n->u.node_args.val,
-        SD_e130827fd2f24ede
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_args 2 (node_ident_global "depth"))
-static inline VALUE SD_661083a3b9982ffe(CTX *c, NODE *n);
-static VALUE
-SD_a96fc5ad563b2479(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_args(c, n, 
-        2,
-        n->u.node_args.val,
-        SD_661083a3b9982ffe
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))
-static inline VALUE SD_cfa12a08342bf391(CTX *c, NODE *n);
-static inline VALUE SD_a96fc5ad563b2479(CTX *c, NODE *n);
-static VALUE
-SD_120f065f86e6060d(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_cfa12a08342bf391,
-        n->u.node_seq.next,
-        SD_a96fc5ad563b2479
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth"))))
-static inline VALUE SD_5635ac1c07fdbc75(CTX *c, NODE *n);
-static inline VALUE SD_120f065f86e6060d(CTX *c, NODE *n);
-static VALUE
-SD_351d1ee572a6a22c(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_call(c, n, 
-        n->u.node_call.callee,
-        SD_5635ac1c07fdbc75,
-        2,
-        n->u.node_call.args,
-        SD_120f065f86e6060d
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))
-static inline VALUE SD_351d1ee572a6a22c(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static VALUE
-SD_f326d05212a94bb7(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_invoke(c, n, 
-        n->u.node_invoke.instance,
-        SD_351d1ee572a6a22c,
-        "check",
-        0,
-        n->u.node_invoke.args,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0)))
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
-static inline VALUE SD_f326d05212a94bb7(CTX *c, NODE *n);
-static VALUE
-SD_707ded7b967401d1(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_add(c, n, 
-        n->u.node_add.lhs,
-        SD_ad99457c05bd9b02,
-        n->u.node_add.rhs,
-        SD_f326d05212a94bb7
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_unary_sub (node_ident_local 1))
-static inline VALUE SD_e130827fd2f24ede(CTX *c, NODE *n);
-static VALUE
-SD_5ef96d4f6fa04bd5(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_unary_sub(c, n, 
-        n->u.node_unary_sub.arg,
-        SD_e130827fd2f24ede
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_args 1 (node_unary_sub (node_ident_local 1)))
-static inline VALUE SD_5ef96d4f6fa04bd5(CTX *c, NODE *n);
-static VALUE
-SD_49e81dd9d085f498(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_args(c, n, 
-        1,
-        n->u.node_args.val,
-        SD_5ef96d4f6fa04bd5
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))
-static inline VALUE SD_49e81dd9d085f498(CTX *c, NODE *n);
-static inline VALUE SD_a96fc5ad563b2479(CTX *c, NODE *n);
-static VALUE
-SD_274b8b2ee69d89da(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_49e81dd9d085f498,
-        n->u.node_seq.next,
-        SD_a96fc5ad563b2479
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth"))))
-static inline VALUE SD_5635ac1c07fdbc75(CTX *c, NODE *n);
-static inline VALUE SD_274b8b2ee69d89da(CTX *c, NODE *n);
-static VALUE
-SD_2bd99214d21f21f9(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_call(c, n, 
-        n->u.node_call.callee,
-        SD_5635ac1c07fdbc75,
-        2,
-        n->u.node_call.args,
-        SD_274b8b2ee69d89da
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))
-static inline VALUE SD_2bd99214d21f21f9(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static VALUE
-SD_17147ded702eaced(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_invoke(c, n, 
-        n->u.node_invoke.instance,
-        SD_2bd99214d21f21f9,
-        "check",
-        0,
-        n->u.node_invoke.args,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0)))
-static inline VALUE SD_707ded7b967401d1(CTX *c, NODE *n);
-static inline VALUE SD_17147ded702eaced(CTX *c, NODE *n);
-static VALUE
-SD_4359496421c7b4ed(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_add(c, n, 
-        n->u.node_add.lhs,
-        SD_707ded7b967401d1,
-        n->u.node_add.rhs,
-        SD_17147ded702eaced
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))
-static inline VALUE SD_4359496421c7b4ed(CTX *c, NODE *n);
-static VALUE
-SD_77adc5f1b7daca77(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_assignment_local(c, n, 
-        0,
-        n->u.node_assignment_local.value,
-        SD_4359496421c7b4ed
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0)))))
-static inline VALUE SD_77adc5f1b7daca77(CTX *c, NODE *n);
-static VALUE
-SD_c343a0358bb87ee1(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_77adc5f1b7daca77
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_add (node_ident_local 1) (node_num 1))
-static inline VALUE SD_e130827fd2f24ede(CTX *c, NODE *n);
-static inline VALUE SD_ef2d3a2c467c98a6(CTX *c, NODE *n);
-static VALUE
-SD_a9f7d92900cc0c99(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_add(c, n, 
-        n->u.node_add.lhs,
-        SD_e130827fd2f24ede,
-        n->u.node_add.rhs,
-        SD_ef2d3a2c467c98a6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1)))
-static inline VALUE SD_a9f7d92900cc0c99(CTX *c, NODE *n);
-static VALUE
-SD_eb3141baaa84c3ca(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_assignment_local(c, n, 
-        1,
-        n->u.node_assignment_local.value,
-        SD_a9f7d92900cc0c99
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))
-static inline VALUE SD_eb3141baaa84c3ca(CTX *c, NODE *n);
-static VALUE
-SD_5cc03dfc84c2744c(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_eb3141baaa84c3ca
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1)))))
-static inline VALUE SD_c343a0358bb87ee1(CTX *c, NODE *n);
-static inline VALUE SD_5cc03dfc84c2744c(CTX *c, NODE *n);
-static VALUE
-SD_bbb880a6561ffa45(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_c343a0358bb87ee1,
-        n->u.node_seq.next,
-        SD_5cc03dfc84c2744c
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))
-static inline VALUE SD_bbb880a6561ffa45(CTX *c, NODE *n);
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static VALUE
-SD_86379b71674b8881(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_scope(c, n, 
-        0,
-        n->u.node_scope.body,
-        SD_bbb880a6561ffa45,
-        n->u.node_scope.capture,
-        SD_41792e3d035d1de8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0)))
-static inline VALUE SD_da0862907662fb26(CTX *c, NODE *n);
-static inline VALUE SD_86379b71674b8881(CTX *c, NODE *n);
-static VALUE
-SD_602a386fcbccfbb3(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_while(c, n, 
-        n->u.node_while.cond,
-        SD_da0862907662fb26,
-        n->u.node_while.body,
-        SD_86379b71674b8881
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_obj_string "num trees:")
-static VALUE
-SD_72806af39ce74b37(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_obj_string(c, n, 
-        "num trees:"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_obj_string "num trees:"))
-static inline VALUE SD_72806af39ce74b37(CTX *c, NODE *n);
-static VALUE
-SD_3bbb93c45aaba81e(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_72806af39ce74b37
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_mul (node_ident_global "iterations") (node_num 2)))
-static inline VALUE SD_f0fbfbea088d1c60(CTX *c, NODE *n);
-static VALUE
-SD_ba2422d2c755f969(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_f0fbfbea088d1c60
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_obj_string "depth:")
-static VALUE
-SD_37b423d23a2f117b(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_obj_string(c, n, 
-        "depth:"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_obj_string "depth:"))
-static inline VALUE SD_37b423d23a2f117b(CTX *c, NODE *n);
-static VALUE
-SD_f56fcaeaf9f3e242(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_37b423d23a2f117b
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_ident_global "depth"))
-static inline VALUE SD_661083a3b9982ffe(CTX *c, NODE *n);
-static VALUE
-SD_270baa947658c4c7(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_661083a3b9982ffe
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_ident_local 0))
-static inline VALUE SD_ad99457c05bd9b02(CTX *c, NODE *n);
-static VALUE
-SD_7e82e8bcc5857bcb(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_ad99457c05bd9b02
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_div (node_ident_global "iterations") (node_num 4))
-static inline VALUE SD_feaa590567c2729d(CTX *c, NODE *n);
-static inline VALUE SD_7a167298d249d65f(CTX *c, NODE *n);
-static VALUE
-SD_b6b76e533870689c(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_div(c, n, 
-        n->u.node_div.lhs,
-        SD_feaa590567c2729d,
-        n->u.node_div.rhs,
-        SD_7a167298d249d65f
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))
-static inline VALUE SD_b6b76e533870689c(CTX *c, NODE *n);
-static VALUE
-SD_18ba62b69c8a8811(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_assignment_global(c, n, 
-        "iterations",
-        n->u.node_assignment_global.value,
-        SD_b6b76e533870689c
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4))))
-static inline VALUE SD_18ba62b69c8a8811(CTX *c, NODE *n);
-static VALUE
-SD_625f1cf0f6c8308b(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_18ba62b69c8a8811
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_add (node_ident_global "depth") (node_num 2))
-static inline VALUE SD_661083a3b9982ffe(CTX *c, NODE *n);
-static inline VALUE SD_69455740963f43ed(CTX *c, NODE *n);
-static VALUE
-SD_bf71028baa170ee6(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_add(c, n, 
-        n->u.node_add.lhs,
-        SD_661083a3b9982ffe,
-        n->u.node_add.rhs,
-        SD_69455740963f43ed
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))
-static inline VALUE SD_bf71028baa170ee6(CTX *c, NODE *n);
-static VALUE
-SD_5b9a4a96233336a(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_assignment_global(c, n, 
-        "depth",
-        n->u.node_assignment_global.value,
-        SD_bf71028baa170ee6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2))))
-static inline VALUE SD_5b9a4a96233336a(CTX *c, NODE *n);
-static VALUE
-SD_715fc2ed3c1085ec(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_expr_stmt(c, n, 
-        n->u.node_expr_stmt.expr,
-        SD_5b9a4a96233336a
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))
-static inline VALUE SD_625f1cf0f6c8308b(CTX *c, NODE *n);
-static inline VALUE SD_715fc2ed3c1085ec(CTX *c, NODE *n);
-static VALUE
-SD_8912eace84568784(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_625f1cf0f6c8308b,
-        n->u.node_seq.next,
-        SD_715fc2ed3c1085ec
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2))))))
-static inline VALUE SD_7e82e8bcc5857bcb(CTX *c, NODE *n);
-static inline VALUE SD_8912eace84568784(CTX *c, NODE *n);
-static VALUE
-SD_5736c1343c2cbd8(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_7e82e8bcc5857bcb,
-        n->u.node_seq.next,
-        SD_8912eace84568784
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))
-static inline VALUE SD_1ac09c7871c49f39(CTX *c, NODE *n);
-static inline VALUE SD_5736c1343c2cbd8(CTX *c, NODE *n);
-static VALUE
-SD_39276c9842e2f123(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_1ac09c7871c49f39,
-        n->u.node_seq.next,
-        SD_5736c1343c2cbd8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2))))))))
-static inline VALUE SD_270baa947658c4c7(CTX *c, NODE *n);
-static inline VALUE SD_39276c9842e2f123(CTX *c, NODE *n);
-static VALUE
-SD_b0a165f2db97e9b2(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_270baa947658c4c7,
-        n->u.node_seq.next,
-        SD_39276c9842e2f123
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))
-static inline VALUE SD_f56fcaeaf9f3e242(CTX *c, NODE *n);
-static inline VALUE SD_b0a165f2db97e9b2(CTX *c, NODE *n);
-static VALUE
-SD_f8bf74d11d3c2ddc(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_f56fcaeaf9f3e242,
-        n->u.node_seq.next,
-        SD_b0a165f2db97e9b2
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2))))))))))
-static inline VALUE SD_ba2422d2c755f969(CTX *c, NODE *n);
-static inline VALUE SD_f8bf74d11d3c2ddc(CTX *c, NODE *n);
-static VALUE
-SD_ee310ef56eccbe8(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_ba2422d2c755f969,
-        n->u.node_seq.next,
-        SD_f8bf74d11d3c2ddc
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))
-static inline VALUE SD_3bbb93c45aaba81e(CTX *c, NODE *n);
-static inline VALUE SD_ee310ef56eccbe8(CTX *c, NODE *n);
-static VALUE
-SD_181fda417fd9e998(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_3bbb93c45aaba81e,
-        n->u.node_seq.next,
-        SD_ee310ef56eccbe8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2))))))))))))
-static inline VALUE SD_602a386fcbccfbb3(CTX *c, NODE *n);
-static inline VALUE SD_181fda417fd9e998(CTX *c, NODE *n);
-static VALUE
-SD_d0dd1e21f1e805c2(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_602a386fcbccfbb3,
-        n->u.node_seq.next,
-        SD_181fda417fd9e998
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))
-static inline VALUE SD_1aad2e0ca7d6b1e4(CTX *c, NODE *n);
-static inline VALUE SD_d0dd1e21f1e805c2(CTX *c, NODE *n);
-static VALUE
-SD_479f3297e2aeaee0(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_1aad2e0ca7d6b1e4,
-        n->u.node_seq.next,
-        SD_d0dd1e21f1e805c2
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2))))))))))))))
-static inline VALUE SD_4d185b788949416b(CTX *c, NODE *n);
-static inline VALUE SD_479f3297e2aeaee0(CTX *c, NODE *n);
-static VALUE
-SD_8ca47cafd227ce66(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_4d185b788949416b,
-        n->u.node_seq.next,
-        SD_479f3297e2aeaee0
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))
-static inline VALUE SD_8ca47cafd227ce66(CTX *c, NODE *n);
-static inline VALUE SD_def2b7baebc07d39(CTX *c, NODE *n);
-static VALUE
-SD_2c4cc1952f2c89e8(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_scope(c, n, 
-        2,
-        n->u.node_scope.body,
-        SD_8ca47cafd227ce66,
-        n->u.node_scope.capture,
-        SD_def2b7baebc07d39
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0))))
-static inline VALUE SD_be8454b6a26be88a(CTX *c, NODE *n);
-static inline VALUE SD_2c4cc1952f2c89e8(CTX *c, NODE *n);
-static VALUE
-SD_1e61e32ecf1ca6aa(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_while(c, n, 
-        n->u.node_while.cond,
-        SD_be8454b6a26be88a,
-        n->u.node_while.body,
-        SD_2c4cc1952f2c89e8
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_obj_string "long lived tree of depth:")
-static VALUE
-SD_e862247fd5e7f80a(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_obj_string(c, n, 
-        "long lived tree of depth:"
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_obj_string "long lived tree of depth:"))
-static inline VALUE SD_e862247fd5e7f80a(CTX *c, NODE *n);
-static VALUE
-SD_a5ddc9b895ab1d33(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_e862247fd5e7f80a
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_print (node_ident_global "maxDepth"))
-static inline VALUE SD_97d0c6a0032150aa(CTX *c, NODE *n);
-static VALUE
-SD_554b6f98c0e1a593(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_97d0c6a0032150aa
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_ident_global "longLivedTree")
-static VALUE
-SD_fe12ee0cbf6d477(CTX * restrict c,  NODE * restrict n)
+SD_208586cd3348cb04(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_ident_global(c, n, 
-        "longLivedTree"
+        "i"
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))
-static inline VALUE SD_fe12ee0cbf6d477(CTX *c, NODE *n);
+// (node_num 9000000)
+static VALUE
+SD_d9741cf9b88442f2(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_num(c, n, 
+        9000000
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_lt (node_ident_global "i") (node_num 9000000))
+static inline VALUE SD_208586cd3348cb04(CTX *c, NODE *n);
+static inline VALUE SD_d9741cf9b88442f2(CTX *c, NODE *n);
+static VALUE
+SD_88f10de028cb4ce4(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_lt(c, n, 
+        n->u.node_lt.lhs,
+        SD_208586cd3348cb04,
+        n->u.node_lt.rhs,
+        SD_d9741cf9b88442f2
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_ident_global "foo")
+static VALUE
+SD_d3677febbb0ee73(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_ident_global(c, n, 
+        "foo"
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
 static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
 static VALUE
-SD_6a342f381e7f4892(CTX * restrict c,  NODE * restrict n)
+SD_7834bdc6a803c01b(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_invoke(c, n, 
         n->u.node_invoke.instance,
-        SD_fe12ee0cbf6d477,
-        "check",
+        SD_d3677febbb0ee73,
+        "method0",
         0,
         n->u.node_invoke.args,
         SD_41792e3d035d1de8
@@ -2699,41 +1357,1575 @@ SD_6a342f381e7f4892(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0)))
-static inline VALUE SD_6a342f381e7f4892(CTX *c, NODE *n);
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0)))
+static inline VALUE SD_7834bdc6a803c01b(CTX *c, NODE *n);
 static VALUE
-SD_23efd600dd43adbb(CTX * restrict c,  NODE * restrict n)
+SD_c3c4b800fa4108bd(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_6a342f381e7f4892
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_7834bdc6a803c01b
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_obj_string "elapsed:")
+// (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
 static VALUE
-SD_d83f6d0ee9c31fa4(CTX * restrict c,  NODE * restrict n)
+SD_7814bced6e9c078d(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_obj_string(c, n, 
-        "elapsed:"
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method1",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_print (node_obj_string "elapsed:"))
-static inline VALUE SD_d83f6d0ee9c31fa4(CTX *c, NODE *n);
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0)))
+static inline VALUE SD_7814bced6e9c078d(CTX *c, NODE *n);
 static VALUE
-SD_95f89029a98ff4ad(CTX * restrict c,  NODE * restrict n)
+SD_c3e4b929c0f9b00f(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
-    VALUE v = EVAL_node_print(c, n, 
-        n->u.node_print.arg,
-        SD_d83f6d0ee9c31fa4
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_7814bced6e9c078d
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_7cfc87fb327cbb7b(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method2",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0)))
+static inline VALUE SD_7cfc87fb327cbb7b(CTX *c, NODE *n);
+static VALUE
+SD_ce9ce63f0cda0c1d(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_7cfc87fb327cbb7b
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_7c74877f0a58deff(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method3",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0)))
+static inline VALUE SD_7c74877f0a58deff(CTX *c, NODE *n);
+static VALUE
+SD_ce04e7bb643e6999(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_7c74877f0a58deff
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_7c34849daf7c8984(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method4",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0)))
+static inline VALUE SD_7c34849daf7c8984(CTX *c, NODE *n);
+static VALUE
+SD_cfc4e2d983da3e16(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_7c34849daf7c8984
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_7c34857b1c1c8b63(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method5",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0)))
+static inline VALUE SD_7c34857b1c1c8b63(CTX *c, NODE *n);
+static VALUE
+SD_cfc4e1bf767a3df5(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_7c34857b1c1c8b63
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_7d6c8251e1cc61f4(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method6",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0)))
+static inline VALUE SD_7d6c8251e1cc61f4(CTX *c, NODE *n);
+static VALUE
+SD_c90cfc95bd89d666(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_7d6c8251e1cc61f4
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_7cf4834db605a46a(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method7",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0)))
+static inline VALUE SD_7cf4834db605a46a(CTX *c, NODE *n);
+static VALUE
+SD_ce84e389884314ec(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_7cf4834db605a46a
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_7d3480138a64d6bb(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method8",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0)))
+static inline VALUE SD_7d3480138a64d6bb(CTX *c, NODE *n);
+static VALUE
+SD_cec4fe57e422615d(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_7d3480138a64d6bb
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_7d34817e2b6b87e6(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method9",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0)))
+static inline VALUE SD_7d34817e2b6b87e6(CTX *c, NODE *n);
+static VALUE
+SD_cec4fdb807293070(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_7d34817e2b6b87e6
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_93957680e48c5f47(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method10",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0)))
+static inline VALUE SD_93957680e48c5f47(CTX *c, NODE *n);
+static VALUE
+SD_e77bf0babec9e9d1(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_93957680e48c5f47
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_8305718f73825ff8(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method11",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0)))
+static inline VALUE SD_8305718f73825ff8(CTX *c, NODE *n);
+static VALUE
+SD_f4940dcbcfc7e862(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_8305718f73825ff8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_924970f75166a21a(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method12",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0)))
+static inline VALUE SD_924970f75166a21a(CTX *c, NODE *n);
+static VALUE
+SD_e4280d332d2c16bc(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_924970f75166a21a
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_922973d59222815b(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method13",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0)))
+static inline VALUE SD_922973d59222815b(CTX *c, NODE *n);
+static VALUE
+SD_e5cff211ec6037fd(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_922973d59222815b
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_839d79eb00ce1a5a(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method14",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0)))
+static inline VALUE SD_839d79eb00ce1a5a(CTX *c, NODE *n);
+static VALUE
+SD_f773f42f528baefc(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_839d79eb00ce1a5a
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_922d7509d79884f2(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method15",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0)))
+static inline VALUE SD_922d7509d79884f2(CTX *c, NODE *n);
+static VALUE
+SD_e5c3f14dabfe3364(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_922d7509d79884f2
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_9251744a1a9d25e6(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method16",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0)))
+static inline VALUE SD_9251744a1a9d25e6(CTX *c, NODE *n);
+static VALUE
+SD_e427f28c74fa9270(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_9251744a1a9d25e6
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_925177d0ae2602cc(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method17",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0)))
+static inline VALUE SD_925177d0ae2602cc(CTX *c, NODE *n);
+static VALUE
+SD_e427f60a8063b54e(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_925177d0ae2602cc
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_83e57de7cd3d1975(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method18",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0)))
+static inline VALUE SD_83e57de7cd3d1975(CTX *c, NODE *n);
+static VALUE
+SD_f78bf823a11aafe7(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_83e57de7cd3d1975
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_831578ec9a7c1a68(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method19",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0)))
+static inline VALUE SD_831578ec9a7c1a68(CTX *c, NODE *n);
+static VALUE
+SD_f4fbf52ef4d9aef2(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_831578ec9a7c1a68
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_1c36665833882ae(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method20",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0)))
+static inline VALUE SD_1c36665833882ae(CTX *c, NODE *n);
+static VALUE
+SD_755600a1df1e3528(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_1c36665833882ae
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_1096663b684faa7(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method21",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0)))
+static inline VALUE SD_1096663b684faa7(CTX *c, NODE *n);
+static VALUE
+SD_4ae800a788c24d31(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_1096663b684faa7
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_1ff645709d1b6b3(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method22",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0)))
+static inline VALUE SD_1ff645709d1b6b3(CTX *c, NODE *n);
+static VALUE
+SD_7592029365b70125(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_1ff645709d1b6b3
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_1c5657b4c8f8449(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method23",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0)))
+static inline VALUE SD_1c5657b4c8f8449(CTX *c, NODE *n);
+static VALUE
+SD_755401bf26f534d3(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_1c5657b4c8f8449
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_f4b6578871e9425(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method24",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0)))
+static inline VALUE SD_f4b6578871e9425(CTX *c, NODE *n);
+static VALUE
+SD_7b2e01b2db6424b7(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_f4b6578871e9425
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_f3164167419718d(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method25",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0)))
+static inline VALUE SD_f3164167419718d(CTX *c, NODE *n);
+static VALUE
+SD_78c00250ce7ec60f(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_f3164167419718d
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_8876774cd31bfed(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method26",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0)))
+static inline VALUE SD_8876774cd31bfed(CTX *c, NODE *n);
+static VALUE
+SD_726a07b6a117086f(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_8876774cd31bfed
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_f4d6661031f8647(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method27",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0)))
+static inline VALUE SD_f4d6661031f8647(CTX *c, NODE *n);
+static VALUE
+SD_7b2c00a55f6532d1(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_f4d6661031f8647
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_1f37eb00991a980(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method28",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0)))
+static inline VALUE SD_1f37eb00991a980(CTX *c, NODE *n);
+static VALUE
+SD_7585f8ea65f71e1a(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_1f37eb00991a980
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))
+static inline VALUE SD_d3677febbb0ee73(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_197f7478f0e570(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_invoke(c, n, 
+        n->u.node_invoke.instance,
+        SD_d3677febbb0ee73,
+        "method29",
+        0,
+        n->u.node_invoke.args,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0)))
+static inline VALUE SD_197f7478f0e570(CTX *c, NODE *n);
+static VALUE
+SD_4bffffb6d55653ea(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_197f7478f0e570
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_num 1)
+static VALUE
+SD_ef2d3a2c467c98a6(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_num(c, n, 
+        1
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_add (node_ident_global "i") (node_num 1))
+static inline VALUE SD_208586cd3348cb04(CTX *c, NODE *n);
+static inline VALUE SD_ef2d3a2c467c98a6(CTX *c, NODE *n);
+static VALUE
+SD_4de2dbf561f78be6(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_add(c, n, 
+        n->u.node_add.lhs,
+        SD_208586cd3348cb04,
+        n->u.node_add.rhs,
+        SD_ef2d3a2c467c98a6
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))
+static inline VALUE SD_4de2dbf561f78be6(CTX *c, NODE *n);
+static VALUE
+SD_3ce2099b79290cf4(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_assignment_global(c, n, 
+        "i",
+        n->u.node_assignment_global.value,
+        SD_4de2dbf561f78be6
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))
+static inline VALUE SD_3ce2099b79290cf4(CTX *c, NODE *n);
+static VALUE
+SD_8eb765dfd56ebb66(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_expr_stmt(c, n, 
+        n->u.node_expr_stmt.expr,
+        SD_3ce2099b79290cf4
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))
+static inline VALUE SD_4bffffb6d55653ea(CTX *c, NODE *n);
+static inline VALUE SD_8eb765dfd56ebb66(CTX *c, NODE *n);
+static VALUE
+SD_b7ca7da8366b095b(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_4bffffb6d55653ea,
+        n->u.node_seq.next,
+        SD_8eb765dfd56ebb66
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))
+static inline VALUE SD_7585f8ea65f71e1a(CTX *c, NODE *n);
+static inline VALUE SD_b7ca7da8366b095b(CTX *c, NODE *n);
+static VALUE
+SD_2c9f4bd919113d8f(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_7585f8ea65f71e1a,
+        n->u.node_seq.next,
+        SD_b7ca7da8366b095b
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))
+static inline VALUE SD_7b2c00a55f6532d1(CTX *c, NODE *n);
+static inline VALUE SD_2c9f4bd919113d8f(CTX *c, NODE *n);
+static VALUE
+SD_6087ab1c9ad2c57(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_7b2c00a55f6532d1,
+        n->u.node_seq.next,
+        SD_2c9f4bd919113d8f
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))
+static inline VALUE SD_726a07b6a117086f(CTX *c, NODE *n);
+static inline VALUE SD_6087ab1c9ad2c57(CTX *c, NODE *n);
+static VALUE
+SD_c895d5b9f128d45b(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_726a07b6a117086f,
+        n->u.node_seq.next,
+        SD_6087ab1c9ad2c57
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))
+static inline VALUE SD_78c00250ce7ec60f(CTX *c, NODE *n);
+static inline VALUE SD_c895d5b9f128d45b(CTX *c, NODE *n);
+static VALUE
+SD_59c70f9e825c2619(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_78c00250ce7ec60f,
+        n->u.node_seq.next,
+        SD_c895d5b9f128d45b
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))
+static inline VALUE SD_7b2e01b2db6424b7(CTX *c, NODE *n);
+static inline VALUE SD_59c70f9e825c2619(CTX *c, NODE *n);
+static VALUE
+SD_8c7f5ea8050e895(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_7b2e01b2db6424b7,
+        n->u.node_seq.next,
+        SD_59c70f9e825c2619
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))
+static inline VALUE SD_755401bf26f534d3(CTX *c, NODE *n);
+static inline VALUE SD_8c7f5ea8050e895(CTX *c, NODE *n);
+static VALUE
+SD_5c1ab4f2efb3c97f(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_755401bf26f534d3,
+        n->u.node_seq.next,
+        SD_8c7f5ea8050e895
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))
+static inline VALUE SD_7592029365b70125(CTX *c, NODE *n);
+static inline VALUE SD_5c1ab4f2efb3c97f(CTX *c, NODE *n);
+static VALUE
+SD_d08f683fd4e5e8f6(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_7592029365b70125,
+        n->u.node_seq.next,
+        SD_5c1ab4f2efb3c97f
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))
+static inline VALUE SD_4ae800a788c24d31(CTX *c, NODE *n);
+static inline VALUE SD_d08f683fd4e5e8f6(CTX *c, NODE *n);
+static VALUE
+SD_f498fcc8a013017e(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_4ae800a788c24d31,
+        n->u.node_seq.next,
+        SD_d08f683fd4e5e8f6
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))
+static inline VALUE SD_755600a1df1e3528(CTX *c, NODE *n);
+static inline VALUE SD_f498fcc8a013017e(CTX *c, NODE *n);
+static VALUE
+SD_68af53ce3b8a6fb4(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_755600a1df1e3528,
+        n->u.node_seq.next,
+        SD_f498fcc8a013017e
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))
+static inline VALUE SD_f4fbf52ef4d9aef2(CTX *c, NODE *n);
+static inline VALUE SD_68af53ce3b8a6fb4(CTX *c, NODE *n);
+static VALUE
+SD_f6dfb5708223a3d1(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_f4fbf52ef4d9aef2,
+        n->u.node_seq.next,
+        SD_68af53ce3b8a6fb4
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))))
+static inline VALUE SD_f78bf823a11aafe7(CTX *c, NODE *n);
+static inline VALUE SD_f6dfb5708223a3d1(CTX *c, NODE *n);
+static VALUE
+SD_47ebd1f142f2feb6(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_f78bf823a11aafe7,
+        n->u.node_seq.next,
+        SD_f6dfb5708223a3d1
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))
+static inline VALUE SD_e427f60a8063b54e(CTX *c, NODE *n);
+static inline VALUE SD_47ebd1f142f2feb6(CTX *c, NODE *n);
+static VALUE
+SD_d1c610852046aaa9(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_e427f60a8063b54e,
+        n->u.node_seq.next,
+        SD_47ebd1f142f2feb6
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))))))
+static inline VALUE SD_e427f28c74fa9270(CTX *c, NODE *n);
+static inline VALUE SD_d1c610852046aaa9(CTX *c, NODE *n);
+static VALUE
+SD_5a5af58e43901388(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_e427f28c74fa9270,
+        n->u.node_seq.next,
+        SD_d1c610852046aaa9
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))
+static inline VALUE SD_e5c3f14dabfe3364(CTX *c, NODE *n);
+static inline VALUE SD_5a5af58e43901388(CTX *c, NODE *n);
+static VALUE
+SD_8225a3479f41a3c2(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_e5c3f14dabfe3364,
+        n->u.node_seq.next,
+        SD_5a5af58e43901388
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))))))))
+static inline VALUE SD_f773f42f528baefc(CTX *c, NODE *n);
+static inline VALUE SD_8225a3479f41a3c2(CTX *c, NODE *n);
+static VALUE
+SD_53d5f0967e223ffa(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_f773f42f528baefc,
+        n->u.node_seq.next,
+        SD_8225a3479f41a3c2
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))
+static inline VALUE SD_e5cff211ec6037fd(CTX *c, NODE *n);
+static inline VALUE SD_53d5f0967e223ffa(CTX *c, NODE *n);
+static VALUE
+SD_5d902c96bf18a335(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_e5cff211ec6037fd,
+        n->u.node_seq.next,
+        SD_53d5f0967e223ffa
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))))))))))
+static inline VALUE SD_e4280d332d2c16bc(CTX *c, NODE *n);
+static inline VALUE SD_5d902c96bf18a335(CTX *c, NODE *n);
+static VALUE
+SD_c5ad7146f8c3c88d(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_e4280d332d2c16bc,
+        n->u.node_seq.next,
+        SD_5d902c96bf18a335
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))
+static inline VALUE SD_f4940dcbcfc7e862(CTX *c, NODE *n);
+static inline VALUE SD_c5ad7146f8c3c88d(CTX *c, NODE *n);
+static VALUE
+SD_92f417be4a96363d(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_f4940dcbcfc7e862,
+        n->u.node_seq.next,
+        SD_c5ad7146f8c3c88d
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))))))))))))
+static inline VALUE SD_e77bf0babec9e9d1(CTX *c, NODE *n);
+static inline VALUE SD_92f417be4a96363d(CTX *c, NODE *n);
+static VALUE
+SD_d85431169afd91f5(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_e77bf0babec9e9d1,
+        n->u.node_seq.next,
+        SD_92f417be4a96363d
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))
+static inline VALUE SD_cec4fdb807293070(CTX *c, NODE *n);
+static inline VALUE SD_d85431169afd91f5(CTX *c, NODE *n);
+static VALUE
+SD_19e5b2da92e6b364(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_cec4fdb807293070,
+        n->u.node_seq.next,
+        SD_d85431169afd91f5
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))))))))))))))
+static inline VALUE SD_cec4fe57e422615d(CTX *c, NODE *n);
+static inline VALUE SD_19e5b2da92e6b364(CTX *c, NODE *n);
+static VALUE
+SD_df6e34c94c311cc9(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_cec4fe57e422615d,
+        n->u.node_seq.next,
+        SD_19e5b2da92e6b364
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))
+static inline VALUE SD_ce84e389884314ec(CTX *c, NODE *n);
+static inline VALUE SD_df6e34c94c311cc9(CTX *c, NODE *n);
+static VALUE
+SD_16ae9edafcd3a304(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_ce84e389884314ec,
+        n->u.node_seq.next,
+        SD_df6e34c94c311cc9
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))))))))))))))))
+static inline VALUE SD_c90cfc95bd89d666(CTX *c, NODE *n);
+static inline VALUE SD_16ae9edafcd3a304(CTX *c, NODE *n);
+static VALUE
+SD_5578fb003ee88b90(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_c90cfc95bd89d666,
+        n->u.node_seq.next,
+        SD_16ae9edafcd3a304
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))
+static inline VALUE SD_cfc4e1bf767a3df5(CTX *c, NODE *n);
+static inline VALUE SD_5578fb003ee88b90(CTX *c, NODE *n);
+static VALUE
+SD_995372e10e5edde0(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_cfc4e1bf767a3df5,
+        n->u.node_seq.next,
+        SD_5578fb003ee88b90
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))))))))))))))))))
+static inline VALUE SD_cfc4e2d983da3e16(CTX *c, NODE *n);
+static inline VALUE SD_995372e10e5edde0(CTX *c, NODE *n);
+static VALUE
+SD_5ea45b8eb0e91817(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_cfc4e2d983da3e16,
+        n->u.node_seq.next,
+        SD_995372e10e5edde0
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))))
+static inline VALUE SD_ce04e7bb643e6999(CTX *c, NODE *n);
+static inline VALUE SD_5ea45b8eb0e91817(CTX *c, NODE *n);
+static VALUE
+SD_937852df7686d85a(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_ce04e7bb643e6999,
+        n->u.node_seq.next,
+        SD_5ea45b8eb0e91817
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))))))))))))))))))))
+static inline VALUE SD_ce9ce63f0cda0c1d(CTX *c, NODE *n);
+static inline VALUE SD_937852df7686d85a(CTX *c, NODE *n);
+static VALUE
+SD_dade97e2768e9feb(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_ce9ce63f0cda0c1d,
+        n->u.node_seq.next,
+        SD_937852df7686d85a
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))))))
+static inline VALUE SD_c3e4b929c0f9b00f(CTX *c, NODE *n);
+static inline VALUE SD_dade97e2768e9feb(CTX *c, NODE *n);
+static VALUE
+SD_e2a74aaf8ab0509(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_c3e4b929c0f9b00f,
+        n->u.node_seq.next,
+        SD_dade97e2768e9feb
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1))))))))))))))))))))))))))))))))))
+static inline VALUE SD_c3c4b800fa4108bd(CTX *c, NODE *n);
+static inline VALUE SD_e2a74aaf8ab0509(CTX *c, NODE *n);
+static VALUE
+SD_fb29a71850ae3c5e(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_seq(c, n, 
+        n->u.node_seq.head,
+        SD_c3c4b800fa4108bd,
+        n->u.node_seq.next,
+        SD_e2a74aaf8ab0509
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_scope 0 (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))))))) (node_nil 0))
+static inline VALUE SD_fb29a71850ae3c5e(CTX *c, NODE *n);
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static VALUE
+SD_9e321cf8ac365e94(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_scope(c, n, 
+        0,
+        n->u.node_scope.body,
+        SD_fb29a71850ae3c5e,
+        n->u.node_scope.capture,
+        SD_41792e3d035d1de8
+    );
+    dispatch_info(c, n, true);
+    return v;
+}
+
+// (node_while (node_lt (node_ident_global "i") (node_num 9000000)) (node_scope 0 (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))))))) (node_nil 0)))
+static inline VALUE SD_88f10de028cb4ce4(CTX *c, NODE *n);
+static inline VALUE SD_9e321cf8ac365e94(CTX *c, NODE *n);
+static VALUE
+SD_cf7184f66d832662(CTX * restrict c,  NODE * restrict n)
+{
+    dispatch_info(c, n, false);
+    VALUE v = EVAL_node_while(c, n, 
+        n->u.node_while.cond,
+        SD_88f10de028cb4ce4,
+        n->u.node_while.body,
+        SD_9e321cf8ac365e94
     );
     dispatch_info(c, n, true);
     return v;
@@ -2782,16 +2974,16 @@ SD_fff157a4415ef14(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))
-static inline VALUE SD_95f89029a98ff4ad(CTX *c, NODE *n);
+// (node_seq (node_while (node_lt (node_ident_global "i") (node_num 9000000)) (node_scope 0 (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))))))) (node_nil 0))) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))
+static inline VALUE SD_cf7184f66d832662(CTX *c, NODE *n);
 static inline VALUE SD_fff157a4415ef14(CTX *c, NODE *n);
 static VALUE
-SD_50d09fe53a642c98(CTX * restrict c,  NODE * restrict n)
+SD_a91c16bb1e2f2284(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_95f89029a98ff4ad,
+        SD_cf7184f66d832662,
         n->u.node_seq.next,
         SD_fff157a4415ef14
     );
@@ -2799,341 +2991,86 @@ SD_50d09fe53a642c98(CTX * restrict c,  NODE * restrict n)
     return v;
 }
 
-// (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))
-static inline VALUE SD_23efd600dd43adbb(CTX *c, NODE *n);
-static inline VALUE SD_50d09fe53a642c98(CTX *c, NODE *n);
+// (node_seq (node_var_declaration_global "i" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "i") (node_num 9000000)) (node_scope 0 (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))))))) (node_nil 0))) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))
+static inline VALUE SD_bae4d72626d3a8eb(CTX *c, NODE *n);
+static inline VALUE SD_a91c16bb1e2f2284(CTX *c, NODE *n);
 static VALUE
-SD_70d86dce21e413b9(CTX * restrict c,  NODE * restrict n)
+SD_53b8dd85e571208a(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_23efd600dd43adbb,
+        SD_bae4d72626d3a8eb,
         n->u.node_seq.next,
-        SD_50d09fe53a642c98
+        SD_a91c16bb1e2f2284
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))
-static inline VALUE SD_1ac09c7871c49f39(CTX *c, NODE *n);
-static inline VALUE SD_70d86dce21e413b9(CTX *c, NODE *n);
-static VALUE
-SD_acba6edd6085b902(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_1ac09c7871c49f39,
-        n->u.node_seq.next,
-        SD_70d86dce21e413b9
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))
-static inline VALUE SD_554b6f98c0e1a593(CTX *c, NODE *n);
-static inline VALUE SD_acba6edd6085b902(CTX *c, NODE *n);
-static VALUE
-SD_562118915a3aeb6(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_554b6f98c0e1a593,
-        n->u.node_seq.next,
-        SD_acba6edd6085b902
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))))
-static inline VALUE SD_a5ddc9b895ab1d33(CTX *c, NODE *n);
-static inline VALUE SD_562118915a3aeb6(CTX *c, NODE *n);
-static VALUE
-SD_c58504fc958ac83c(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_a5ddc9b895ab1d33,
-        n->u.node_seq.next,
-        SD_562118915a3aeb6
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))))
-static inline VALUE SD_1e61e32ecf1ca6aa(CTX *c, NODE *n);
-static inline VALUE SD_c58504fc958ac83c(CTX *c, NODE *n);
-static VALUE
-SD_d9995b22e8441c95(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_1e61e32ecf1ca6aa,
-        n->u.node_seq.next,
-        SD_c58504fc958ac83c
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))))))
-static inline VALUE SD_9c701cce59e1e646(CTX *c, NODE *n);
-static inline VALUE SD_d9995b22e8441c95(CTX *c, NODE *n);
-static VALUE
-SD_8b363cc28cbc7c7b(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_9c701cce59e1e646,
-        n->u.node_seq.next,
-        SD_d9995b22e8441c95
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))))))
-static inline VALUE SD_fa428719a0f55c96(CTX *c, NODE *n);
-static inline VALUE SD_8b363cc28cbc7c7b(CTX *c, NODE *n);
-static VALUE
-SD_b60631fdc33b0e5a(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_fa428719a0f55c96,
-        n->u.node_seq.next,
-        SD_8b363cc28cbc7c7b
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))))))))
-static inline VALUE SD_b974d8b623bc9489(CTX *c, NODE *n);
-static inline VALUE SD_b60631fdc33b0e5a(CTX *c, NODE *n);
-static VALUE
-SD_242cb71edd8c39f4(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_b974d8b623bc9489,
-        n->u.node_seq.next,
-        SD_b60631fdc33b0e5a
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))))))))
-static inline VALUE SD_d2f12153cea1bebd(CTX *c, NODE *n);
-static inline VALUE SD_242cb71edd8c39f4(CTX *c, NODE *n);
-static VALUE
-SD_9b29f709715014cb(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_d2f12153cea1bebd,
-        n->u.node_seq.next,
-        SD_242cb71edd8c39f4
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))))))))))
-static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
-static inline VALUE SD_9b29f709715014cb(CTX *c, NODE *n);
-static VALUE
-SD_3f17170ad54402ad(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_41792e3d035d1de8,
-        n->u.node_seq.next,
-        SD_9b29f709715014cb
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))) (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))))))))))
-static inline VALUE SD_5cb92ddeaf74cd40(CTX *c, NODE *n);
-static inline VALUE SD_3f17170ad54402ad(CTX *c, NODE *n);
-static VALUE
-SD_bc3849658b30af29(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_5cb92ddeaf74cd40,
-        n->u.node_seq.next,
-        SD_3f17170ad54402ad
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0))) (node_seq (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))) (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))))))))))))
-static inline VALUE SD_a03026ecefe38812(CTX *c, NODE *n);
-static inline VALUE SD_bc3849658b30af29(CTX *c, NODE *n);
-static VALUE
-SD_6acadb6735e7a2c4(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_a03026ecefe38812,
-        n->u.node_seq.next,
-        SD_bc3849658b30af29
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0))) (node_seq (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))) (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))))))))))))
-static inline VALUE SD_1ac09c7871c49f39(CTX *c, NODE *n);
-static inline VALUE SD_6acadb6735e7a2c4(CTX *c, NODE *n);
-static VALUE
-SD_a2cff3745c89ce37(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_1ac09c7871c49f39,
-        n->u.node_seq.next,
-        SD_6acadb6735e7a2c4
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_ident_global "stretchDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0))) (node_seq (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))) (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))))))))))))))
-static inline VALUE SD_1cd3a3dfe9b90aae(CTX *c, NODE *n);
-static inline VALUE SD_a2cff3745c89ce37(CTX *c, NODE *n);
-static VALUE
-SD_84343afa6d7fc75c(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_1cd3a3dfe9b90aae,
-        n->u.node_seq.next,
-        SD_a2cff3745c89ce37
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_print (node_obj_string "stretch tree of depth:")) (node_seq (node_print (node_ident_global "stretchDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0))) (node_seq (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))) (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))))))))))))))
-static inline VALUE SD_c50314595c0abe72(CTX *c, NODE *n);
-static inline VALUE SD_84343afa6d7fc75c(CTX *c, NODE *n);
-static VALUE
-SD_5531b5c14978d9f1(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_c50314595c0abe72,
-        n->u.node_seq.next,
-        SD_84343afa6d7fc75c
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_var_declaration_global "start" (node_clock 0)) (node_seq (node_print (node_obj_string "stretch tree of depth:")) (node_seq (node_print (node_ident_global "stretchDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0))) (node_seq (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))) (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))))))))))))))))
+// (node_seq (node_var_declaration_global "start" (node_clock 0)) (node_seq (node_var_declaration_global "i" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "i") (node_num 9000000)) (node_scope 0 (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))))))) (node_nil 0))) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))
 static inline VALUE SD_7b4d305f5efd1f2f(CTX *c, NODE *n);
-static inline VALUE SD_5531b5c14978d9f1(CTX *c, NODE *n);
+static inline VALUE SD_53b8dd85e571208a(CTX *c, NODE *n);
 static VALUE
-SD_68bcd99c1cb4df5d(CTX * restrict c,  NODE * restrict n)
+SD_6a35f058b8bca5e4(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
         SD_7b4d305f5efd1f2f,
         n->u.node_seq.next,
-        SD_5531b5c14978d9f1
+        SD_53b8dd85e571208a
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_seq (node_var_declaration_global "stretchDepth" (node_add (node_ident_global "maxDepth") (node_num 1))) (node_seq (node_var_declaration_global "start" (node_clock 0)) (node_seq (node_print (node_obj_string "stretch tree of depth:")) (node_seq (node_print (node_ident_global "stretchDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0))) (node_seq (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))) (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))))))))))))))))
-static inline VALUE SD_7b4c43a9a84ba1f6(CTX *c, NODE *n);
-static inline VALUE SD_68bcd99c1cb4df5d(CTX *c, NODE *n);
+// (node_seq (node_var_declaration_global "foo" (node_call (node_ident_global "Foo") 0 (node_nil 0))) (node_seq (node_var_declaration_global "start" (node_clock 0)) (node_seq (node_var_declaration_global "i" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "i") (node_num 9000000)) (node_scope 0 (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))))))) (node_nil 0))) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))
+static inline VALUE SD_50f89770c8596675(CTX *c, NODE *n);
+static inline VALUE SD_6a35f058b8bca5e4(CTX *c, NODE *n);
 static VALUE
-SD_759c8216192f246e(CTX * restrict c,  NODE * restrict n)
+SD_577cdf2d8a41ddfc(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_7b4c43a9a84ba1f6,
+        SD_50f89770c8596675,
         n->u.node_seq.next,
-        SD_68bcd99c1cb4df5d
+        SD_6a35f058b8bca5e4
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_seq (node_var_declaration_global "maxDepth" (node_num 16)) (node_seq (node_var_declaration_global "stretchDepth" (node_add (node_ident_global "maxDepth") (node_num 1))) (node_seq (node_var_declaration_global "start" (node_clock 0)) (node_seq (node_print (node_obj_string "stretch tree of depth:")) (node_seq (node_print (node_ident_global "stretchDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0))) (node_seq (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))) (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))))))))))))))))))
-static inline VALUE SD_2263b90d1ff97053(CTX *c, NODE *n);
-static inline VALUE SD_759c8216192f246e(CTX *c, NODE *n);
+// (node_seq (node_seq (node_var_declaration_global "Foo" (node_obj_class "Foo")) (node_seq (node_nil 0) (node_seq (node_method_declaration "method0" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method1" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method2" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method3" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method4" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))))))))))))))))))) (node_seq (node_var_declaration_global "foo" (node_call (node_ident_global "Foo") 0 (node_nil 0))) (node_seq (node_var_declaration_global "start" (node_clock 0)) (node_seq (node_var_declaration_global "i" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "i") (node_num 9000000)) (node_scope 0 (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))))))) (node_nil 0))) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))))
+static inline VALUE SD_e0d895e50bb03285(CTX *c, NODE *n);
+static inline VALUE SD_577cdf2d8a41ddfc(CTX *c, NODE *n);
 static VALUE
-SD_5360616af1570dce(CTX * restrict c,  NODE * restrict n)
+SD_d23d1d8da4229d47(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_2263b90d1ff97053,
+        SD_e0d895e50bb03285,
         n->u.node_seq.next,
-        SD_759c8216192f246e
+        SD_577cdf2d8a41ddfc
     );
     dispatch_info(c, n, true);
     return v;
 }
 
-// (node_seq (node_var_declaration_global "minDepth" (node_num 4)) (node_seq (node_var_declaration_global "maxDepth" (node_num 16)) (node_seq (node_var_declaration_global "stretchDepth" (node_add (node_ident_global "maxDepth") (node_num 1))) (node_seq (node_var_declaration_global "start" (node_clock 0)) (node_seq (node_print (node_obj_string "stretch tree of depth:")) (node_seq (node_print (node_ident_global "stretchDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0))) (node_seq (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))) (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))))))))))))))))))
-static inline VALUE SD_2580d471520ada99(CTX *c, NODE *n);
-static inline VALUE SD_5360616af1570dce(CTX *c, NODE *n);
+// (node_seq (node_nil 0) (node_seq (node_seq (node_var_declaration_global "Foo" (node_obj_class "Foo")) (node_seq (node_nil 0) (node_seq (node_method_declaration "method0" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method1" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method2" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method3" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method4" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method5" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method6" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method7" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method8" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method9" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method10" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method11" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method12" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method13" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method14" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method15" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method16" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method17" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method18" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method19" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method20" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method21" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method22" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method23" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method24" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method25" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method26" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method27" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_seq (node_method_declaration "method28" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo")) (node_method_declaration "method29" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_nil 0) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Foo"))))))))))))))))))))))))))))))))) (node_seq (node_var_declaration_global "foo" (node_call (node_ident_global "Foo") 0 (node_nil 0))) (node_seq (node_var_declaration_global "start" (node_clock 0)) (node_seq (node_var_declaration_global "i" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "i") (node_num 9000000)) (node_scope 0 (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method0" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method1" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method2" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method3" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method4" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method5" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method6" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method7" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method8" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method9" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method10" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method11" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method12" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method13" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method14" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method15" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method16" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method17" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method18" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method19" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method20" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method21" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method22" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method23" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method24" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method25" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method26" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method27" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method28" 0 (node_nil 0))) (node_seq (node_expr_stmt (node_invoke (node_ident_global "foo") "method29" 0 (node_nil 0))) (node_expr_stmt (node_assignment_global "i" (node_add (node_ident_global "i") (node_num 1)))))))))))))))))))))))))))))))))) (node_nil 0))) (node_print (node_sub (node_clock 0) (node_ident_global "start")))))))))
+static inline VALUE SD_41792e3d035d1de8(CTX *c, NODE *n);
+static inline VALUE SD_d23d1d8da4229d47(CTX *c, NODE *n);
 static VALUE
-SD_8339a0f45ef9dad3(CTX * restrict c,  NODE * restrict n)
+SD_e4087e8e80768a29(CTX * restrict c,  NODE * restrict n)
 {
     dispatch_info(c, n, false);
     VALUE v = EVAL_node_seq(c, n, 
         n->u.node_seq.head,
-        SD_2580d471520ada99,
+        SD_41792e3d035d1de8,
         n->u.node_seq.next,
-        SD_5360616af1570dce
-    );
-    dispatch_info(c, n, true);
-    return v;
-}
-
-// (node_seq (node_seq (node_var_declaration_global "Tree" (node_obj_class "Tree")) (node_seq (node_nil 0) (node_seq (node_method_declaration "init" (node_obj_closure (node_obj_function 2 (node_scope 3 (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "item" (node_ident_local 1))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "depth" (node_ident_local 2))) (node_if (node_gt (node_ident_local 2) (node_num 0)) (node_scope 1 (node_seq (node_var_declaration_local 3 (node_add (node_ident_local 1) (node_ident_local 1))) (node_seq (node_expr_stmt (node_assignment_local 2 (node_sub (node_ident_local 2) (node_num 1)))) (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_sub (node_ident_local 3) (node_num 1))) (node_args 2 (node_ident_local 2)))))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 3)) (node_args 2 (node_ident_local 2))))))))) (node_set_capture 0 0)) (node_scope 0 (node_seq (node_expr_stmt (node_set_property (node_ident_local 0) "left" (node_nil 0))) (node_expr_stmt (node_set_property (node_ident_local 0) "right" (node_nil 0)))) (node_nil 0))))) (node_nil 0)) (node_seq (node_set_capture 2 0) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) 0) (node_nil 0)) (node_ident_global "Tree")) (node_method_declaration "check" (node_obj_closure (node_obj_function 0 (node_scope 1 (node_scope 0 (node_seq (node_if (node_eq (node_get_property (node_ident_local 0) "left") (node_nil 0)) (node_scope 0 (node_return (node_get_property (node_ident_local 0) "item")) (node_nil 0)) (node_nil 0)) (node_return (node_sub (node_add (node_get_property (node_ident_local 0) "item") (node_invoke (node_get_property (node_ident_local 0) "left") "check" 0 (node_nil 0))) (node_invoke (node_get_property (node_ident_local 0) "right") "check" 0 (node_nil 0))))) (node_nil 0)) (node_set_capture 0 0)) 0) (node_nil 0)) (node_ident_global "Tree"))))) (node_seq (node_var_declaration_global "minDepth" (node_num 4)) (node_seq (node_var_declaration_global "maxDepth" (node_num 16)) (node_seq (node_var_declaration_global "stretchDepth" (node_add (node_ident_global "maxDepth") (node_num 1))) (node_seq (node_var_declaration_global "start" (node_clock 0)) (node_seq (node_print (node_obj_string "stretch tree of depth:")) (node_seq (node_print (node_ident_global "stretchDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "stretchDepth")))) "check" 0 (node_nil 0))) (node_seq (node_var_declaration_global "longLivedTree" (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_num 0)) (node_args 2 (node_ident_global "maxDepth"))))) (node_seq (node_nil 0) (node_seq (node_var_declaration_global "iterations" (node_num 1)) (node_seq (node_var_declaration_global "d" (node_num 0)) (node_seq (node_while (node_lt (node_ident_global "d") (node_ident_global "maxDepth")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_mul (node_ident_global "iterations") (node_num 2)))) (node_expr_stmt (node_assignment_global "d" (node_add (node_ident_global "d") (node_num 1))))) (node_nil 0))) (node_seq (node_var_declaration_global "depth" (node_ident_global "minDepth")) (node_seq (node_while (node_lt (node_ident_global "depth") (node_ident_global "stretchDepth")) (node_scope 2 (node_seq (node_var_declaration_local 0 (node_num 0)) (node_seq (node_var_declaration_local 1 (node_num 1)) (node_seq (node_while (node_le (node_ident_local 1) (node_ident_global "iterations")) (node_scope 0 (node_seq (node_expr_stmt (node_assignment_local 0 (node_add (node_add (node_ident_local 0) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_ident_local 1)) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))) (node_invoke (node_call (node_ident_global "Tree") 2 (node_seq (node_args 1 (node_unary_sub (node_ident_local 1))) (node_args 2 (node_ident_global "depth")))) "check" 0 (node_nil 0))))) (node_expr_stmt (node_assignment_local 1 (node_add (node_ident_local 1) (node_num 1))))) (node_nil 0))) (node_seq (node_print (node_obj_string "num trees:")) (node_seq (node_print (node_mul (node_ident_global "iterations") (node_num 2))) (node_seq (node_print (node_obj_string "depth:")) (node_seq (node_print (node_ident_global "depth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_ident_local 0)) (node_seq (node_expr_stmt (node_assignment_global "iterations" (node_div (node_ident_global "iterations") (node_num 4)))) (node_expr_stmt (node_assignment_global "depth" (node_add (node_ident_global "depth") (node_num 2)))))))))))))) (node_seq (node_set_capture 1 0) (node_set_capture 0 0)))) (node_seq (node_print (node_obj_string "long lived tree of depth:")) (node_seq (node_print (node_ident_global "maxDepth")) (node_seq (node_print (node_obj_string "check:")) (node_seq (node_print (node_invoke (node_ident_global "longLivedTree") "check" 0 (node_nil 0))) (node_seq (node_print (node_obj_string "elapsed:")) (node_print (node_sub (node_clock 0) (node_ident_global "start"))))))))))))))))))))))))
-static inline VALUE SD_f08b888a2dd972bc(CTX *c, NODE *n);
-static inline VALUE SD_8339a0f45ef9dad3(CTX *c, NODE *n);
-static VALUE
-SD_ffc8c11070e4d56f(CTX * restrict c,  NODE * restrict n)
-{
-    dispatch_info(c, n, false);
-    VALUE v = EVAL_node_seq(c, n, 
-        n->u.node_seq.head,
-        SD_f08b888a2dd972bc,
-        n->u.node_seq.next,
-        SD_8339a0f45ef9dad3
+        SD_d23d1d8da4229d47
     );
     dispatch_info(c, n, true);
     return v;
@@ -3141,19 +3078,14 @@ SD_ffc8c11070e4d56f(CTX * restrict c,  NODE * restrict n)
 
 struct specialized_code sc_entries[] = {
     { // main
-     .hash = 0xffc8c11070e4d56fLL,
-     .dispatcher_name = "SD_ffc8c11070e4d56f",
-     .dispatcher      = SD_ffc8c11070e4d56f,
+     .hash = 0xe4087e8e80768a29LL,
+     .dispatcher_name = "SD_e4087e8e80768a29",
+     .dispatcher      = SD_e4087e8e80768a29,
     },
-    { // Tree.init
-     .hash = 0x40d0c82d15510c36LL,
-     .dispatcher_name = "SD_40d0c82d15510c36",
-     .dispatcher      = SD_40d0c82d15510c36,
-    },
-    { // Tree.check
-     .hash = 0xeffd0875a785b2b7LL,
-     .dispatcher_name = "SD_effd0875a785b2b7",
-     .dispatcher      = SD_effd0875a785b2b7,
+    { // Foo.method0
+     .hash = 0x63160d55b3d8d9f2LL,
+     .dispatcher_name = "SD_63160d55b3d8d9f2",
+     .dispatcher      = SD_63160d55b3d8d9f2,
     },
 };
 
