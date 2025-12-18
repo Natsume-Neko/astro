@@ -149,7 +149,8 @@ NODE_DEF
 node_args(CTX * restrict c, NODE * restrict n, uint32_t index, NODE * restrict val)
 {
     VALUE val_val = EVAL_ARG(c, val);
-    c->locals[c->sp + index] = val_val;
+    VALUE *base = c->arg_base != NULL ? c->arg_base : &c->locals[c->sp];
+    base[index] = val_val;
     return (VALUE) {
         .type = NIL,
         .value.nil = 0,
@@ -161,9 +162,7 @@ NODE_DEF
 node_if(CTX * restrict c, NODE * restrict n, NODE * restrict cond, NODE * restrict then_node, NODE * restrict else_node)
 {
     VALUE cond_val = EVAL_ARG(c, cond);
-    // asm("# before-if");
     if (cond_val.type == BOOLEAN) {
-        // asm("# after-if-boolean");
         if (cond_val.value.boolean) {
             VALUE val = EVAL_ARG(c, then_node);
             if (check_ret(val) || check_break(val)) {
@@ -460,9 +459,13 @@ node_call(CTX * restrict c, NODE * restrict n, NODE * restrict callee, uint32_t 
             printf("Wrong number of arguments, in function call!\n");
             exit(1); // TODO: Error handling
         }
-        if (arg_count != 0) {
-            EVAL_ARG(c, args);
-        }
+        uint32_t base_sp = c->sp;
+        VALUE *prev_arg_base = c->arg_base;
+        c->arg_base = &c->locals[base_sp];
+        c->sp = base_sp + arg_count;
+        if (arg_count != 0) EVAL_ARG(c, args);
+        c->sp = base_sp;
+        c->arg_base = prev_arg_base;
         c->frame_count++;
         if (c->frame_count >= 64) {
             printf("Call stack too deep!\n");
@@ -478,15 +481,19 @@ node_call(CTX * restrict c, NODE * restrict n, NODE * restrict callee, uint32_t 
         ObjBoundMethod *bound_method = (ObjBoundMethod*)callee_val.value.obj;
         ObjClosure *closure = bound_method->method;
         ObjFunction *function = closure->function;
-        c->locals[c->sp] = bound_method->receiver;
+        uint32_t base_sp = c->sp;
+        VALUE *prev_arg_base = c->arg_base;
+        c->arg_base = &c->locals[base_sp];
+        c->arg_base[0] = bound_method->receiver;
         // I have to repeat them because I have no way to take the arg_dispatcher
         if (arg_count != function->arity) {
             printf("Wrong number of arguments, in function call!\n");
             exit(1); // TODO: Error handling
         }
-        if (arg_count != 0) {
-            EVAL_ARG(c, args);
-        }
+        c->sp = base_sp + arg_count + 1;
+        if (arg_count != 0) EVAL_ARG(c, args);
+        c->sp = base_sp;
+        c->arg_base = prev_arg_base;
         c->frame_count++;
         if (c->frame_count >= 64) {
             printf("Call stack too deep!\n");
@@ -505,7 +512,10 @@ node_call(CTX * restrict c, NODE * restrict n, NODE * restrict callee, uint32_t 
         if (table_get(&klass->methods, c->init_string, &initializer)) {
             ObjClosure *closure = (ObjClosure*)initializer.value.obj;
             ObjFunction *function = closure->function;
-            c->locals[c->sp] = (VALUE) {
+            uint32_t base_sp = c->sp;
+            VALUE *prev_arg_base = c->arg_base;
+            c->arg_base = &c->locals[base_sp];
+            c->arg_base[0] = (VALUE) {
                 .type = OBJ,
                 .value.obj = instance
             };
@@ -513,9 +523,10 @@ node_call(CTX * restrict c, NODE * restrict n, NODE * restrict callee, uint32_t 
                 printf("Wrong number of arguments, in function call!\n");
                 exit(1); // TODO: Error handling
             }
-            if (arg_count != 0) {
-                EVAL_ARG(c, args);
-            }
+            c->sp = base_sp + arg_count + 1;
+            if (arg_count != 0) EVAL_ARG(c, args);
+            c->sp = base_sp;
+            c->arg_base = prev_arg_base;
             c->frame_count++;
             if (c->frame_count >= 64) {
                 printf("Call stack too deep!\n");
@@ -556,14 +567,18 @@ node_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance, ObjSt
         }
         ObjClosure *closure = (ObjClosure*)method_val.value.obj;
         ObjFunction *function = closure->function;
-        c->locals[c->sp] = instance_val;
+        uint32_t base_sp = c->sp;
+        VALUE *prev_arg_base = c->arg_base;
+        c->arg_base = &c->locals[base_sp];
+        c->arg_base[0] = instance_val;
         if (arg_count != function->arity) {
             printf("Wrong number of arguments, in function call!\n");
             exit(1); // TODO: Error handling
         }
-        if (arg_count != 0) {
-            EVAL_ARG(c, args);
-        }
+        c->sp = base_sp + arg_count + 1;
+        if (arg_count != 0) EVAL_ARG(c, args);
+        c->sp = base_sp;
+        c->arg_base = prev_arg_base;
         c->frame_count++;
         if (c->frame_count >= 64) {
             printf("Call stack too deep!\n");
@@ -599,7 +614,10 @@ node_super_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance,
         }
         ObjClosure *closure = (ObjClosure*)method_val.value.obj;
         ObjFunction *function = closure->function;
-        c->locals[c->sp] = (VALUE) {
+        uint32_t base_sp = c->sp;
+        VALUE *prev_arg_base = c->arg_base;
+        c->arg_base = &c->locals[base_sp];
+        c->arg_base[0] = (VALUE) {
             .type = OBJ,
             .value.obj = (Obj *)instance_obj
         };
@@ -607,9 +625,10 @@ node_super_invoke(CTX * restrict c, NODE * restrict n, NODE * restrict instance,
             printf("Wrong number of arguments, in function call!\n");
             exit(1); // TODO: Error handling
         }
-        if (arg_count != 0) {
-            EVAL_ARG(c, args);
-        }
+        c->sp = base_sp + arg_count + 1;
+        if (arg_count != 0) EVAL_ARG(c, args);
+        c->sp = base_sp;
+        c->arg_base = prev_arg_base;
         c->frame_count++;
         if (c->frame_count >= 64) {
             printf("Call stack too deep!\n");

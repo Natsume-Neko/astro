@@ -156,6 +156,7 @@ typedef struct CTX_struct {
     VALUE locals[MAX_INT8 * MAX_FRAME];
     bool is_captured[MAX_INT8 * MAX_FRAME];
     ObjString* init_string;
+    VALUE* arg_base;
 
     // Tmps
     Upvalue upvalues_[MAX_INT8];

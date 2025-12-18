@@ -1,0 +1,234 @@
+// ==========================================
+// 1. Data Structures (AST & Runtime)
+// ==========================================
+
+class Cons {
+  init(car, cdr) {
+    this.car = car;
+    this.cdr = cdr;
+    this.type = "cons";
+  }
+}
+
+class Symbol {
+  init(name) {
+    this.name = name;
+    this.type = "sym";
+  }
+}
+
+class Num {
+  init(val) {
+    this.val = val;
+    this.type = "num";
+  }
+}
+
+class Func {
+  init(params, body, closure) {
+    this.params = params;
+    this.body = body;
+    this.closure = closure;
+    this.type = "func";
+  }
+}
+
+class Env {
+  init(parent) {
+    this.parent = parent;
+    this.vars = nil; 
+    this.vals = nil; 
+  }
+
+  lookup(name) {
+    var v = this.vars;
+    var val = this.vals;
+    while (v != nil) {
+      if (v.car == name) return val.car;
+      v = v.cdr;
+      val = val.cdr;
+    }
+    if (this.parent != nil) return this.parent.lookup(name);
+    print "Undefined variable: ";
+    print name;
+    return nil;
+  }
+
+  define(name, val) {
+    this.vars = Cons(name, this.vars);
+    this.vals = Cons(val, this.vals);
+  }
+}
+
+// ==========================================
+// 2. Interpreter Logic 
+// ==========================================
+
+fun mapEval(list, env) {
+  if (list == nil) return nil;
+  var head = eval(list.car, env);
+  var tail = mapEval(list.cdr, env);
+  return Cons(head, tail);
+}
+
+fun apply(fn, args) {
+  if (fn.type == "func") {
+    var newEnv = Env(fn.closure);
+    var param = fn.params;
+    var arg = args;
+    
+    while (param != nil) {
+      if (arg == nil) {
+        print "Error: Not enough arguments";
+        return nil;
+      }
+      newEnv.define(param.car.name, arg.car);
+      param = param.cdr;
+      arg = arg.cdr;
+    }
+    
+    return eval(fn.body, newEnv);
+  }
+  
+  print "Error: Attempt to call non-function";
+  return nil;
+}
+
+fun eval(expr, env) {
+  if (expr == nil) return nil; // Safety check
+
+  if (expr.type == "num") return expr;
+  
+  if (expr.type == "sym") return env.lookup(expr.name);
+
+  if (expr.type == "cons") {
+    var op = expr.car;
+
+    // --- Special Forms ---
+    if (op.type == "sym") {
+      if (op.name == "quote") {
+        return expr.cdr.car;
+      }
+      if (op.name == "define") {
+        var sym = expr.cdr.car.name;
+        var val = eval(expr.cdr.cdr.car, env);
+        env.define(sym, val);
+        return val;
+      }
+      if (op.name == "if") {
+        var cond = eval(expr.cdr.car, env);
+        if (cond.val != 0) {
+          return eval(expr.cdr.cdr.car, env);
+        } else {
+          return eval(expr.cdr.cdr.cdr.car, env);
+        }
+      }
+      if (op.name == "lambda") {
+        var params = expr.cdr.car;
+        var body = expr.cdr.cdr.car;
+        return Func(params, body, env);
+      }
+      
+      // --- Primitives ---
+      if (op.name == "+") {
+        var a = eval(expr.cdr.car, env);
+        var b = eval(expr.cdr.cdr.car, env);
+        return Num(a.val + b.val);
+      }
+      if (op.name == "-") {
+        var a = eval(expr.cdr.car, env);
+        var b = eval(expr.cdr.cdr.car, env);
+        return Num(a.val - b.val);
+      }
+      if (op.name == "<") {
+        var a = eval(expr.cdr.car, env);
+        var b = eval(expr.cdr.cdr.car, env);
+        if (a.val < b.val) return Num(1);
+        return Num(0);
+      }
+    }
+
+    // --- Function Application ---
+    var fn = eval(op, env);
+    var args = mapEval(expr.cdr, env);
+    return apply(fn, args);
+  }
+  
+  return nil;
+}
+
+// ==========================================
+// 3. Benchmark: Fibonacci
+// ==========================================
+
+// Correct List Constructors
+fun list1(a) {
+  return Cons(a, nil);
+}
+fun list2(a, b) {
+  return Cons(a, Cons(b, nil));
+}
+fun list3(a, b, c) {
+  return Cons(a, Cons(b, Cons(c, nil)));
+}
+fun list4(a, b, c, d) {
+  return Cons(a, Cons(b, Cons(c, Cons(d, nil))));
+}
+
+// Rebuilding the AST properly
+// Target: (define fib (lambda (n) (if (< n 2) n (+ (fib (- n 1)) (fib (- n 2))))))
+
+var symFib = Symbol("fib");
+var symN = Symbol("n");
+var symPlus = Symbol("+");
+var symMinus = Symbol("-");
+var symLess = Symbol("<");
+var symIf = Symbol("if");
+var symDefine = Symbol("define");
+var symLambda = Symbol("lambda");
+
+// (< n 2)
+var condExpr = list3(symLess, symN, Num(2));
+
+// (- n 1)
+var sub1 = list3(symMinus, symN, Num(1));
+// (fib (- n 1))
+var rec1 = list2(symFib, sub1);
+
+// (- n 2)
+var sub2 = list3(symMinus, symN, Num(2));
+// (fib (- n 2))
+var rec2 = list2(symFib, sub2);
+
+// (+ (fib...) (fib...))
+var addExpr = list3(symPlus, rec1, rec2);
+
+// (if (< n 2) n (+ ...))
+var ifExpr = list4(symIf, condExpr, symN, addExpr);
+
+// (lambda (n) ...)
+var lambdaParams = list1(symN);
+var lambdaExpr = list3(symLambda, lambdaParams, ifExpr);
+
+// (define fib ...)
+var program = list3(symDefine, symFib, lambdaExpr);
+
+// --- Execution ---
+
+var globalEnv = Env(nil);
+print "Initializing Lox-Lisp...";
+eval(program, globalEnv);
+
+print "Calculating (fib 10)..."; 
+var start = clock();
+
+// (fib 10)
+var call = list2(symFib, Num(15));
+var result = eval(call, globalEnv);
+
+var end = clock();
+
+print "Result (should be 55):";
+print result.val;
+print "Time taken:";
+print end - start;

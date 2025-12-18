@@ -215,5 +215,6 @@ void init_ctx(CTX *c) {
     c->upvalue_count = 0;
     c->open_upvalues = NULL;
     c->init_string = NULL;
+    c->arg_base = NULL;
     c->init_string = copy_string(c, "init", 4);
 }
