@@ -60,7 +60,7 @@ tree-sitter-lox/src/parser.c: tree-sitter-lox/grammar.js
 
 clean: 
 	rm -fv $(NODE_GENFILES) && \
-	rm -fv lox clang_lox clang_lox_sanitize clang_lox_g clang_lox_noop node.s clang_node.s
+	rm -fv lox clang_lox clang_lox_sanitize clang_lox_g clang_lox_noop clang_lox_release node.s clang_node.s
 
 node_specialized.c:
 	touch node_specialized.c
