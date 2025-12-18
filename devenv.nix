@@ -27,5 +27,6 @@
   packages = [ 
     pkgs.libyaml
     pkgs.clang
+    pkgs.perf
   ];
 }
