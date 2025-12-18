@@ -28,5 +28,6 @@
     pkgs.libyaml
     pkgs.clang
     pkgs.perf
+    pkgs.flamegraph
   ];
 }
