@@ -1,0 +1,82 @@
+class Record {
+  init(id, payload, next) {
+    this.id = id;
+    this.payload = payload; // Some string or data
+    this.next = next;       // Linked list pointer
+  }
+}
+
+class Table {
+  init(name) {
+    this.name = name;
+    this.head = nil;
+  }
+
+  // Insert at front (O(1))
+  insert(id, payload) {
+    this.head = Record(id, payload, this.head);
+  }
+}
+
+fun generateData(table, count, offset) {
+  var i = 0;
+  while (i < count) {
+    // Generate IDs with some overlap logic
+    // We reverse i so the list isn't perfectly sorted, making it "messy"
+    var id = (count - i) + offset;
+    table.insert(id, i * 3.14);
+    i = i + 1;
+  }
+}
+
+fun join(tableA, tableB) {
+  var count = 0;
+  var sum = 0;
+
+  var cursorA = tableA.head;
+  while (cursorA != nil) {
+    
+    var cursorB = tableB.head;
+    while (cursorB != nil) {
+      
+      // The JOIN condition: A.id == B.id
+      if (cursorA.id == cursorB.id) {
+        // "Select" logic: do some math on the payload
+        sum = sum + cursorA.payload + cursorB.payload;
+        count = count + 1;
+      }
+      
+      cursorB = cursorB.next;
+    }
+    
+    cursorA = cursorA.next;
+  }
+  return sum;
+}
+
+fun runJoinBenchmark() {
+  var t1 = Table("Users");
+  var t2 = Table("Orders");
+
+  print "Generating Data...";
+  // 500 records each. 500 * 500 = 250,000 iterations.
+  // If your interpreter is fast, increase this to 1000.
+  var size = 500; 
+  
+  generateData(t1, size, 0);   // IDs: 1 to 500
+  generateData(t2, size, 100); // IDs: 101 to 600
+  // Overlap should be IDs 101 to 500 (400 matches)
+
+  print "Starting Join...";
+  var start = clock();
+
+  var result = join(t1, t2);
+
+  print "Join Done.";
+  print "Time:";
+  print clock() - start;
+  print "Result Sum:";
+  print result;
+}
+
+runJoinBenchmark();

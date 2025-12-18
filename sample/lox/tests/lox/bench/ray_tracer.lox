@@ -1,0 +1,185 @@
+// --- Math Helpers ---
+fun abs(n) {
+  if (n < 0) return -n;
+  return n;
+}
+
+fun sqrt(n) {
+  // Newton's method approximation
+  var x = n;
+  var y = 1;
+  var e = 0.000001;
+  while (x - y > e) {
+    x = (x + y) / 2;
+    y = n / x;
+  }
+  return x;
+}
+
+// --- Vector Class ---
+class Vec {
+  init(x, y, z) {
+    this.x = x;
+    this.y = y;
+    this.z = z;
+  }
+
+  plus(v) {
+    return Vec(this.x + v.x, this.y + v.y, this.z + v.z);
+  }
+
+  minus(v) {
+    return Vec(this.x - v.x, this.y - v.y, this.z - v.z);
+  }
+
+  scale(t) {
+    return Vec(this.x * t, this.y * t, this.z * t);
+  }
+
+  dot(v) {
+    return this.x * v.x + this.y * v.y + this.z * v.z;
+  }
+
+  mag() {
+    return sqrt(this.dot(this));
+  }
+
+  unit() {
+    return this.scale(1 / this.mag());
+  }
+}
+
+// --- Ray Class ---
+class Ray {
+  init(origin, dir) {
+    this.origin = origin;
+    this.dir = dir;
+  }
+
+  pointAt(t) {
+    return this.origin.plus(this.dir.scale(t));
+  }
+}
+
+// --- Hit Record ---
+class Hit {
+  init(t, p, normal) {
+    this.t = t;
+    this.p = p;
+    this.normal = normal;
+  }
+}
+
+// --- Sphere ---
+class Sphere {
+  init(center, radius) {
+    this.center = center;
+    this.radius = radius;
+  }
+
+  intersect(ray) {
+    var oc = ray.origin.minus(this.center);
+    var a = ray.dir.dot(ray.dir);
+    var b = 2.0 * oc.dot(ray.dir);
+    var c = oc.dot(oc) - this.radius * this.radius;
+    var discriminant = b * b - 4 * a * c;
+
+    if (discriminant > 0) {
+      var temp = (-b - sqrt(discriminant)) / (2.0 * a);
+      if (temp > 0.001) {
+        var p = ray.pointAt(temp);
+        var normal = p.minus(this.center).scale(1 / this.radius);
+        return Hit(temp, p, normal);
+      }
+    }
+    return nil;
+  }
+}
+
+// --- Scene ---
+class Scene {
+  init() {
+    // Linked list of objects would be better, but fixed for simplicity
+    this.s1 = Sphere(Vec(0, 0, -1), 0.5);
+    this.s2 = Sphere(Vec(0, -100.5, -1), 100); // Ground
+    this.s3 = Sphere(Vec(-1, 0, -1), 0.4); // Left
+  }
+
+  hit(ray) {
+    var closest = 100000;
+    var hitRec = nil;
+
+    var h1 = this.s1.intersect(ray);
+    if (h1 != nil) { 
+      if (h1.t < closest) { closest = h1.t; hitRec = h1; }
+    }
+    
+    var h2 = this.s2.intersect(ray);
+    if (h2 != nil) { 
+      if (h2.t < closest) { closest = h2.t; hitRec = h2; }
+    }
+
+    var h3 = this.s3.intersect(ray);
+    if (h3 != nil) { 
+      if (h3.t < closest) { closest = h3.t; hitRec = h3; }
+    }
+
+    return hitRec;
+  }
+}
+
+fun color(ray, scene) {
+  var rec = scene.hit(ray);
+  if (rec != nil) {
+    // Simple diffuse shading
+    var target = rec.p.plus(rec.normal).plus(randomInUnitSphere());
+    return color(Ray(rec.p, target.minus(rec.p)), scene).scale(0.5);
+  }
+  
+  // Background gradient
+  var unitDir = ray.dir.unit();
+  var t = 0.5 * (unitDir.y + 1.0);
+  var white = Vec(1, 1, 1);
+  var blue = Vec(0.5, 0.7, 1.0);
+  return white.scale(1.0 - t).plus(blue.scale(t));
+}
+
+fun randomInUnitSphere() {
+  // Mock random vector
+  return Vec(0.1, 0.1, 0.1); 
+}
+
+// --- Main Loop ---
+var scene = Scene();
+var lowerLeft = Vec(-2, -1, -1);
+var horizontal = Vec(4, 0, 0);
+var vertical = Vec(0, 2, 0);
+var origin = Vec(0, 0, 0);
+
+print "Start Raytracer";
+var start = clock();
+
+// Resolution reduced for benchmark sanity (20x10)
+// Increase these numbers to increase load linearly
+var nx = 20; 
+var ny = 10; 
+
+var j = ny - 1;
+while (j >= 0) {
+  var i = 0;
+  while (i < nx) {
+    var u = i / nx;
+    var v = j / ny;
+    var dir = lowerLeft.plus(horizontal.scale(u)).plus(vertical.scale(v));
+    var r = Ray(origin, dir);
+    var col = color(r, scene);
+    
+    // Checksum output to prevent total optimization
+    // print col.x + col.y + col.z; 
+    i = i + 1;
+  }
+  j = j - 1;
+}
+
+print "Raytracer Time:";
+print clock() - start;

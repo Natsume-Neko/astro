@@ -12,7 +12,7 @@ module.exports = grammar({
 
   extras: ($) => [
     /\s/, // whitespace
-    $.comment,
+    $._comment,
   ],
 
   word: $ => $.identifier,
@@ -349,7 +349,7 @@ module.exports = grammar({
 
     number: $ => /\d+(\.\d*)?|\.\d+/,
 
-    comment: ($) => token(
+    _comment: ($) => token(
         choice(seq("//", /.*/), seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/")),
     ),
 

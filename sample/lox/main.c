@@ -908,8 +908,6 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         return ALLOC_node_bool(false);
     } else if (strcmp(ts_node_type(cur_node), "group") == 0) {
         return parse(source_code, c, ts_node_child(cur_node, 1));
-    } else if (strcmp(ts_node_type(cur_node), "comment") == 0) {
-        return ALLOC_node_nil(0);
     }
     printf(
         "Error Token: %s\n At position: %d, %d\n", 

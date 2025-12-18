@@ -1,0 +1,73 @@
+class Complex {
+  init(r, i) {
+    this.r = r;
+    this.i = i;
+  }
+}
+
+// Logic to check if a point is in the set
+fun iterate(c, maxIter) {
+  var zr = 0;
+  var zi = 0;
+  var i = 0;
+
+  // z = z^2 + c
+  // z^2 = (zr + zi*i)^2 = zr^2 - zi^2 + 2*zr*zi*i
+  while (i < maxIter) {
+    var r2 = zr * zr;
+    var i2 = zi * zi;
+    
+    // Check divergence: |z| > 2 means r^2 + i^2 > 4
+    if (r2 + i2 > 4.0) return i;
+
+    var nextZi = 2 * zr * zi + c.i;
+    zr = r2 - i2 + c.r;
+    zi = nextZi;
+    
+    i = i + 1;
+  }
+  return 0; // In the set
+}
+
+fun runMandelbrot() {
+  var xMin = -2.0;
+  var xMax = 1.0;
+  var yMin = -1.0;
+  var yMax = 1.0;
+  
+  var width = 78;
+  var height = 30;
+  var maxIter = 1000;
+
+  var dx = (xMax - xMin) / width;
+  var dy = (yMax - yMin) / height;
+
+  var y = 0;
+  var checksum = 0;
+
+  print "Starting Mandelbrot...";
+  var start = clock();
+
+  while (y < height) {
+    var cy = yMin + y * dy;
+    var x = 0;
+    while (x < width) {
+      var cx = xMin + x * dx;
+      var c = Complex(cx, cy);
+      
+      var res = iterate(c, maxIter);
+      checksum = checksum + res;
+      
+      x = x + 1;
+    }
+    y = y + 1;
+  }
+
+  print "Mandelbrot Done.";
+  print "Time:";
+  print clock() - start;
+  print "Checksum (verify correctness):";
+  print checksum;
+}
+
+runMandelbrot();

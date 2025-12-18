@@ -1123,7 +1123,7 @@
       "type": "PATTERN",
       "value": "\\d+(\\.\\d*)?|\\.\\d+"
     },
-    "comment": {
+    "_comment": {
       "type": "TOKEN",
       "content": {
         "type": "CHOICE",
@@ -1169,7 +1169,7 @@
     },
     {
       "type": "SYMBOL",
-      "name": "comment"
+      "name": "_comment"
     }
   ],
   "conflicts": [],
