@@ -18,6 +18,7 @@ build
 .vscode
 
 perf*
+flame*
 assets
 sample/lox/clang_lox
 sample/lox/clang_lox_g

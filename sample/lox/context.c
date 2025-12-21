@@ -15,7 +15,29 @@ ObjString* allocate_string(CTX *c, char* chars, int length, uint32_t hash) {
     string->length = length;
     string->chars = chars;
     string->hash = hash;
+    table_set(&c->strings, string, (VALUE) {
+        .type = NIL,
+        .value.nil = 0,
+    });
     return string;
+}
+
+
+ObjString* table_find_string(Table *table, const char* chars, int length, uint32_t hash) {
+    if (table->count == 0) return NULL;
+
+    uint32_t index = hash & (table->capacity - 1);
+    for (;;) {
+        Entry* entry = &table->entries[index];
+        if (entry->key == NULL) {
+            if (entry->value.type == NIL) return NULL;
+        } else if (entry->key->length == length && 
+                   entry->key->hash == hash && 
+                   strcmp(entry->key->chars, chars) == 0) {
+            return entry->key;
+        }
+        index = (index + 1) & (table->capacity - 1);
+    }
 }
 
 static uint32_t hash_string(const char* key, int length) {
@@ -30,11 +52,20 @@ static uint32_t hash_string(const char* key, int length) {
 ObjString* copy_string(CTX * c, const char* chars, int length) {
     char *heap_chars = strdup(chars);
     uint32_t hash = hash_string(heap_chars, length);
+    ObjString *existing = table_find_string(&c->strings, heap_chars, length, hash);
+    if (existing != NULL) {
+        return existing;
+    }
     return allocate_string(c, heap_chars, length, hash);
 }
 
 ObjString* take_string(CTX * c, char* chars, int length) {
     uint32_t hash = hash_string(chars, length);
+    ObjString *existing = table_find_string(&c->strings, chars, length, hash);
+    if (existing != NULL) {
+        free(chars);
+        return existing;
+    }
     return allocate_string(c, chars, length, hash);
 }
 
@@ -63,7 +94,7 @@ static Entry* find_entry(Entry* entries, int capacity, ObjString* key) {
             } else {
                 if (tombstone == NULL) tombstone = entry;
             }
-        } else if (entry->key->hash == key->hash && strcmp(key->chars, entry->key->chars) == 0) {
+        } else if (entry->key == key) {
             return entry;
         }
         index = (index + 1) & (capacity - 1);
@@ -212,6 +243,7 @@ void init_ctx(CTX *c) {
     c->frames[0].slots = c->locals;
     c->frames[0].closure = NULL;
     init_table(c->globals);
+    init_table(&c->strings);
     c->upvalue_count = 0;
     c->open_upvalues = NULL;
     c->init_string = NULL;

@@ -149,6 +149,7 @@ extern struct lox_option OPTION;
 typedef struct CTX_struct {
     Table *globals;
     Obj *objects;
+    Table strings;
     ObjUpvalue* open_upvalues;
     uint32_t frame_count;
     uint32_t sp;
