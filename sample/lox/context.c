@@ -50,12 +50,12 @@ static uint32_t hash_string(const char* key, int length) {
 }
 
 ObjString* copy_string(CTX * c, const char* chars, int length) {
-    char *heap_chars = strdup(chars);
-    uint32_t hash = hash_string(heap_chars, length);
-    ObjString *existing = table_find_string(&c->strings, heap_chars, length, hash);
+    uint32_t hash = hash_string(chars, length);
+    ObjString *existing = table_find_string(&c->strings, chars, length, hash);
     if (existing != NULL) {
         return existing;
     }
+    char *heap_chars = strdup(chars);
     return allocate_string(c, heap_chars, length, hash);
 }
 
