@@ -10,3 +10,6 @@
 [submodule "sample/lox/loxcraft"]
 	path = sample/lox/loxcraft
 	url = https://github.com/Natsume-Neko/loxcraft
+[submodule "sample/lox/tlox"]
+	path = sample/lox/tlox
+	url = https://github.com/Natsume-Neko/tlox

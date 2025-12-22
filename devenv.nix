@@ -1,5 +1,10 @@
 { pkgs, lib, config, inputs, ... }:
-
+let
+  graalPkgs = import inputs.graal-pkgs {
+    system = pkgs.stdenv.system;
+    config.allowUnfree = true;
+  };
+in
 {
   languages.ruby = {
     enable = true;
@@ -22,6 +27,12 @@
   languages.dart = {
     enable = true;
     package = inputs.dart-pkgs.legacyPackages.${pkgs.system}.dart;
+  };
+
+  languages.java = {
+    enable = true;
+    jdk.package = graalPkgs.graalvmPackages.graalvm-oracle;
+    maven.enable = true;
   };
 
   packages = [ 

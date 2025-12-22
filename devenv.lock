@@ -87,6 +87,21 @@
         "type": "github"
       }
     },
+    "graal-pkgs": {
+      "locked": {
+        "lastModified": 1740344231,
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "0bd7f95e4588643f2c2d403b38d8a2fe44b0fc73",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "0bd7f95e4588643f2c2d403b38d8a2fe44b0fc73",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1758532697,
@@ -107,6 +122,7 @@
         "dart-pkgs": "dart-pkgs",
         "devenv": "devenv",
         "git-hooks": "git-hooks",
+        "graal-pkgs": "graal-pkgs",
         "nixpkgs": "nixpkgs",
         "pre-commit-hooks": [
           "git-hooks"

@@ -1,3 +1,4 @@
+allowUnfree: true
 inputs:
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
@@ -8,3 +9,5 @@ inputs:
         follows: nixpkgs
   dart-pkgs:
     url: github:NixOS/nixpkgs/53951c0c1444e500585205e8b2510270b2ad188f
+  graal-pkgs:
+    url: github:nixos/nixpkgs/0bd7f95e4588643f2c2d403b38d8a2fe44b0fc73
