@@ -594,10 +594,6 @@
               {
                 "type": "SYMBOL",
                 "name": "dot"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "expression"
               }
             ]
           },
@@ -611,10 +607,6 @@
           }
         ]
       }
-    },
-    "expression": {
-      "type": "SYMBOL",
-      "name": "_expression"
     },
     "logical_or": {
       "type": "PREC_LEFT",

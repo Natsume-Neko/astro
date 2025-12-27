@@ -192,6 +192,65 @@ char* read_file_contents(const char* filename) {
     return buffer;
 }
 
+void check_for_syntax_errors(TSNode root_node, const TSLanguage *language, const char *source_code) {
+    // 1. Fast Check: If the root has no errors, we are done.
+    if (!ts_node_has_error(root_node)) {
+        // fprintf(stderr, "No syntax errors found.\n");
+        return;
+    }
+
+    fprintf(stderr, "Syntax errors detected!\n");
+
+    // 2. Create a Query to find all error nodes
+    // We look for actual (ERROR) nodes and (MISSING) nodes (when a token was expected but not found)
+    const char *query_string = "(ERROR) @syntax_error (MISSING) @syntax_error";
+    uint32_t error_offset;
+    TSQueryError error_type;
+    
+    TSQuery *query = ts_query_new(
+        language,
+        query_string,
+        strlen(query_string),
+        &error_offset,
+        &error_type
+    );
+
+    if (!query) {
+        fprintf(stderr, "Invalid query syntax at offset %u\n", error_offset);
+        return;
+    }
+
+    // 3. Execute the Query
+    TSQueryCursor *cursor = ts_query_cursor_new();
+    ts_query_cursor_exec(cursor, query, root_node);
+
+    TSQueryMatch match;
+    while (ts_query_cursor_next_match(cursor, &match)) {
+        for (int i = 0; i < match.capture_count; i++) {
+            TSNode error_node = match.captures[i].node;
+            
+            // Get position
+            TSPoint start = ts_node_start_point(error_node);
+
+            // Get the text that caused the error
+            uint32_t start_byte = ts_node_start_byte(error_node);
+            uint32_t end_byte = ts_node_end_byte(error_node);
+            
+            // Print nice error message
+            fprintf(stderr, "  -> Error at line %u, column %u: Unexpected text '%.*s'\n",
+                   start.row + 1, // +1 for 1-based line number
+                   start.column + 1,
+                   (int)(end_byte - start_byte),
+                   source_code + start_byte);
+        }
+    }
+
+    // Cleanup
+    ts_query_cursor_delete(cursor);
+    ts_query_delete(query);
+    exit(65);
+}
+
 char * get_text(char * source_code, TSNode node) {
     uint32_t start_byte = ts_node_start_byte(node);
     uint32_t end_byte = ts_node_end_byte(node);
@@ -287,12 +346,12 @@ static void add_local(char* name) {
             break;
         }
         if (strcmp(l->name, name) == 0) {
-            printf("Repeat definition of variable %s\n", name);
+            fprintf(stderr, "Repeat definition of variable %s\n", name);
             exit(1); // TODO: Error handling
         }
     }
     if (get_local_count() + get_base_pointer() >= 256 * 64) {
-        printf("Too many local variables\n");
+        fprintf(stderr, "Too many local variables\n");
         exit(1); // TODO: Error handling
     }
     LocalState *l = &locals[get_local_count() + get_base_pointer()];
@@ -323,10 +382,10 @@ static int resolve_upvalue(char* name) {
     }
     compile_state_depth--;
     int local = find_local(name);
-    // printf("DEBUG: compile_state_depth: %d\n", compile_state_depth);
-    // printf("DEBUG: local_count: %d\n", get_local_count());
-    // printf("DEBUG: base_pointer: %d\n", get_base_pointer());
-    // printf("DEBUG: name: %s\n", name);
+    // fprintf(stderr, "DEBUG: compile_state_depth: %d\n", compile_state_depth);
+    // fprintf(stderr, "DEBUG: local_count: %d\n", get_local_count());
+    // fprintf(stderr, "DEBUG: base_pointer: %d\n", get_base_pointer());
+    // fprintf(stderr, "DEBUG: name: %s\n", name);
     if (local != -1) {
         locals[local + get_base_pointer()].is_captured = true;
         compile_state_depth++;
@@ -389,7 +448,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             TSNode parent_child = ts_node_child(cur_node, 3);
             char* parent_name = get_text(source_code, parent_child);
             if (strcmp(ident_name, parent_name) == 0) {
-                printf(
+                fprintf(stderr, 
                     "Cannot inherit class from itself\n At position: %d, %d\n",
                     ts_node_start_point(parent_child).row,
                     ts_node_start_point(parent_child).column
@@ -560,7 +619,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         return ALLOC_node_print(parse(source_code, c, child));
     } else if (strcmp(ts_node_type(cur_node), "return_statement") == 0) {
         if (compile_state_depth == 0) {
-            printf(
+            fprintf(stderr, 
                 "Return must from a function\n At position: %d, %d\n",
                 ts_node_start_point(cur_node).row,
                 ts_node_start_point(cur_node).column
@@ -584,7 +643,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             strcmp(ts_node_type(parent), "for_statement") == 0) {
             return ALLOC_node_break(0);
         }
-        printf(
+        fprintf(stderr, 
             "Break must stay in a loop\n At position: %d, %d\n",
             ts_node_start_point(cur_node).row,
             ts_node_start_point(cur_node).column
@@ -667,14 +726,14 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             NODE * value = parse(source_code, c, value_child);
             return ALLOC_node_set_property(expr, copy_string(c, ident_name, strlen(ident_name)), value);
         } else if (strcmp(ts_node_type(child), "this") == 0) {
-            printf(
+            fprintf(stderr, 
                 "Cannot assign to 'this'\n At position: %d, %d\n",
                 ts_node_start_point(child).row,
                 ts_node_start_point(child).column
             );
             exit(1); // TODO: Error handling
         } else {
-            printf("UNKNOWN ERROR");
+            fprintf(stderr, "UNKNOWN ERROR");
             exit(1); // TODO: Error handling
         }
     } else if (strcmp(ts_node_type(cur_node), "logical_or") == 0) {
@@ -694,7 +753,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         } else if (strcmp(op, "==") == 0) {
             return ALLOC_node_eq(lhs, rhs);
         } else {
-            printf("NOT MATCHED");
+            fprintf(stderr, "NOT MATCHED");
             exit(1); // TODO: Error handling
         }
     } else if (strcmp(ts_node_type(cur_node), "comparison") == 0) {
@@ -710,7 +769,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         } else if (strcmp(op, "<") == 0) {
             return ALLOC_node_lt(lhs, rhs);
         } else {
-            printf("NOT MATCHED");
+            fprintf(stderr, "NOT MATCHED");
             exit(1); // TODO: Error handling
         }
     } else if (strcmp(ts_node_type(cur_node), "term") == 0) {
@@ -722,7 +781,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         } else if (strcmp(op, "+") == 0) {
             return ALLOC_node_add(lhs, rhs);
         } else {
-            printf("NOT MATCHED");
+            fprintf(stderr, "NOT MATCHED");
             exit(1); // TODO: Error handling
         }
     } else if (strcmp(ts_node_type(cur_node), "factor") == 0) {
@@ -734,7 +793,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         } else if (strcmp(op, "*") == 0) {
             return ALLOC_node_mul(lhs, rhs);
         } else {
-            printf("NOT MATCHED");
+            fprintf(stderr, "NOT MATCHED");
             exit(1); // TODO: Error handling, add mod
         }
     } else if (strcmp(ts_node_type(cur_node), "unary") == 0) {
@@ -747,7 +806,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         } else if (strcmp(op, "!") == 0) {
             return ALLOC_node_not(arg);
         } else {
-            printf("NOT MATCHED");
+            fprintf(stderr, "NOT MATCHED");
             exit(1); // TODO: Error handling
         }
     } else if (strcmp(ts_node_type(cur_node), "call") == 0) {
@@ -769,7 +828,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         return ALLOC_node_get_property(expr, copy_string(c, ident_name, strlen(ident_name)));
     } else if (strcmp(ts_node_type(cur_node), "super_dot") == 0) {
         if (current_class == NULL || !current_class->has_superclass) {
-            printf(
+            fprintf(stderr, 
                 "Cannot use 'super' outside of a class with superclass\n At position: %d, %d\n",
                 ts_node_start_point(cur_node).row,
                 ts_node_start_point(cur_node).column
@@ -787,7 +846,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             if (this_upvalue != -1) {
                 this_instance = ALLOC_node_ident_upvalue(this_upvalue);
             } else {
-                printf(
+                fprintf(stderr, 
                     "UNKNOWN ERROR\n At position: %d, %d\n",
                     ts_node_start_point(cur_node).row,
                     ts_node_start_point(cur_node).column
@@ -811,7 +870,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         return ALLOC_node_invoke(instance, copy_string(c, method_name, strlen(method_name)), params_count, seq);
     } else if (strcmp(ts_node_type(cur_node), "super_invoke") == 0) {
         if (current_class == NULL || !current_class->has_superclass) {
-            printf(
+            fprintf(stderr, 
                 "Cannot use 'super' outside of a class with superclass\n At position: %d, %d\n",
                 ts_node_start_point(cur_node).row,
                 ts_node_start_point(cur_node).column
@@ -829,7 +888,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             if (this_upvalue != -1) {
                 this_instance = ALLOC_node_ident_upvalue(this_upvalue);
             } else {
-                printf(
+                fprintf(stderr, 
                     "UNKNOWN ERROR\n At position: %d, %d\n",
                     ts_node_start_point(cur_node).row,
                     ts_node_start_point(cur_node).column
@@ -859,7 +918,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         return ALLOC_node_ident_global(copy_string(c, ident_name, strlen(ident_name)));
     } else if (strcmp(ts_node_type(cur_node), "this") == 0) {
         if (current_class == NULL) {
-            printf(
+            fprintf(stderr, 
                 "Cannot use 'this' outside of a class\n At position: %d, %d\n",
                 ts_node_start_point(cur_node).row,
                 ts_node_start_point(cur_node).column
@@ -874,21 +933,21 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         if (upvalue != -1) {
             return ALLOC_node_ident_upvalue(upvalue);
         }
-        printf(
+        fprintf(stderr, 
             "UNKNOWN ERROR\n At position: %d, %d\n",
             ts_node_start_point(cur_node).row,
             ts_node_start_point(cur_node).column
         );
     } else if (strcmp(ts_node_type(cur_node), "super") == 0) {
         if (current_class == NULL || !current_class->has_superclass) {
-            printf(
+            fprintf(stderr, 
                 "Cannot use 'super' outside of a class with superclass\n At position: %d, %d\n",
                 ts_node_start_point(cur_node).row,
                 ts_node_start_point(cur_node).column
             );
             exit(1); // TODO: Error handling
         }
-        printf(
+        fprintf(stderr, 
             "Cannot use 'super' standalone without method call\n At position: %d, %d\n",
             ts_node_start_point(cur_node).row,
             ts_node_start_point(cur_node).column
@@ -909,7 +968,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
     } else if (strcmp(ts_node_type(cur_node), "group") == 0) {
         return parse(source_code, c, ts_node_child(cur_node, 1));
     }
-    printf(
+    fprintf(stderr, 
         "Error Token: %s\n At position: %d, %d\n", 
         ts_node_type(cur_node), 
         ts_node_start_point(cur_node).row, 
@@ -937,13 +996,16 @@ main(int argc, char *argv[])
     }
 
     TSParser *parser = ts_parser_new();
-    ts_parser_set_language(parser, tree_sitter_lox());
+    const TSLanguage* lox_lang = tree_sitter_lox();
+    ts_parser_set_language(parser, lox_lang);
     TSTree *tree = ts_parser_parse_string(
         parser, 
         NULL, 
         contents, 
         strlen(contents));
     TSNode root_node = ts_tree_root_node(tree);
+
+    check_for_syntax_errors(root_node, lox_lang, contents);
 
     NODE *ast = parse(contents, c, root_node);
     // DUMP(stdout, ast, true);

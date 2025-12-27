@@ -189,14 +189,11 @@ module.exports = grammar({
       choice(
         $.identifier,
         $.dot,
-        $.expression
       ),
       "=",
       $._expression
     )),
-
-    expression: $ => $._expression,
-
+    
     logical_or: $ => prec.left(2, seq(
       $._expression,
       "or",

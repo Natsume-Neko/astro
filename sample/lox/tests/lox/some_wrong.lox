@@ -1,2 +1,4 @@
-var if = 0;
-print if;
+var a = 0;
+var b = 0;
+var c = 1;
+print a + b = c;
