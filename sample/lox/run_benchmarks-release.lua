@@ -143,7 +143,7 @@ for _, r in ipairs(results) do
   local s = r.spec
   local u_str = (u.ok and u.time_ms) and fmt_time(u.time_ms) or "n/a"
   local s_str = (s.ok and s.time_ms) and fmt_time(s.time_ms) or "n/a"
-  local delta_str = (u.time_ms and s.time_ms) and string.format("%+.3fs", (s.time_ms - u.time_ms) / 1000) or "n/a"
+  local delta_str = (u.time_ms and s.time_ms) and string.format("%+.3fs", s.time_ms - u.time_ms) or "n/a"
   printf("%-" .. name_width .. "s | %12s | %12s | %12s | %s\n",
     r.name, u_str, s_str, delta_str, s.last_line or "")
 end

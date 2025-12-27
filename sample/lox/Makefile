@@ -15,6 +15,11 @@ lox: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
             -o lox \
              main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
 
+lox_release: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
+	gcc -I. $(optflags) -ggdb3 -Wall -flto \
+            -o lox_release \
+             main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
+
 clang_lox: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
 	clang -I. $(optflags) -ggdb3 -Wall \
             -o clang_lox \
