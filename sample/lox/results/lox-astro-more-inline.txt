@@ -1,0 +1,27 @@
+[1/11] binary_trees ... done (unspec=11.648s, spec=6.426s)
+[2/11] equality ... done (unspec=0.937s, spec=0.009s)
+[3/11] fib ... done (unspec=13.261s, spec=3.518s)
+[4/11] instantiation ... done (unspec=15.727s, spec=10.843s)
+[5/11] invocation ... done (unspec=9.220s, spec=3.089s)
+[6/11] method_call ... done (unspec=11.651s, spec=5.364s)
+[7/11] properties ... done (unspec=10.032s, spec=4.577s)
+[8/11] string_equality ... done (unspec=4.531s, spec=1.069s)
+[9/11] trees ... done (unspec=10.850s, spec=4.478s)
+[10/11] zoo ... done (unspec=9.470s, spec=5.216s)
+[11/11] zoo_batch ... done (unspec=10.001s, spec=10.001s)
+
+Completed 11 benchmarks in 340.0s
+
+Benchmark       | Unspecial (s) |  Special (s) |    Delta (s) | Last line (spec)
+----------------+--------------+--------------+--------------+-----------------------------------------
+binary_trees    |      11.648s |       6.426s |      -5.222s | 6.42575
+equality        |       0.937s |       0.009s |      -0.929s | -0.008531
+fib             |      13.261s |       3.518s |      -9.743s | 3.51836
+instantiation   |      15.727s |      10.843s |      -4.884s | 10.843
+invocation      |       9.220s |       3.089s |      -6.131s | 3.08864
+method_call     |      11.651s |       5.364s |      -6.287s | 5.36414
+properties      |      10.032s |       4.577s |      -5.455s | 4.5771
+string_equality |       4.531s |       1.069s |      -3.462s | -1.0688
+trees           |      10.850s |       4.478s |      -6.372s | 4.47768
+zoo             |       9.470s |       5.216s |      -4.254s | 5.2156
+zoo_batch       |      10.001s |      10.001s |      +0.000s | 10.0013

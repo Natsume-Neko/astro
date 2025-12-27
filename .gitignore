@@ -27,6 +27,9 @@ sample/lox/clang_lox_g
 sample/lox/clang_lox_noop
 sample/lox/clang_lox_sanitize
 sample/lox/clang_lox_release
+sample/lox/clang_lox_release_show_inline
+sample/lox/clang_lox_release_more_inline
+sample/lox/clang_lox_release_more_inline_show
 sample/lox/node.s
 sample/lox/clang_node.s
 sample/lox/lox

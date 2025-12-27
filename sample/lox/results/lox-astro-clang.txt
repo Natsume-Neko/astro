@@ -1,23 +1,27 @@
-[1/9] binary_trees ... done (unspec=11.861s, spec=6.811s)
-[2/9] fib ... done (unspec=13.353s, spec=4.181s)
-[3/9] instantiation ... done (unspec=15.300s, spec=11.053s)
-[4/9] invocation ... done (unspec=9.001s, spec=3.952s)
-[5/9] method_call ... done (unspec=12.043s, spec=5.817s)
-[6/9] properties ... done (unspec=10.102s, spec=5.179s)
-[7/9] trees ... done (unspec=10.995s, spec=5.459s)
-[8/9] zoo ... done (unspec=9.504s, spec=5.859s)
-[9/9] zoo_batch ... done (unspec=10.001s, spec=10.001s)
+[1/11] binary_trees ... done (unspec=11.748s, spec=6.815s)
+[2/11] equality ... done (unspec=1.302s, spec=0.025s)
+[3/11] fib ... done (unspec=13.319s, spec=4.183s)
+[4/11] instantiation ... done (unspec=15.791s, spec=11.073s)
+[5/11] invocation ... done (unspec=9.298s, spec=4.107s)
+[6/11] method_call ... done (unspec=11.867s, spec=5.814s)
+[7/11] properties ... done (unspec=10.052s, spec=5.193s)
+[8/11] string_equality ... done (unspec=4.031s, spec=1.277s)
+[9/11] trees ... done (unspec=10.886s, spec=5.421s)
+[10/11] zoo ... done (unspec=9.712s, spec=5.891s)
+[11/11] zoo_batch ... done (unspec=10.002s, spec=10.002s)
 
-Completed 9 benchmarks in 228.0s
+Completed 11 benchmarks in 305.0s
 
-Benchmark     | Unspecial (s) |  Special (s) |    Delta (s) | Last line (spec)
---------------+--------------+--------------+--------------+-----------------------------------------
-binary_trees  |      11.861s |       6.811s |      -5.049s | 6.81146
-fib           |      13.353s |       4.181s |      -9.172s | 4.18121
-instantiation |      15.300s |      11.053s |      -4.247s | 11.053
-invocation    |       9.001s |       3.952s |      -5.049s | 3.95203
-method_call   |      12.043s |       5.817s |      -6.226s | 5.81664
-properties    |      10.102s |       5.179s |      -4.923s | 5.17873
-trees         |      10.995s |       5.459s |      -5.536s | 5.4589
-zoo           |       9.504s |       5.859s |      -3.645s | 5.85923
-zoo_batch     |      10.001s |      10.001s |      -0.000s | 10.0005
+Benchmark       | Unspecial (s) |  Special (s) |    Delta (s) | Last line (spec)
+----------------+--------------+--------------+--------------+-----------------------------------------
+binary_trees    |      11.748s |       6.815s |      -4.933s | 6.81529
+equality        |       1.302s |       0.025s |      -1.278s | 0.024809
+fib             |      13.319s |       4.183s |      -9.137s | 4.1826
+instantiation   |      15.791s |      11.073s |      -4.719s | 11.0727
+invocation      |       9.298s |       4.107s |      -5.191s | 4.10652
+method_call     |      11.867s |       5.814s |      -6.053s | 5.8145
+properties      |      10.052s |       5.193s |      -4.859s | 5.19313
+string_equality |       4.031s |       1.277s |      -2.754s | -1.27724
+trees           |      10.886s |       5.421s |      -5.466s | 5.42061
+zoo             |       9.712s |       5.891s |      -3.821s | 5.89137
+zoo_batch       |      10.002s |      10.002s |      -0.000s | 10.0015

@@ -1,23 +1,27 @@
-[1/9] binary_trees ... done (13.932s)
-[2/9] fib ... done (9.086s)
-[3/9] instantiation ... done (13.937s)
-[4/9] invocation ... done (5.912s)
-[5/9] method_call ... done (9.836s)
-[6/9] properties ... done (7.734s)
-[7/9] trees ... done (10.445s)
-[8/9] zoo ... done (8.331s)
-[9/9] zoo_batch ... done (10.002s)
+[1/11] binary_trees ... done (13.206s)
+[2/11] equality ... done (0.434s)
+[3/11] fib ... done (9.138s)
+[4/11] instantiation ... done (13.652s)
+[5/11] invocation ... done (5.911s)
+[6/11] method_call ... done (9.833s)
+[7/11] properties ... done (7.730s)
+[8/11] string_equality ... done (0.186s)
+[9/11] trees ... done (10.458s)
+[10/11] zoo ... done (8.303s)
+[11/11] zoo_batch ... done (10.002s)
 
-Completed 9 benchmarks in 89.0s
+Completed 11 benchmarks in 135.0s
 
-Benchmark     |     Time (s) | Last line
---------------+--------------+-----------------------------------------
-binary_trees  |      13.932s | 13.9316
-fib           |       9.086s | 9.08565
-instantiation |      13.937s | 13.9374
-invocation    |       5.912s | 5.91248
-method_call   |       9.836s | 9.83612
-properties    |       7.734s | 7.73364
-trees         |      10.445s | 10.4452
-zoo           |       8.331s | 8.33144
-zoo_batch     |      10.002s | 10.0019
+Benchmark       |     Time (s) | Last line
+----------------+--------------+-----------------------------------------
+binary_trees    |      13.206s | 13.2059
+equality        |       0.434s | -0.434332
+fib             |       9.138s | 9.13834
+instantiation   |      13.652s | 13.6519
+invocation      |       5.911s | 5.91144
+method_call     |       9.833s | 9.83322
+properties      |       7.730s | 7.72996
+string_equality |       0.186s | 0.185824
+trees           |      10.458s | 10.4584
+zoo             |       8.303s | 8.30294
+zoo_batch       |      10.002s | 10.0019

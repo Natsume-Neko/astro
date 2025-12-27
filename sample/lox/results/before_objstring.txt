@@ -1,0 +1,23 @@
+[1/9] binary_trees ... done (unspec=15.191s, spec=9.381s)
+[2/9] fib ... done (unspec=15.914s, spec=5.856s)
+[3/9] instantiation ... done (unspec=18.528s, spec=13.599s)
+[4/9] invocation ... done (unspec=16.112s, spec=9.676s)
+[5/9] method_call ... done (unspec=21.710s, spec=12.604s)
+[6/9] properties ... done (unspec=20.123s, spec=12.117s)
+[7/9] trees ... done (unspec=15.526s, spec=8.413s)
+[8/9] zoo ... done (unspec=18.236s, spec=12.411s)
+[9/9] zoo_batch ... done (unspec=10.005s, spec=10.002s)
+
+Completed 9 benchmarks in 312.0s
+
+Benchmark     | Unspecial (s) |  Special (s) |    Delta (s) | Last line (spec)
+--------------+--------------+--------------+--------------+-----------------------------------------
+binary_trees  |      15.191s |       9.381s |      -5.811s | 9.38059
+fib           |      15.914s |       5.856s |     -10.058s | 5.85596
+instantiation |      18.528s |      13.599s |      -4.929s | 13.599
+invocation    |      16.112s |       9.676s |      -6.436s | 9.67583
+method_call   |      21.710s |      12.604s |      -9.107s | 12.6038
+properties    |      20.123s |      12.117s |      -8.006s | 12.1167
+trees         |      15.526s |       8.413s |      -7.113s | 8.41315
+zoo           |      18.236s |      12.411s |      -5.825s | 12.4114
+zoo_batch     |      10.005s |      10.002s |      -0.003s | 10.0018

@@ -30,6 +30,21 @@ clang_lox_release: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lo
             -o clang_lox_release \
              main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
 
+clang_lox_release_more_inline: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
+	clang -I. $(optflags) -ggdb3 -Wall -flto -mllvm -inline-threshold=100000 \
+            -o clang_lox_release_more_inline \
+             main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
+
+clang_lox_release_show_inline: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
+	clang -I. $(optflags) -ggdb3 -Wall -flto -Rpass-missed=inline \
+            -o clang_lox_release_show_inline \
+             main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
+
+clang_lox_release_more_inline_show: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
+	clang -I. $(optflags) -ggdb3 -Wall -flto -mllvm -inline-threshold=100000 -Rpass-missed=inline \
+            -o clang_lox_release_more_inline_show \
+             main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
+
 clang_lox_sanitize: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
 	clang -I. $(optflags) -ggdb3 -Wall -fsanitize=address -g \
             -o clang_lox_sanitize \
