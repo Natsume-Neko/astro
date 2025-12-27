@@ -20,6 +20,8 @@ build
 perf*
 flame*
 assets
+sample/lox/*.s
+sample/lox/*.o
 sample/lox/clang_lox
 sample/lox/clang_lox_g
 sample/lox/clang_lox_noop
