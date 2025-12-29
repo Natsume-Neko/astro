@@ -35,10 +35,11 @@ in
     maven.enable = true;
   };
 
-  packages = [ 
+  packages = [
     pkgs.libyaml
     pkgs.clang
     pkgs.perf
     pkgs.flamegraph
+    pkgs.lua-language-server
   ];
 }
