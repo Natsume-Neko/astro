@@ -30,6 +30,9 @@ sample/lox/clang_lox_release
 sample/lox/clang_lox_release_show_inline
 sample/lox/clang_lox_release_more_inline
 sample/lox/clang_lox_release_more_inline_show
+sample/lox/clang_lox_release_custom
+sample/lox/clang_lox_release_custom_1
+sample/lox/clang_lox_release_no_inline
 sample/lox/node.s
 sample/lox/clang_node.s
 sample/lox/lox

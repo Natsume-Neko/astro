@@ -4,7 +4,7 @@ local bench_dir = "loxcraft/res/benchmarks"
 local output_file = "results/inline_compare.txt"
 local make_target = "clang_lox_release_custom"
 local executable = "./clang_lox_release_custom"
-local levels = {0}
+local levels = { 0 }
 for i = 1, 10 do table.insert(levels, i * 100) end
 table.insert(levels, 100000)
 
@@ -86,16 +86,9 @@ for _, bench_path in ipairs(benchmarks) do
     -- 1. Clean and Prepare node_specialized.c
     os.execute("rm -f node_specialized.c")
 
-    -- Build unspecialized generator (clang_lox)
-    -- This ensures we have a binary to run and generate node_specialized.c
-    if not cmd_ok("make clang_lox >/dev/null 2>&1") then
-        print("Failed to make clang_lox for " .. bench_name)
-        goto continue
-    end
-
     -- Run to generate specialized code
-    if not cmd_ok("./clang_lox " .. bench_path .. " >/dev/null 2>&1") then
-        print("Failed to run clang_lox to generate specialization for " .. bench_name)
+    if not cmd_ok("./clang_lox_release " .. bench_path .. " >/dev/null 2>&1") then
+        print("Failed to run clang_lox_release to generate specialization for " .. bench_name)
         goto continue
     end
 
@@ -122,7 +115,7 @@ for _, bench_path in ipairs(benchmarks) do
             local ast_count = get_ast_count(executable)
 
             local result_line = string.format("[inline_level=%d] [benchmark=%s]: [%s] [%d] [%s]\n",
-                                              level, bench_name, time, size, ast_count)
+                level, bench_name, time, size, ast_count)
             f_out:write(result_line)
             f_out:flush()
             print(result_line:gsub("\n", ""))
