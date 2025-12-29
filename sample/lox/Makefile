@@ -20,6 +20,11 @@ lox_release: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/
             -o lox_release \
              main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
 
+lox_release_more_inline: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
+	gcc -I. $(optflags) -ggdb3 -Wall -flto --param max-inline-insns-single=100000 \
+            -o lox_release_more_inline \
+             main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
+
 clang_lox: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
 	clang -I. $(optflags) -ggdb3 -Wall \
             -o clang_lox \
