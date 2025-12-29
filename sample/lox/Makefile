@@ -78,6 +78,11 @@ tree-sitter-lox/src/parser.c: tree-sitter-lox/grammar.js
 	../../../.devenv/state/cargo-install/bin/tree-sitter generate && \
 	cd ..
 
+clang_lox_release_custom: *.c Makefile $(NODE_GENFILES) node.c context.c tree-sitter-lox/src/parser.c
+	clang -I. $(optflags) -ggdb3 -Wall -flto -mllvm -inline-threshold=$(INLINE_LEVEL) \
+            -o clang_lox_release_custom \
+             main.c node.c context.c tree-sitter-lox/src/parser.c tree-sitter/libtree-sitter.a
+
 clean:
 	rm -fv $(NODE_GENFILES) && \
 	rm -fv lox clang_lox clang_lox_sanitize clang_lox_g clang_lox_noop clang_lox_release *.s *.o
