@@ -36,6 +36,7 @@ sample/lox/clang_lox_release_no_inline
 sample/lox/node.s
 sample/lox/clang_node.s
 sample/lox/lox
+sample/lox/lox_release
 sample/lox/node_specialized.c
 sample/lox/node_specialize.c
 sample/lox/node_alloc.c
