@@ -447,6 +447,35 @@ node_ident_upvalue(CTX * restrict c, NODE * restrict n, uint32_t index)
     return val;
 }
 
+NODE_DEF
+node_call_body(CTX * restrict c, NODE * restrict n, NODE * restrict body, NODE * restrict callee, uint32_t arg_count, NODE * args)
+{
+    VALUE callee_val = EVAL_ARG(c, callee);
+    ObjClosure *closure = (ObjClosure*)callee_val.value.obj;
+    ObjFunction *function = closure->function;
+    if (arg_count != function->arity) {
+        fprintf(stderr, "Wrong number of arguments, in function call!\n");
+        exit(1); // TODO: Error handling
+    }
+    uint32_t base_sp = c->sp;
+    VALUE *prev_arg_base = c->arg_base;
+    c->arg_base = &c->locals[base_sp];
+    c->sp = base_sp + arg_count;
+    if (arg_count != 0) EVAL_ARG(c, args);
+    c->sp = base_sp;
+    c->arg_base = prev_arg_base;
+    c->frame_count++;
+    if (c->frame_count >= 64) {
+        fprintf(stderr, "Call stack too deep!\n");
+        exit(1); // TODO: Error handling
+    }
+    c->frames[c->frame_count - 1].slots = &c->locals[c->sp];
+    c->frames[c->frame_count - 1].closure = closure;
+    VALUE ret_val = EVAL_ARG(c, body);
+    c->frame_count--;
+    return ret_val;
+}
+
 
 NODE_DEF
 node_call(CTX * restrict c, NODE * restrict n, NODE * restrict callee, uint32_t arg_count, NODE * args)

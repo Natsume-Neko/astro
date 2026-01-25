@@ -69,8 +69,8 @@ node.s: node.c node_eval.c
 	gcc -I. $(optflags) -ggdb3 -Wall \
 	-S -o node.s node.c
 
-clang_node.s: node.c node_eval.c node_specialized.c
-	clang -I. $(optflags) -ggdb3 -Wall \
+clang_node.s: Makefile node.c node_eval.c node_specialized.c
+	clang -I. $(optflags) -ggdb3 -Wall -mllvm -inline-threshold=100000 \
 	-S -o clang_node.s node.c
 
 node_eval.c: ../../lib/* node.def

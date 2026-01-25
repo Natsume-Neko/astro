@@ -6,4 +6,6 @@ fun main() {
   print fib(fib, 40);
 }
 
+var t = clock();
 main();
+print(clock() - t);

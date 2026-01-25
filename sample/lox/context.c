@@ -5,6 +5,7 @@
 Obj* allocate_object(CTX *c, size_t size, ObjType type) {
   Obj* object = (Obj*)malloc(size);
   object->type = type;
+  object->is_marked = false;
   object->next = c->objects;
   c->objects = object;
   return object;

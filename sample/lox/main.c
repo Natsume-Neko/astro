@@ -359,6 +359,8 @@ static void add_local(char* name) {
     l->name = name;
     l->depth = get_local_depth();
     l->is_captured = false;
+    l->is_local_function = false;
+    l->body = NULL;
 }
 
 static int add_upvalue(uint8_t index, bool is_local) {
@@ -538,6 +540,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         char* ident_name = get_text(source_code, ident_child);
         if (get_local_depth() != 0) {
             add_local(ident_name);
+            locals[get_local_count() + get_base_pointer() - 1].is_local_function = true;
         }
 
         push_compile_state();
@@ -577,6 +580,7 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         if (get_local_depth() == 0) {
             return ALLOC_node_var_declaration_global(copy_string(c, ident_name, strlen(ident_name)), closure);
         } else {
+            locals[get_local_count() + get_base_pointer() - 1].body = body;
             return ALLOC_node_var_declaration_local(get_local_count() - 1, closure);
         }
     } else if (strcmp(ts_node_type(cur_node), "var_declaration") == 0) {
@@ -591,6 +595,20 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             return ALLOC_node_var_declaration_global(copy_string(c, ident_name, strlen(ident_name)), init);
         } else {
             add_local(ident_name);
+            if (child_count == 5) {
+                TSNode value_child = ts_node_child(cur_node, 3);
+                if (strcmp(ts_node_type(value_child), "identifier") == 0) {
+                    char * ident_name_val = get_text(source_code, value_child);
+                    // TODO: forbid it to match to keywords
+                    int local_index_val = find_local(ident_name_val);
+                    if (local_index_val >= 0 && locals[get_base_pointer() + local_index_val].is_local_function) {
+                        locals[get_local_count() + get_base_pointer() - 1].body = locals[get_base_pointer() + local_index_val].body;
+                        locals[get_local_count() + get_base_pointer() - 1].is_local_function = true;
+                        NODE * value = ALLOC_node_ident_local(local_index_val);
+                        return ALLOC_node_assignment_local(get_local_count() - 1, value);
+                    }
+                }
+            }
             return ALLOC_node_var_declaration_local(get_local_count() - 1, init);
         }
     } else if (strcmp(ts_node_type(cur_node), "block") == 0) {
@@ -707,9 +725,22 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         if (strcmp(ts_node_type(child), "identifier") == 0) {
             char* ident_name = get_text(source_code, child);
             TSNode value_child = ts_node_child(cur_node, 2);
+            if (strcmp(ts_node_type(value_child), "identifier") == 0) {
+                char * ident_name_val = get_text(source_code, value_child);
+                // TODO: forbid it to match to keywords
+                int local_index_val = find_local(ident_name_val);
+                int local_index = find_local(ident_name);
+                if (local_index >= 0 && local_index_val >= 0 && locals[get_base_pointer() + local_index_val].is_local_function) {
+                    locals[local_index + get_base_pointer()].body = locals[get_base_pointer() + local_index_val].body;
+                    locals[local_index + get_base_pointer()].is_local_function = true;
+                    NODE * value = ALLOC_node_ident_local(local_index_val);
+                    return ALLOC_node_assignment_local(local_index, value);
+                }
+            }
             NODE * value = parse(source_code, c, value_child);
             int local_index = find_local(ident_name);
             if (local_index >= 0) {
+                locals[local_index + get_base_pointer()].is_local_function = false;
                 return ALLOC_node_assignment_local(local_index, value);
             }
             int upvalue = resolve_upvalue(ident_name);
@@ -811,7 +842,6 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
         }
     } else if (strcmp(ts_node_type(cur_node), "call") == 0) {
         TSNode func_child = ts_node_child(cur_node, 0);
-        NODE * func = parse(source_code, c, func_child);
         int params_count = (ts_node_child_count(cur_node) - 2) / 2;
         NODE ** params = malloc(sizeof(NODE*) * params_count);
         for (int i = 0; i < params_count; i++) {
@@ -819,6 +849,17 @@ NODE* parse(char* source_code, CTX *c, TSNode cur_node) {
             params[i] = ALLOC_node_args(i + 1, parse(source_code, c, child));
         }
         NODE * seq = generate_seq(params, params_count);
+        if (strcmp(ts_node_type(func_child), "identifier") == 0) {
+            char * ident_name = get_text(source_code, func_child);
+            // TODO: forbid it to match to keywords
+            int local_index = find_local(ident_name);
+            if (local_index >= 0 && locals[get_base_pointer() + local_index].is_local_function) {
+                NODE * body = locals[get_base_pointer() + local_index].body;
+                NODE * callee = ALLOC_node_ident_local(local_index);
+                return ALLOC_node_call_body(body, callee, params_count, seq);
+            }
+        }
+        NODE * func = parse(source_code, c, func_child);
         return ALLOC_node_call(func, params_count, seq);
     } else if (strcmp(ts_node_type(cur_node), "dot") == 0) {
         TSNode expr_child = ts_node_child(cur_node, 0);

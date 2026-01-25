@@ -1,0 +1,12 @@
+fun main() {
+    fun run() {
+        return 1;
+    }
+    var n = 100000000;
+    for (var i = 0; i <= n; i = i + 1) {
+        run();
+    }
+}
+var t = clock();
+main();
+print(clock() - t);

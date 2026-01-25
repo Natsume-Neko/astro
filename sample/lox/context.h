@@ -20,6 +20,7 @@ typedef enum ObjType {
 
 typedef struct Obj {
     ObjType type;
+    bool is_marked;
     struct Obj *next;
 } Obj;
 
@@ -79,6 +80,8 @@ typedef struct LocalState{
     char* name;
     uint32_t depth;
     bool is_captured;
+    bool is_local_function;
+    struct Node* body;
 } LocalState;
 
 typedef struct ClassCompileState {
